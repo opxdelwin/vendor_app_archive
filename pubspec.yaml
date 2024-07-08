@@ -86,7 +86,8 @@ dependencies:
   crypto: any
   http: any
   http_parser: any
-  flutter_web_plugins: any
+  url_strategy: ^0.2.0
+
 dev_dependencies:
   flutter_launcher_icons: 0.13.1
   flutter_lints: ^4.0.0

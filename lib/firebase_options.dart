@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s',
-    appId: '1:315868793223:android:cccf60f3e36207efcb2b22',
+    appId: '1:315868793223:android:d817fd345e86aaaccb2b22',
     messagingSenderId: '315868793223',
     projectId: 'mysanji-dev',
     storageBucket: 'mysanji-dev.appspot.com',
@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCW5A9pqDOSK7xgifOz2DvYROGPXtYNbK0',
-    appId: '1:315868793223:ios:793f8953532154d0cb2b22',
+    appId: '1:315868793223:ios:18f57ba53456b4b1cb2b22',
     messagingSenderId: '315868793223',
     projectId: 'mysanji-dev',
     storageBucket: 'mysanji-dev.appspot.com',
-    iosBundleId: 'com.mysanji.vendor-app',
+    iosBundleId: 'com.mysanji.vendorAppIos',
   );
+
 }

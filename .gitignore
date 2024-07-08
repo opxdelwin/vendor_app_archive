@@ -2,3 +2,6 @@
 .flutter-plugins-dependencies
 pubspec.lock
 .dart_tool/
+build/
+.idea/
+android/.idea/
