@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -17,10 +18,22 @@ void main() async {
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
 
+  if (!kReleaseMode) {
+    useEmulators();
+  }
+
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
     child: const MyApp(),
   ));
+}
+
+/// Used to mock local development enviromnent
+void useEmulators() {
+  print("Using emulators");
+  const String host = '10.0.2.2'; //AVD localhost IP
+
+  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
 }
 
 class MyApp extends StatefulWidget {
