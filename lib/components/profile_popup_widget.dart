@@ -53,7 +53,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
       height: 421.6,
       decoration: BoxDecoration(
         color: FlutterFlowTheme.of(context).secondaryBackground,
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(0.0),
           bottomRight: Radius.circular(0.0),
           topLeft: Radius.circular(20.0),
@@ -61,7 +61,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.all(10.0),
+        padding: const EdgeInsets.all(10.0),
         child: StreamBuilder<List<VendorsRecord>>(
           stream: queryVendorsRecord(
             parent: FFAppState().branchRef,
@@ -99,7 +99,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -129,7 +130,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 5.0, 0.0, 0.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 5.0, 0.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +155,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +170,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                             ),
                       ),
                       Text(
-                        columnVendorsRecord!.shopName,
+                        columnVendorsRecord.shopName,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               fontSize: 16.0,
@@ -177,7 +180,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +195,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                             ),
                       ),
                       Text(
-                        columnVendorsRecord!.phoneNumber,
+                        columnVendorsRecord.phoneNumber,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               fontSize: 16.0,
@@ -201,7 +205,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,7 +220,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                             ),
                       ),
                       Text(
-                        columnVendorsRecord!.email,
+                        columnVendorsRecord.email,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               fontSize: 16.0,
@@ -225,7 +230,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,7 +245,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                             ),
                       ),
                       Text(
-                        columnVendorsRecord!.uid,
+                        columnVendorsRecord.uid,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               fontSize: 16.0,
@@ -249,7 +255,8 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(10.0, 8.0, 0.0, 5.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,7 +270,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                             ),
                       ),
                       Text(
-                        columnVendorsRecord!.address,
+                        columnVendorsRecord.address,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               fontSize: 16.0,

@@ -68,7 +68,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
             borderRadius: 30.0,
             borderWidth: 1.0,
             buttonSize: 60.0,
-            icon: Icon(
+            icon: const Icon(
               Icons.arrow_back_rounded,
               color: Colors.white,
               size: 30.0,
@@ -85,7 +85,6 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                   fontSize: 22.0,
                 ),
           ),
-          actions: [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -95,7 +94,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
             mainAxisSize: MainAxisSize.max,
             children: [
               Padding(
-                padding: EdgeInsets.all(16.0),
+                padding: const EdgeInsets.all(16.0),
                 child: Container(
                   width: double.infinity,
                   height: 75.0,
@@ -104,7 +103,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child: Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -121,7 +120,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                         Switch.adaptive(
                           value: _model.switchValue ??= true,
                           onChanged: (newValue) async {
-                            setState(() => _model.switchValue = newValue!);
+                            setState(() => _model.switchValue = newValue);
                           },
                           activeColor: FlutterFlowTheme.of(context).primary,
                           activeTrackColor:
@@ -169,7 +168,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                     List<ProductsRecord> listViewProductsRecordList =
                         snapshot.data!;
                     if (listViewProductsRecordList.isEmpty) {
-                      return Center(
+                      return const Center(
                         child: EmptyWidget(),
                       );
                     }
@@ -182,7 +181,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                         final listViewProductsRecord =
                             listViewProductsRecordList[listViewIndex];
                         return Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               10.0, 12.0, 10.0, 0.0),
                           child: Container(
                             width: 100.0,
@@ -193,7 +192,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                             child: Padding(
-                              padding: EdgeInsets.all(10.0),
+                              padding: const EdgeInsets.all(10.0),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
@@ -218,16 +217,16 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                       ),
                                       if (listViewProductsRecord.showIf == true)
                                         Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 10.0, 0.0),
+                                          padding: const EdgeInsetsDirectional
+                                              .fromSTEB(0.0, 0.0, 10.0, 0.0),
                                           child: Text(
                                             'Available',
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Poppins',
-                                                  color: Color(0xFF068C1A),
+                                                  color:
+                                                      const Color(0xFF068C1A),
                                                   fontSize: 16.0,
                                                 ),
                                           ),
@@ -240,7 +239,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                               .bodyMedium
                                               .override(
                                                 fontFamily: 'Poppins',
-                                                color: Color(0xFFFF0000),
+                                                color: const Color(0xFFFF0000),
                                                 fontSize: 16.0,
                                               ),
                                         ),
@@ -252,8 +251,9 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                     productDoc: listViewProductsRecord,
                                   ),
                                   Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 10.0, 0.0, 0.0),
+                                    padding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 10.0, 0.0, 0.0),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.max,
                                       mainAxisAlignment:
@@ -265,7 +265,8 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                               isScrollControlled: true,
                                               backgroundColor:
                                                   Colors.transparent,
-                                              barrierColor: Color(0x00000000),
+                                              barrierColor:
+                                                  const Color(0x00000000),
                                               enableDrag: false,
                                               context: context,
                                               builder: (context) {
@@ -298,11 +299,11 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                           options: FFButtonOptions(
                                             width: 130.0,
                                             height: 40.0,
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 0.0, 0.0),
+                                            padding: const EdgeInsetsDirectional
+                                                .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                             iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
+                                                const EdgeInsetsDirectional
+                                                    .fromSTEB(
                                                     0.0, 0.0, 0.0, 0.0),
                                             color: FlutterFlowTheme.of(context)
                                                 .secondary,
@@ -318,7 +319,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                                                       fontSize: 14.0,
                                                     ),
                                             elevation: 0.0,
-                                            borderSide: BorderSide(
+                                            borderSide: const BorderSide(
                                               color: Colors.transparent,
                                               width: 1.0,
                                             ),
