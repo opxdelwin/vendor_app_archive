@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
-
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'auth/firebase_auth/firebase_user_provider.dart';
@@ -15,12 +15,12 @@ void main() async {
   setPathUrlStrategy();
   await initFirebase();
 
+  if (!kReleaseMode) {
+    await useEmulators();
+  }
+
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
-
-  if (!kReleaseMode) {
-    useEmulators();
-  }
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
@@ -29,10 +29,10 @@ void main() async {
 }
 
 /// Used to mock local development enviromnent
-void useEmulators() {
+Future<void> useEmulators() async {
   print("Using emulators");
   const String host = '10.0.2.2'; //AVD localhost IP
-
+  await FirebaseAuth.instance.useAuthEmulator(host, 9099);
   FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
 }
 

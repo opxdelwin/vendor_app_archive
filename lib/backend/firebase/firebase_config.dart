@@ -5,17 +5,22 @@ import 'package:mysanji_vendor_app/firebase_options.dart';
 Future initFirebase() async {
   if (kIsWeb) {
     await Firebase.initializeApp(
-        options: const FirebaseOptions(
-            apiKey: "AIzaSyBCtGyppydFPncoWCdFQAmOVpgA41eF7xw",
-            authDomain: "mysanji-d2c2f.firebaseapp.com",
-            projectId: "mysanji-d2c2f",
-            storageBucket: "mysanji-d2c2f.appspot.com",
-            messagingSenderId: "112891698324",
-            appId: "1:112891698324:web:ce11b42519251439f26881",
-            measurementId: "G-JZDN7EJC6J"));
+      options: const FirebaseOptions(
+        apiKey: 'AIzaSyAjcG2mtUXvpyWjyueoXh3d6oKKDLoXILE',
+        appId: '1:315868793223:web:5d72e84b6fac5e3bcb2b22',
+        messagingSenderId: '315868793223',
+        projectId: 'mysanji-dev',
+        authDomain: 'mysanji-dev.firebaseapp.com',
+        storageBucket: 'mysanji-dev.appspot.com',
+      ),
+    );
   } else {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
   }
+
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
 }
