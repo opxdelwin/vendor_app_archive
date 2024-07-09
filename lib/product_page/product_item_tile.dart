@@ -87,8 +87,6 @@ class _ProductItemTileState extends State<ProductItemTile> {
                     onPressed: () async {
                       await showModalBottomSheet(
                         isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        barrierColor: const Color(0x00000000),
                         enableDrag: false,
                         context: context,
                         builder: (context) {
