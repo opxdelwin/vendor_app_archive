@@ -1,12 +1,8 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'purchase_price_updater_model.dart';
 export 'purchase_price_updater_model.dart';
@@ -40,7 +36,7 @@ class _PurchasePriceUpdaterWidgetState
     _model = createModel(context, () => PurchasePriceUpdaterModel());
 
     _model.purchasePriceController ??= TextEditingController(
-        text: widget.productDoc?.purchasePrice?.toString());
+        text: widget.productDoc?.purchasePrice.toString());
     _model.purchasePriceFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
@@ -68,7 +64,7 @@ class _PurchasePriceUpdaterWidgetState
         ),
       ),
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+        padding: const EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -82,42 +78,42 @@ class _PurchasePriceUpdaterWidgetState
                 decoration: InputDecoration(
                   hintText: 'Products Document',
                   hintStyle: FlutterFlowTheme.of(context).bodySmall,
-                  enabledBorder: UnderlineInputBorder(
+                  enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0x00000000),
                       width: 1.0,
                     ),
-                    borderRadius: const BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(4.0),
                       topRight: Radius.circular(4.0),
                     ),
                   ),
-                  focusedBorder: UnderlineInputBorder(
+                  focusedBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0x00000000),
                       width: 1.0,
                     ),
-                    borderRadius: const BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(4.0),
                       topRight: Radius.circular(4.0),
                     ),
                   ),
-                  errorBorder: UnderlineInputBorder(
+                  errorBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0x00000000),
                       width: 1.0,
                     ),
-                    borderRadius: const BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(4.0),
                       topRight: Radius.circular(4.0),
                     ),
                   ),
-                  focusedErrorBorder: UnderlineInputBorder(
+                  focusedErrorBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0x00000000),
                       width: 1.0,
                     ),
-                    borderRadius: const BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(4.0),
                       topRight: Radius.circular(4.0),
                     ),
@@ -148,7 +144,7 @@ class _PurchasePriceUpdaterWidgetState
                           color: FlutterFlowTheme.of(context).accent1,
                         ),
                       ),
-                      duration: Duration(milliseconds: 4000),
+                      duration: const Duration(milliseconds: 4000),
                       backgroundColor: FlutterFlowTheme.of(context).error,
                     ),
                   );
@@ -166,7 +162,7 @@ class _PurchasePriceUpdaterWidgetState
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),
                       ),
-                      duration: Duration(milliseconds: 4000),
+                      duration: const Duration(milliseconds: 4000),
                       backgroundColor: FlutterFlowTheme.of(context).secondary,
                     ),
                   );

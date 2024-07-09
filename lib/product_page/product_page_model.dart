@@ -1,17 +1,6 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/components/empty_widget.dart';
-import '/components/product_status_update_widget.dart';
-import '/components/purchase_price_updater_widget.dart';
-import '/flutter_flow/flutter_flow_icon_button.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'product_page_widget.dart' show ProductPageWidget;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 
 class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   ///  State fields for stateful widgets in this page.
@@ -22,8 +11,10 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
 
   /// Initialization and disposal methods.
 
+  @override
   void initState(BuildContext context) {}
 
+  @override
   void dispose() {
     unfocusNode.dispose();
   }

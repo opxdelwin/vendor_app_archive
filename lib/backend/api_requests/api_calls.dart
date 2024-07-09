@@ -1,8 +1,5 @@
 import 'dart:convert';
-import 'dart:typed_data';
-import '../schema/structs/index.dart';
 
-import '/flutter_flow/flutter_flow_util.dart';
 import 'api_manager.dart';
 
 export 'api_manager.dart' show ApiCallResponse;
@@ -18,10 +15,10 @@ class RunReportCall {
   }) async {
     final ffApiRequestBody = '''
 {
-  "vendorId": "${vendorId}",
-  "branchId": "${branchId}",
-  "fromTime": "${fromTime}",
-  "toTime": "${toTime}"
+  "vendorId": "$vendorId",
+  "branchId": "$branchId",
+  "fromTime": "$fromTime",
+  "toTime": "$toTime"
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'runReport',

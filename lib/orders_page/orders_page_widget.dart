@@ -1,6 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/schema/structs/index.dart';
 import '/components/empty_widget.dart';
 import '/components/run_report_widget.dart';
 import '/components/update_quantity_widget.dart';
@@ -9,11 +8,9 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -114,7 +111,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                 borderRadius: 30.0,
                 borderWidth: 1.0,
                 buttonSize: 60.0,
-                icon: Icon(
+                icon: const Icon(
                   Icons.arrow_back_rounded,
                   color: Colors.white,
                   size: 30.0,
@@ -146,7 +143,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                     await showModalBottomSheet(
                       isScrollControlled: true,
                       backgroundColor: Colors.transparent,
-                      barrierColor: Color(0x00000000),
+                      barrierColor: const Color(0x00000000),
                       enableDrag: false,
                       context: context,
                       builder: (context) {
@@ -157,7 +154,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                               : FocusScope.of(context).unfocus(),
                           child: Padding(
                             padding: MediaQuery.viewInsetsOf(context),
-                            child: RunReportWidget(),
+                            child: const RunReportWidget(),
                           ),
                         );
                       },
@@ -177,21 +174,21 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                     child: Column(
                       children: [
                         Align(
-                          alignment: Alignment(0.0, 0),
+                          alignment: const Alignment(0.0, 0),
                           child: TabBar(
                             labelColor: FlutterFlowTheme.of(context).primary,
                             labelStyle: FlutterFlowTheme.of(context).bodyMedium,
-                            unselectedLabelStyle: TextStyle(),
+                            unselectedLabelStyle: const TextStyle(),
                             indicatorColor:
                                 FlutterFlowTheme.of(context).secondary,
                             tabs: [
-                              Tab(
+                              const Tab(
                                 text: 'Pending',
                                 icon: FaIcon(
                                   FontAwesomeIcons.userClock,
                                 ),
                               ),
-                              Tab(
+                              const Tab(
                                 text: 'Status',
                                 icon: FaIcon(
                                   FontAwesomeIcons.solidThumbsUp,
@@ -232,7 +229,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                   }
                                   List<PackagesRecord> tabPackagesRecordList =
                                       snapshot.data!;
-                                  return Tab(
+                                  return const Tab(
                                     text: 'Packed',
                                     icon: Icon(
                                       Icons.all_inbox_sharp,
@@ -288,7 +285,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                       listViewPackagesRecordList =
                                       snapshot.data!;
                                   if (listViewPackagesRecordList.isEmpty) {
-                                    return Center(
+                                    return const Center(
                                       child: EmptyWidget(),
                                     );
                                   }
@@ -302,8 +299,8 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                           listViewPackagesRecordList[
                                               listViewIndex];
                                       return Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            16.0, 16.0, 16.0, 0.0),
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(16.0, 16.0, 16.0, 0.0),
                                         child: Container(
                                           width: 100.0,
                                           decoration: BoxDecoration(
@@ -313,13 +310,14 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                 BorderRadius.circular(8.0),
                                           ),
                                           child: Padding(
-                                            padding: EdgeInsets.all(10.0),
+                                            padding: const EdgeInsets.all(10.0),
                                             child: Column(
                                               mainAxisSize: MainAxisSize.max,
                                               children: [
                                                 Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
+                                                  padding:
+                                                      const EdgeInsetsDirectional
+                                                          .fromSTEB(
                                                           0.0, 0.0, 0.0, 10.0),
                                                   child: Row(
                                                     mainAxisSize:
@@ -364,8 +362,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                             backgroundColor:
                                                                 Colors
                                                                     .transparent,
-                                                            barrierColor: Color(
-                                                                0x00000000),
+                                                            barrierColor:
+                                                                const Color(
+                                                                    0x00000000),
                                                             enableDrag: false,
                                                             context: context,
                                                             builder: (context) {
@@ -412,12 +411,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                   children: [
                                                     Padding(
                                                       padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  0.0,
-                                                                  0.0,
-                                                                  5.0,
-                                                                  0.0),
+                                                          const EdgeInsetsDirectional
+                                                              .fromSTEB(0.0,
+                                                              0.0, 5.0, 0.0),
                                                       child: Text(
                                                         listViewPackagesRecord
                                                             .quantity
@@ -448,8 +444,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                   ],
                                                 ),
                                                 Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
+                                                  padding:
+                                                      const EdgeInsetsDirectional
+                                                          .fromSTEB(
                                                           0.0, 8.0, 0.0, 15.0),
                                                   child: Row(
                                                     mainAxisSize:
@@ -483,8 +480,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                               ),
                                                               Expanded(
                                                                 child: Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
+                                                                  padding:
+                                                                      const EdgeInsetsDirectional
+                                                                          .fromSTEB(
                                                                           5.0,
                                                                           0.0,
                                                                           0.0,
@@ -516,12 +514,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                       Expanded(
                                                         child: Padding(
                                                           padding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      5.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  0.0,
+                                                                  5.0,
+                                                                  0.0),
                                                           child: Container(
                                                             width: 100.0,
                                                             height: 29.6,
@@ -550,12 +548,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                 Expanded(
                                                                   child:
                                                                       Padding(
-                                                                    padding: EdgeInsetsDirectional
+                                                                    padding: const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            5.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        5.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                     child: Text(
                                                                       listViewPackagesRecord
                                                                           .productId
@@ -584,8 +582,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                   ),
                                                 ),
                                                 Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
+                                                  padding:
+                                                      const EdgeInsetsDirectional
+                                                          .fromSTEB(
                                                           0.0, 0.0, 0.0, 15.0),
                                                   child: Row(
                                                     mainAxisSize:
@@ -619,8 +618,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                               ),
                                                               Expanded(
                                                                 child: Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
+                                                                  padding:
+                                                                      const EdgeInsetsDirectional
+                                                                          .fromSTEB(
                                                                           5.0,
                                                                           0.0,
                                                                           0.0,
@@ -655,12 +655,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                       Expanded(
                                                         child: Padding(
                                                           padding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      5.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  0.0,
+                                                                  5.0,
+                                                                  0.0),
                                                           child: Container(
                                                             width: 100.0,
                                                             height: 29.6,
@@ -689,12 +689,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                 Expanded(
                                                                   child:
                                                                       Padding(
-                                                                    padding: EdgeInsetsDirectional
+                                                                    padding: const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            5.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        5.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                     child: Text(
                                                                       listViewPackagesRecord
                                                                           .vendorId
@@ -741,19 +741,13 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                         width: 130.0,
                                                         height: 40.0,
                                                         padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    0.0,
-                                                                    0.0,
-                                                                    0.0),
+                                                            const EdgeInsetsDirectional
+                                                                .fromSTEB(0.0,
+                                                                0.0, 0.0, 0.0),
                                                         iconPadding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    0.0,
-                                                                    0.0,
-                                                                    0.0),
+                                                            const EdgeInsetsDirectional
+                                                                .fromSTEB(0.0,
+                                                                0.0, 0.0, 0.0),
                                                         color:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -765,13 +759,14 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                 .override(
                                                                   fontFamily:
                                                                       'Poppins',
-                                                                  color: Color(
+                                                                  color: const Color(
                                                                       0xFFFF0000),
                                                                   fontSize:
                                                                       14.0,
                                                                 ),
                                                         elevation: 0.0,
-                                                        borderSide: BorderSide(
+                                                        borderSide:
+                                                            const BorderSide(
                                                           color: Colors
                                                               .transparent,
                                                           width: 1.0,
@@ -805,17 +800,18 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                       .primaryBtnText,
                                                                 ),
                                                               ),
-                                                              duration: Duration(
-                                                                  milliseconds:
-                                                                      4000),
+                                                              duration:
+                                                                  const Duration(
+                                                                      milliseconds:
+                                                                          4000),
                                                               backgroundColor:
-                                                                  Color(
+                                                                  const Color(
                                                                       0xFF068C1A),
                                                             ),
                                                           );
                                                         },
                                                         text: 'Packed',
-                                                        icon: Icon(
+                                                        icon: const Icon(
                                                           Icons.thumb_up,
                                                           size: 15.0,
                                                         ),
@@ -824,19 +820,19 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                           width: 130.0,
                                                           height: 50.0,
                                                           padding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      0.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0),
                                                           iconPadding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      0.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0,
+                                                                  0.0),
                                                           color: FlutterFlowTheme
                                                                   .of(context)
                                                               .secondary,
@@ -855,7 +851,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                   ),
                                                           elevation: 2.0,
                                                           borderSide:
-                                                              BorderSide(
+                                                              const BorderSide(
                                                             color: Colors
                                                                 .transparent,
                                                             width: 0.0,
@@ -923,7 +919,8 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                       ),
                                     ),
                                   ),
-                                  noItemsFoundIndicatorBuilder: (_) => Center(
+                                  noItemsFoundIndicatorBuilder: (_) =>
+                                      const Center(
                                     child: EmptyWidget(),
                                   ),
                                   itemBuilder: (context, _, listViewIndex) {
@@ -931,8 +928,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                         .listViewPagingController2!
                                         .itemList![listViewIndex];
                                     return Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          16.0, 16.0, 16.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              16.0, 16.0, 16.0, 0.0),
                                       child: Container(
                                         width: 100.0,
                                         height: 183.2,
@@ -943,13 +941,14 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                               BorderRadius.circular(8.0),
                                         ),
                                         child: Padding(
-                                          padding: EdgeInsets.all(10.0),
+                                          padding: const EdgeInsets.all(10.0),
                                           child: Column(
                                             mainAxisSize: MainAxisSize.max,
                                             children: [
                                               Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
+                                                padding:
+                                                    const EdgeInsetsDirectional
+                                                        .fromSTEB(
                                                         0.0, 0.0, 0.0, 10.0),
                                                 child: Row(
                                                   mainAxisSize:
@@ -1002,12 +1001,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                   Expanded(
                                                     child: Padding(
                                                       padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  0.0,
-                                                                  0.0,
-                                                                  16.0,
-                                                                  0.0),
+                                                          const EdgeInsetsDirectional
+                                                              .fromSTEB(0.0,
+                                                              0.0, 16.0, 0.0),
                                                       child: Text(
                                                         listViewPackagesRecord
                                                             .status,
@@ -1025,7 +1021,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                                   ? FlutterFlowTheme.of(
                                                                           context)
                                                                       .secondary
-                                                                  : Color(
+                                                                  : const Color(
                                                                       0xFFB51414),
                                                               fontSize: 16.0,
                                                             ),
@@ -1035,8 +1031,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                 ],
                                               ),
                                               Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
+                                                padding:
+                                                    const EdgeInsetsDirectional
+                                                        .fromSTEB(
                                                         0.0, 8.0, 0.0, 15.0),
                                                 child: Row(
                                                   mainAxisSize:
@@ -1070,12 +1067,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                             Expanded(
                                                               child: Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            5.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        5.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   listViewPackagesRecord
                                                                       .productId
@@ -1103,12 +1100,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                     Expanded(
                                                       child: Padding(
                                                         padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    0.0,
-                                                                    5.0,
-                                                                    0.0),
+                                                            const EdgeInsetsDirectional
+                                                                .fromSTEB(0.0,
+                                                                0.0, 5.0, 0.0),
                                                         child: Container(
                                                           width: 100.0,
                                                           height: 29.6,
@@ -1136,8 +1130,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                               ),
                                                               Expanded(
                                                                 child: Padding(
-                                                                  padding: EdgeInsetsDirectional
-                                                                      .fromSTEB(
+                                                                  padding:
+                                                                      const EdgeInsetsDirectional
+                                                                          .fromSTEB(
                                                                           5.0,
                                                                           0.0,
                                                                           0.0,
@@ -1200,12 +1195,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                           Expanded(
                                                             child: Padding(
                                                               padding:
-                                                                  EdgeInsetsDirectional
+                                                                  const EdgeInsetsDirectional
                                                                       .fromSTEB(
-                                                                          5.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0),
+                                                                      5.0,
+                                                                      0.0,
+                                                                      0.0,
+                                                                      0.0),
                                                               child: Text(
                                                                 valueOrDefault<
                                                                     String>(
@@ -1237,12 +1232,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                   Expanded(
                                                     child: Padding(
                                                       padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  0.0,
-                                                                  0.0,
-                                                                  5.0,
-                                                                  0.0),
+                                                          const EdgeInsetsDirectional
+                                                              .fromSTEB(0.0,
+                                                              0.0, 5.0, 0.0),
                                                       child: Container(
                                                         width: 100.0,
                                                         height: 29.6,
@@ -1270,12 +1262,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                             Expanded(
                                                               child: Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            5.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        5.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   listViewPackagesRecord
                                                                       .deliveryAgentId
@@ -1314,14 +1306,15 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                 ),
                               ),
                               Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     16.0, 0.0, 16.0, 0.0),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.max,
                                   children: [
                                     Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 16.0, 0.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 16.0, 0.0, 0.0),
                                       child: Container(
                                         width: double.infinity,
                                         decoration: BoxDecoration(
@@ -1331,7 +1324,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                               BorderRadius.circular(10.0),
                                         ),
                                         child: Padding(
-                                          padding: EdgeInsets.all(20.0),
+                                          padding: const EdgeInsets.all(20.0),
                                           child: Builder(
                                             builder: (context) {
                                               final orderByItem = functions
@@ -1349,9 +1342,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                           orderByItemIndex];
                                                   return Padding(
                                                     padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 5.0,
-                                                                0.0, 5.0),
+                                                        const EdgeInsetsDirectional
+                                                            .fromSTEB(
+                                                            0.0, 5.0, 0.0, 5.0),
                                                     child: Row(
                                                       mainAxisSize:
                                                           MainAxisSize.max,
@@ -1399,8 +1392,8 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                     ),
                                     Expanded(
                                       child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 16.0, 0.0, 0.0),
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(0.0, 16.0, 0.0, 0.0),
                                         child: Builder(
                                           builder: (context) {
                                             final orderByPackages =
@@ -1418,8 +1411,9 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                     orderByPackages[
                                                         orderByPackagesIndex];
                                                 return Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
+                                                  padding:
+                                                      const EdgeInsetsDirectional
+                                                          .fromSTEB(
                                                           0.0, 0.0, 0.0, 10.0),
                                                   child: Container(
                                                     width: 100.0,
@@ -1444,12 +1438,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                       children: [
                                                         Padding(
                                                           padding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      5.0,
-                                                                      0.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  5.0,
+                                                                  0.0,
+                                                                  0.0),
                                                           child: Row(
                                                             mainAxisSize:
                                                                 MainAxisSize
@@ -1460,12 +1454,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                             children: [
                                                               Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            16.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        16.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   orderByPackagesItem
                                                                       .productName,
@@ -1482,12 +1476,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                               ),
                                                               Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            0.0,
-                                                                            0.0,
-                                                                            16.0,
-                                                                            0.0),
+                                                                        0.0,
+                                                                        0.0,
+                                                                        16.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   valueOrDefault<
                                                                       String>(
@@ -1510,12 +1504,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                         ),
                                                         Padding(
                                                           padding:
-                                                              EdgeInsetsDirectional
+                                                              const EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
-                                                                      5.0,
-                                                                      0.0,
-                                                                      0.0),
+                                                                  0.0,
+                                                                  5.0,
+                                                                  0.0,
+                                                                  0.0),
                                                           child: Row(
                                                             mainAxisSize:
                                                                 MainAxisSize
@@ -1526,12 +1520,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                             children: [
                                                               Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            16.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
+                                                                        16.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   dateTimeFormat(
                                                                       'd/M h:mm a',
@@ -1544,12 +1538,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                                                               ),
                                                               Padding(
                                                                 padding:
-                                                                    EdgeInsetsDirectional
+                                                                    const EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            0.0,
-                                                                            0.0,
-                                                                            16.0,
-                                                                            0.0),
+                                                                        0.0,
+                                                                        0.0,
+                                                                        16.0,
+                                                                        0.0),
                                                                 child: Text(
                                                                   dateTimeFormat(
                                                                       'd/M h:mm a',
