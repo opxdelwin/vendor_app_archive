@@ -37,7 +37,6 @@ class _PurchasePriceUpdaterWidgetState
 
     _model.purchasePriceController ??= TextEditingController(
         text: widget.productDoc?.purchasePrice.toString());
-    _model.purchasePriceFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -72,8 +71,6 @@ class _PurchasePriceUpdaterWidgetState
             Expanded(
               child: TextFormField(
                 controller: _model.purchasePriceController,
-                focusNode: _model.purchasePriceFocusNode,
-                autofocus: true,
                 obscureText: false,
                 decoration: InputDecoration(
                   hintText: 'Products Document',

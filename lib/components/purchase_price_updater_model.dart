@@ -7,7 +7,6 @@ class PurchasePriceUpdaterModel
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for purchasePrice widget.
-  FocusNode? purchasePriceFocusNode;
   TextEditingController? purchasePriceController;
   String? Function(BuildContext, String?)? purchasePriceControllerValidator;
 
@@ -18,7 +17,6 @@ class PurchasePriceUpdaterModel
 
   @override
   void dispose() {
-    purchasePriceFocusNode?.dispose();
     purchasePriceController?.dispose();
   }
 
