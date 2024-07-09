@@ -101,7 +101,8 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                   padding: const EdgeInsets.all(20.0),
                   child: GridView(
                     padding: EdgeInsets.zero,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       crossAxisSpacing: 20.0,
                       mainAxisSpacing: 20.0,
@@ -193,24 +194,13 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                         onTap: () async {
                           await showModalBottomSheet(
                             isScrollControlled: true,
-                            backgroundColor: Colors.transparent,
-                            barrierColor: const Color(0x00000000),
                             enableDrag: false,
                             context: context,
                             builder: (context) {
-                              return GestureDetector(
-                                onTap: () => _model.unfocusNode.canRequestFocus
-                                    ? FocusScope.of(context)
-                                        .requestFocus(_model.unfocusNode)
-                                    : FocusScope.of(context).unfocus(),
-                                child: Padding(
-                                  padding: MediaQuery.viewInsetsOf(context),
-                                  child: SizedBox(
-                                    height: 400.0,
-                                    child: ProfilePopupWidget(
-                                      userId: currentUserUid,
-                                    ),
-                                  ),
+                              return Padding(
+                                padding: MediaQuery.viewInsetsOf(context),
+                                child: ProfilePopupWidget(
+                                  userId: currentUserUid,
                                 ),
                               );
                             },
