@@ -45,6 +45,11 @@ class ProductsRecord extends FirestoreRecord {
   bool get showIf => _showIf ?? false;
   bool hasShowIf() => _showIf != null;
 
+  // "barcode" field.
+  String? _barcode;
+  String get barcode => _barcode ?? '';
+  bool hasBarcode() => _barcode != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
@@ -54,6 +59,7 @@ class ProductsRecord extends FirestoreRecord {
     _purchasePrice = castToType<double>(snapshotData['purchase_price']);
     _vendorId = snapshotData['vendor_id'] as String?;
     _showIf = snapshotData['show_if'] as bool?;
+    _barcode = snapshotData['barcode'] as String?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -126,6 +132,7 @@ class ProductsRecordDocumentEquality implements Equality<ProductsRecord> {
         e1?.productName == e2?.productName &&
         e1?.purchasePrice == e2?.purchasePrice &&
         e1?.vendorId == e2?.vendorId &&
+        e1?.barcode == e2?.barcode &&
         e1?.showIf == e2?.showIf;
   }
 
@@ -136,6 +143,7 @@ class ProductsRecordDocumentEquality implements Equality<ProductsRecord> {
         e?.productName,
         e?.purchasePrice,
         e?.vendorId,
+        e?.barcode,
         e?.showIf
       ]);
 

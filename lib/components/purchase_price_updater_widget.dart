@@ -1,3 +1,5 @@
+import 'package:easy_debounce/easy_debounce.dart';
+
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -37,7 +39,6 @@ class _PurchasePriceUpdaterWidgetState
 
     _model.purchasePriceController ??= TextEditingController(
         text: widget.productDoc?.purchasePrice.toString());
-    _model.purchasePriceFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -47,6 +48,33 @@ class _PurchasePriceUpdaterWidgetState
     _model.maybeDispose();
 
     super.dispose();
+  }
+
+  Future<void> updatePrice({
+    required bool waitBeforeTrigger,
+  }) async {
+    EasyDebounce.debounce(
+      widget.productDoc!.barcode,
+      waitBeforeTrigger ? const Duration(seconds: 8) : Duration.zero,
+      () async {
+        final didChange = await _model.updateProductPrice(context);
+
+        if (!didChange || !mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Purchase Value Updated ${waitBeforeTrigger ? 'Automatically ' : ''}',
+              style: TextStyle(
+                color: FlutterFlowTheme.of(context).primaryText,
+              ),
+            ),
+            duration: const Duration(milliseconds: 4000),
+            backgroundColor: FlutterFlowTheme.of(context).secondary,
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -72,9 +100,10 @@ class _PurchasePriceUpdaterWidgetState
             Expanded(
               child: TextFormField(
                 controller: _model.purchasePriceController,
-                focusNode: _model.purchasePriceFocusNode,
-                autofocus: true,
                 obscureText: false,
+                onChanged: (_) => updatePrice(
+                  waitBeforeTrigger: true,
+                ),
                 decoration: InputDecoration(
                   hintText: 'Products Document',
                   hintStyle: FlutterFlowTheme.of(context).bodySmall,
@@ -134,40 +163,9 @@ class _PurchasePriceUpdaterWidgetState
                 color: FlutterFlowTheme.of(context).secondary,
                 size: 30.0,
               ),
-              onPressed: () async {
-                if (_model.purchasePriceController.text == '') {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Not Valid Input',
-                        style: TextStyle(
-                          color: FlutterFlowTheme.of(context).accent1,
-                        ),
-                      ),
-                      duration: const Duration(milliseconds: 4000),
-                      backgroundColor: FlutterFlowTheme.of(context).error,
-                    ),
-                  );
-                } else {
-                  await widget.productDoc!.reference
-                      .update(createProductsRecordData(
-                    purchasePrice:
-                        double.tryParse(_model.purchasePriceController.text),
-                  ));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Purchase Value Updated',
-                        style: TextStyle(
-                          color: FlutterFlowTheme.of(context).primaryText,
-                        ),
-                      ),
-                      duration: const Duration(milliseconds: 4000),
-                      backgroundColor: FlutterFlowTheme.of(context).secondary,
-                    ),
-                  );
-                }
-              },
+              onPressed: () => updatePrice(
+                waitBeforeTrigger: false,
+              ),
             ),
           ],
         ),

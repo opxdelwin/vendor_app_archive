@@ -176,10 +176,10 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                         fontSize: 16.0,
                         fontWeight: FontWeight.w600,
                       ),
-                  elevation: 2.0,
+                  elevation: 1.0,
                   borderSide: const BorderSide(
-                    color: Colors.transparent,
-                    width: 1.0,
+                    color: Color(0xFFFF0000),
+                    width: 1,
                   ),
                 ),
               ),
