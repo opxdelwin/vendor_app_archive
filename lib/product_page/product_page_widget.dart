@@ -1,3 +1,4 @@
+import 'package:mysanji_vendor_app/components/popups/product_filter/product_filter_popup.dart';
 import 'package:mysanji_vendor_app/product_page/product_item_tile.dart';
 
 import '/auth/firebase_auth/auth_util.dart';
@@ -31,6 +32,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ProductPageModel());
+    _model.addListener(() => safeSetState(() {}));
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -89,6 +91,20 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
           ),
           centerTitle: true,
           elevation: 2.0,
+          actions: [
+            IconButton(
+              onPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (_) => ProductFilterPopup(model: _model),
+                );
+              },
+              icon: const Icon(
+                Icons.filter_list_alt,
+                color: Colors.white,
+              ),
+            )
+          ],
         ),
         body: SafeArea(
           top: true,
