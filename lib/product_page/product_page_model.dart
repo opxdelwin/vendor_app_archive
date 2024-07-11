@@ -32,18 +32,7 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   void initState(BuildContext context) {
     listeners = [];
     _switchValue ??= true;
-    productsQuery = queryProductsRecord(
-      parent: FFAppState().branchRef,
-      queryBuilder: (productsRecord) => productsRecord
-          .where(
-            'vendor_id',
-            isEqualTo: currentUserUid != '' ? currentUserUid : null,
-          )
-          .where(
-            'show_if',
-            isEqualTo: switchValue,
-          ),
-    );
+    updateQuery();
   }
 
   @override
@@ -79,6 +68,7 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
               'show_if',
               isEqualTo: switchValue,
             );
+
         if (searchKeyController.text != '') {
           productsRecord = productsRecord.whereArrayContainsAny(
             'keyword',
