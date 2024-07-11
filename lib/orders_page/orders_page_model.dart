@@ -35,36 +35,4 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
   /// Action blocks are added here.
 
   /// Additional helper methods are added here.
-
-  PagingController<DocumentSnapshot?, PackagesRecord> setListViewController2(
-    Query query, {
-    DocumentReference<Object?>? parent,
-  }) {
-    listViewPagingController2 ??= _createListViewController2(query, parent);
-    if (listViewPagingQuery2 != query) {
-      listViewPagingQuery2 = query;
-      listViewPagingController2?.refresh();
-    }
-    return listViewPagingController2!;
-  }
-
-  PagingController<DocumentSnapshot?, PackagesRecord>
-      _createListViewController2(
-    Query query,
-    DocumentReference<Object?>? parent,
-  ) {
-    final controller =
-        PagingController<DocumentSnapshot?, PackagesRecord>(firstPageKey: null);
-    return controller
-      ..addPageRequestListener(
-        (nextPageMarker) => queryPackagesRecordPage(
-          parent: parent,
-          queryBuilder: (_) => listViewPagingQuery2 ??= query,
-          nextPageMarker: nextPageMarker,
-          controller: controller,
-          pageSize: 4,
-          isStream: false,
-        ),
-      );
-  }
 }
