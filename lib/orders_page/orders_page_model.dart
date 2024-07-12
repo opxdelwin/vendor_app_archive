@@ -1,3 +1,6 @@
+import 'package:flutter/widgets.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
+
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'orders_page_widget.dart' show OrdersPageWidget;
@@ -35,4 +38,32 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
   /// Action blocks are added here.
 
   /// Additional helper methods are added here.
+
+  static Future<void> markPackageAsPacked({
+    required DocumentReference ref,
+    required BuildContext context,
+  }) async {
+    await ref.update(createPackagesRecordData(
+      status: 'packed',
+      packedTime: getCurrentTimestamp,
+    ));
+
+    if (!context.mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Status Updated',
+          style: TextStyle(
+            color: FlutterFlowTheme.of(context).primaryBtnText,
+          ),
+        ),
+        duration: const Duration(milliseconds: 4000),
+        backgroundColor: const Color(0xFF068C1A),
+      ),
+    );
+    return;
+  }
 }
