@@ -170,7 +170,6 @@ class PendingOrderTab extends StatelessWidget {
                                       await showModalBottomSheet(
                                         isScrollControlled: true,
                                         backgroundColor: Colors.transparent,
-                                        barrierColor: const Color(0x00000000),
                                         enableDrag: false,
                                         context: context,
                                         builder: (context) {
