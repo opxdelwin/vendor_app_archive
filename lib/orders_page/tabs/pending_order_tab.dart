@@ -44,7 +44,8 @@ class PendingOrderTab extends StatelessWidget {
         'packageID : ${package.packageId}\n'
         'orderID   : ${package.orderId}\n'
         'status    : ${package.status}\n'
-        'customer  : ${package.customerName}\n\n'
+        'customer  : ${package.customerName}\n'
+        'Phone Num : ${package.phoneNumber}\n\n'
         'message   : ';
 
     final apiResponse = await CustomerCareNumber.call(
