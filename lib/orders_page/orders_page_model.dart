@@ -1,3 +1,6 @@
+import 'package:flutter/widgets.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
+
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'orders_page_widget.dart' show OrdersPageWidget;
@@ -36,35 +39,31 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
 
   /// Additional helper methods are added here.
 
-  PagingController<DocumentSnapshot?, PackagesRecord> setListViewController2(
-    Query query, {
-    DocumentReference<Object?>? parent,
-  }) {
-    listViewPagingController2 ??= _createListViewController2(query, parent);
-    if (listViewPagingQuery2 != query) {
-      listViewPagingQuery2 = query;
-      listViewPagingController2?.refresh();
-    }
-    return listViewPagingController2!;
-  }
+  static Future<void> markPackageAsPacked({
+    required DocumentReference ref,
+    required BuildContext context,
+  }) async {
+    await ref.update(createPackagesRecordData(
+      status: 'packed',
+      packedTime: getCurrentTimestamp,
+    ));
 
-  PagingController<DocumentSnapshot?, PackagesRecord>
-      _createListViewController2(
-    Query query,
-    DocumentReference<Object?>? parent,
-  ) {
-    final controller =
-        PagingController<DocumentSnapshot?, PackagesRecord>(firstPageKey: null);
-    return controller
-      ..addPageRequestListener(
-        (nextPageMarker) => queryPackagesRecordPage(
-          parent: parent,
-          queryBuilder: (_) => listViewPagingQuery2 ??= query,
-          nextPageMarker: nextPageMarker,
-          controller: controller,
-          pageSize: 4,
-          isStream: false,
+    if (!context.mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Status Updated',
+          style: TextStyle(
+            color: FlutterFlowTheme.of(context).primaryBtnText,
+          ),
         ),
-      );
+        duration: const Duration(milliseconds: 4000),
+        backgroundColor: const Color(0xFF068C1A),
+      ),
+    );
+    return;
   }
 }
