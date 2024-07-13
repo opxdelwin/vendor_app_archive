@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
+import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
 import 'package:mysanji_vendor_app/backend/backend.dart';
+import 'package:mysanji_vendor_app/backend/schema/packages_record.dart';
 import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/components/update_quantity_widget.dart';
+import 'package:mysanji_vendor_app/components/url_launcher.dart';
 import 'package:mysanji_vendor_app/flutter_flow/custom_functions.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_icon_button.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
@@ -15,6 +19,41 @@ import 'package:url_launcher/url_launcher.dart';
 
 class PendingOrderTab extends StatelessWidget {
   const PendingOrderTab({super.key});
+
+  Future<void> reportPackage({
+    required PackagesRecord package,
+    required BuildContext context,
+  }) async {
+    if (FFAppState().branchRef == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Error With AppState. Logout and restart the app.',
+            style: TextStyle(
+              color: Colors.white,
+            ),
+          ),
+          duration: const Duration(milliseconds: 4000),
+          backgroundColor: FlutterFlowTheme.of(context).error,
+        ),
+      );
+      return;
+    }
+
+    final message = '*----- Report Package -----*\n'
+        'packageID : ${package.packageId}\n'
+        'orderID   : ${package.orderId}\n'
+        'status    : ${package.status}\n'
+        'customer  : ${package.customerName}\n\n'
+        'message   : ';
+
+    final apiResponse = await CustomerCareNumber.call(
+      branchCode: FFAppState().branchRef!.id,
+    );
+    final number = Map.from(apiResponse.jsonBody)['customer_care_number'];
+
+    await UrlLauncher.launchWhatsapp(phone: number, message: message);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -275,12 +314,10 @@ class PendingOrderTab extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 FFButtonWidget(
-                                  onPressed: () async {
-                                    await launchUrl(Uri(
-                                      scheme: 'tel',
-                                      path: '+916381387763',
-                                    ));
-                                  },
+                                  onPressed: () => reportPackage(
+                                    context: context,
+                                    package: listViewPackagesRecord,
+                                  ),
                                   text: 'Report Issue',
                                   options: FFButtonOptions(
                                     width: 130.0,
