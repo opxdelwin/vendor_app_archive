@@ -92,70 +92,74 @@ class PendingOrderTab extends StatelessWidget {
             child: EmptyWidget(),
           );
         }
-        return Column(
-          children: [
-            Padding(
-              padding:
-                  const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondary,
-                  borderRadius: BorderRadius.circular(10.0),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Builder(
-                    builder: (context) {
-                      final orderByItem = newCustomFunction2(
-                        listViewPackagesRecordList.toList(),
-                      ).toList();
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding:
+                    const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: FlutterFlowTheme.of(context).secondary,
+                    borderRadius: BorderRadius.circular(10.0),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Builder(
+                      builder: (context) {
+                        final orderByItem = newCustomFunction2(
+                          listViewPackagesRecordList.toList(),
+                        ).toList();
 
-                      return Column(
-                        mainAxisSize: MainAxisSize.max,
-                        children: List.generate(orderByItem.length,
-                            (orderByItemIndex) {
-                          final orderByItemItem = orderByItem[orderByItemIndex];
-                          return Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                                0.0, 5.0, 0.0, 5.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  orderByItemItem.productName,
-                                  style:
-                                      FlutterFlowTheme.of(context).bodyMedium,
-                                ),
-                                Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Text(
-                                      orderByItemItem.quantity.toString(),
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium,
-                                    ),
-                                    Text(
-                                      orderByItemItem.unit,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium,
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          );
-                        }),
-                      );
-                    },
+                        return Column(
+                          mainAxisSize: MainAxisSize.max,
+                          children: List.generate(orderByItem.length,
+                              (orderByItemIndex) {
+                            final orderByItemItem =
+                                orderByItem[orderByItemIndex];
+                            return Padding(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 5.0, 0.0, 5.0),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    orderByItemItem.productName,
+                                    style:
+                                        FlutterFlowTheme.of(context).bodyMedium,
+                                  ),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Text(
+                                        orderByItemItem.quantity.toString(),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium,
+                                      ),
+                                      Text(
+                                        orderByItemItem.unit,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium,
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
-            ),
-            Expanded(
-              child: ListView.builder(
+              ListView.builder(
                 padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
                 scrollDirection: Axis.vertical,
                 itemCount: listViewPackagesRecordList.length,
                 itemBuilder: (context, listViewIndex) {
@@ -396,8 +400,8 @@ class PendingOrderTab extends StatelessWidget {
                   );
                 },
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
