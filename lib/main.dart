@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -32,6 +33,10 @@ void main() async {
 Future<void> useEmulators() async {
   print("Using emulators");
   const String host = '10.0.2.2'; //AVD localhost IP
+
+  FirebaseFunctionGroup.baseUrl =
+      'http://$host:5001/mysanji-dev/us-central1/app';
+
   await FirebaseAuth.instance.useAuthEmulator(host, 9099);
   FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
 }

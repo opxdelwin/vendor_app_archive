@@ -103,7 +103,12 @@ class PackagesRecord extends FirestoreRecord {
   // "product_name" field.
   String? _productName;
   String get productName => _productName ?? '';
-  bool hasProductName() => _productName != null;
+  bool hasPhoneNumber() => _productName != null;
+
+  // "phone_number" field.
+  String? _phoneNumber;
+  String get phoneNumber => _phoneNumber ?? '';
+  bool hasProductName() => _phoneNumber != null;
 
   // "packed_time" field.
   DateTime? _packedTime;
@@ -126,6 +131,7 @@ class PackagesRecord extends FirestoreRecord {
     _pickedTime = snapshotData['picked_time'] as DateTime?;
     _deliveredTime = snapshotData['delivered_time'] as DateTime?;
     _orderId = snapshotData['order_id'] as String?;
+    _phoneNumber = snapshotData['phone_number'] as String?;
     _customerName = snapshotData['customer_name'] as String?;
     _shopName = snapshotData['shop_name'] as String?;
     _userId = snapshotData['user_id'] as String?;
@@ -181,6 +187,7 @@ Map<String, dynamic> createPackagesRecordData({
   String? unit,
   String? packageId,
   String? productId,
+  String? phoneNumber,
   String? vendorId,
   String? deliveryAgentId,
   String? priceListType,
@@ -201,6 +208,7 @@ Map<String, dynamic> createPackagesRecordData({
       'location': location,
       'quantity': quantity,
       'unit': unit,
+      'phone_number': phoneNumber,
       'package_id': packageId,
       'product_id': productId,
       'vendor_id': vendorId,
@@ -236,6 +244,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e1?.vendorId == e2?.vendorId &&
         e1?.deliveryAgentId == e2?.deliveryAgentId &&
         e1?.priceListType == e2?.priceListType &&
+        e1?.phoneNumber == e2?.phoneNumber &&
         e1?.pickedTime == e2?.pickedTime &&
         e1?.deliveredTime == e2?.deliveredTime &&
         e1?.orderId == e2?.orderId &&
@@ -260,6 +269,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e?.deliveryAgentId,
         e?.priceListType,
         e?.pickedTime,
+        e?.phoneNumber,
         e?.deliveredTime,
         e?.orderId,
         e?.customerName,

@@ -6,6 +6,11 @@ export 'api_manager.dart' show ApiCallResponse;
 
 const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 
+class FirebaseFunctionGroup {
+  static String baseUrl =
+      'https://us-central1-mysanji-dev.cloudfunctions.net/app';
+}
+
 class RunReportCall {
   static Future<ApiCallResponse> call({
     String? vendorId = '',
@@ -27,6 +32,30 @@ class RunReportCall {
       headers: {},
       params: {},
       body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
+class CustomerCareNumber {
+  static Future<ApiCallResponse> call({
+    String? branchCode = '',
+  }) async {
+    final ffApiRequestBody = {
+      "branch_code": branchCode,
+    };
+    return ApiManager.instance.makeApiCall(
+      callName: 'checkCustomerCareNumber',
+      apiUrl: '${FirebaseFunctionGroup.baseUrl}/checkCustomerCareNumber',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: jsonEncode(ffApiRequestBody),
       bodyType: BodyType.JSON,
       returnBody: true,
       encodeBodyUtf8: false,
