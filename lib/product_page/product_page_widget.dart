@@ -1,3 +1,5 @@
+import 'package:easy_debounce/easy_debounce.dart';
+import 'package:mysanji_vendor_app/components/popups/product_filter/product_filter_popup.dart';
 import 'package:mysanji_vendor_app/product_page/product_item_tile.dart';
 
 import '/auth/firebase_auth/auth_util.dart';
@@ -31,6 +33,10 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ProductPageModel());
+    _model.searchKeyController ??= TextEditingController();
+    _model.searchKeyFocusNode ??= FocusNode();
+
+    _model.addListener(() => safeSetState(() {}));
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -44,6 +50,55 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final searchbarDecoration = InputDecoration(
+      hintText: 'Search by Product Name',
+      hintStyle: FlutterFlowTheme.of(context).bodySmall.override(
+            fontFamily: 'Poppins',
+            color: FlutterFlowTheme.of(context).primaryText,
+          ),
+      enabledBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0x00000000),
+          width: 1.0,
+        ),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(4.0),
+          topRight: Radius.circular(4.0),
+        ),
+      ),
+      focusedBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0x00000000),
+          width: 1.0,
+        ),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(4.0),
+          topRight: Radius.circular(4.0),
+        ),
+      ),
+      errorBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0x00000000),
+          width: 1.0,
+        ),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(4.0),
+          topRight: Radius.circular(4.0),
+        ),
+      ),
+      focusedErrorBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(
+          color: Color(0x00000000),
+          width: 1.0,
+        ),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(4.0),
+          topRight: Radius.circular(4.0),
+        ),
+      ),
+      contentPadding: const EdgeInsetsDirectional.fromSTEB(18.0, 0.0, 0.0, 0.0),
+    );
+
     if (isiOS) {
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle(
@@ -89,6 +144,20 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
           ),
           centerTitle: true,
           elevation: 2.0,
+          actions: [
+            IconButton(
+              onPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (_) => ProductFilterPopup(model: _model),
+                );
+              },
+              icon: const Icon(
+                Icons.filter_list_alt,
+                color: Colors.white,
+              ),
+            )
+          ],
         ),
         body: SafeArea(
           top: true,
@@ -104,33 +173,80 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                     color: FlutterFlowTheme.of(context).secondary,
                     borderRadius: BorderRadius.circular(10.0),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10.0),
+                  child: Container(
+                    width: double.infinity,
+                    height: 60.0,
+                    decoration: BoxDecoration(
+                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                      boxShadow: const [
+                        BoxShadow(
+                          blurRadius: 2.0,
+                          color: Color(0x33000000),
+                          offset: Offset(0.0, 2.0),
+                        )
+                      ],
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Text(
-                          'Filter by Product Availability',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
+                        Expanded(
+                          child: SizedBox(
+                            width: 60.0,
+                            child: TextFormField(
+                              controller: _model.searchKeyController,
+                              focusNode: _model.searchKeyFocusNode,
+                              onChanged: (_) => EasyDebounce.debounce(
+                                '_model.searchKeyController',
+                                const Duration(milliseconds: 2000),
+                                () => setState(() {
+                                  _model.updateQuery();
+                                }),
+                              ),
+                              obscureText: false,
+                              decoration: searchbarDecoration,
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
                                     fontFamily: 'Poppins',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.bold,
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
                                   ),
+                            ),
+                          ),
                         ),
-                        Switch.adaptive(
-                          value: _model.switchValue ??= true,
-                          onChanged: (newValue) async {
-                            setState(() => _model.switchValue = newValue);
+                        _model.searchKeyController.text == ''
+                            ? Container()
+                            : IconButton.filledTonal(
+                                visualDensity: VisualDensity.compact,
+                                style: ButtonStyle(
+                                  backgroundColor: MaterialStatePropertyAll(
+                                    Colors.grey.shade300,
+                                  ),
+                                ),
+                                onPressed: () => setState(() {
+                                  _model.searchKeyController.text = '';
+                                  _model.updateQuery();
+                                  _model.searchKeyFocusNode?.unfocus();
+                                }),
+                                icon: const Icon(Icons.clear),
+                              ),
+                        FlutterFlowIconButton(
+                          borderColor: Colors.transparent,
+                          borderRadius: 30.0,
+                          borderWidth: 1.0,
+                          buttonSize: 60.0,
+                          icon: Icon(
+                            Icons.search,
+                            color: FlutterFlowTheme.of(context).secondary,
+                            size: 30.0,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _model.updateQuery();
+                              _model.searchKeyFocusNode?.unfocus();
+                            });
                           },
-                          activeColor: FlutterFlowTheme.of(context).primary,
-                          activeTrackColor:
-                              FlutterFlowTheme.of(context).accent1,
-                          inactiveTrackColor:
-                              FlutterFlowTheme.of(context).alternate,
-                          inactiveThumbColor:
-                              FlutterFlowTheme.of(context).secondaryText,
                         ),
                       ],
                     ),
@@ -139,19 +255,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
               ),
               Expanded(
                 child: StreamBuilder<List<ProductsRecord>>(
-                  stream: queryProductsRecord(
-                    parent: FFAppState().branchRef,
-                    queryBuilder: (productsRecord) => productsRecord
-                        .where(
-                          'vendor_id',
-                          isEqualTo:
-                              currentUserUid != '' ? currentUserUid : null,
-                        )
-                        .where(
-                          'show_if',
-                          isEqualTo: _model.switchValue,
-                        ),
-                  ),
+                  stream: _model.productsQuery,
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
                     if (!snapshot.hasData) {
