@@ -35,6 +35,8 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
       length: 3,
       initialIndex: 0,
     )..addListener(() => setState(() {}));
+
+    _model.addListener(() => setState(() {}));
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -75,7 +77,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
             size: 30.0,
           ),
           onPressed: () async {
-            context.pushNamed('homePage');
+            context.pop();
           },
         ),
         title: Text(
@@ -101,18 +103,13 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
               await showModalBottomSheet(
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
-                barrierColor: const Color(0x00000000),
                 enableDrag: false,
                 context: context,
                 builder: (context) {
-                  return GestureDetector(
-                    onTap: () => _model.unfocusNode.canRequestFocus
-                        ? FocusScope.of(context)
-                            .requestFocus(_model.unfocusNode)
-                        : FocusScope.of(context).unfocus(),
-                    child: Padding(
-                      padding: MediaQuery.viewInsetsOf(context),
-                      child: const RunReportWidget(),
+                  return Padding(
+                    padding: MediaQuery.viewInsetsOf(context),
+                    child: RunReportWidget(
+                      ordersPageModel: _model,
                     ),
                   );
                 },
@@ -164,10 +161,17 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                   Expanded(
                     child: TabBarView(
                       controller: _model.tabBarController,
-                      children: const [
-                        PendingOrderTab(),
-                        PackedOrdersTab(),
-                        StatusTab(),
+                      children: [
+                        const PendingOrderTab(),
+                        const PackedOrdersTab(),
+                        StatusTab(
+                          key: ValueKey(
+                            'StatusTab'
+                            '-${_model.lower.millisecondsSinceEpoch}'
+                            ':${_model.upper.millisecondsSinceEpoch}',
+                          ),
+                          ordersPageModel: _model,
+                        ),
                       ],
                     ),
                   ),
