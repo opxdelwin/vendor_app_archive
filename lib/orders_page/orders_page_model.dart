@@ -22,10 +22,37 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
       listViewPagingController2;
   Query? listViewPagingQuery2;
 
+  // datetime for orders searchQuery
+  late DateTime lower;
+  late DateTime upper;
+
+  // listeners
+  late List<Function> listeners;
+
   /// Initialization and disposal methods.
 
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    listeners = [];
+    resetDateTime();
+  }
+
+  void resetDateTime() {
+    final now = DateTime.now();
+    lower = DateTime(now.year, now.month, now.day, 0, 0, 0);
+    upper = DateTime(now.year, now.month, now.day, 23, 59, 59);
+    notifyListeners();
+  }
+
+  void addListener(Function fn) {
+    listeners.add(fn);
+  }
+
+  void notifyListeners() {
+    for (var listener in listeners) {
+      listener.call();
+    }
+  }
 
   @override
   void dispose() {
