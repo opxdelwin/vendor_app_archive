@@ -55,6 +55,14 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
+    final border = OutlineInputBorder(
+      borderSide: BorderSide(
+        color: FlutterFlowTheme.of(context).primaryBackground,
+        width: 2.0,
+      ),
+      borderRadius: BorderRadius.circular(8.0),
+    );
+
     return Material(
       color: Colors.transparent,
       elevation: 5.0,
@@ -68,7 +76,6 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
       ),
       child: Container(
         width: double.infinity,
-        height: 370.0,
         decoration: BoxDecoration(
           color: FlutterFlowTheme.of(context).secondaryBackground,
           borderRadius: const BorderRadius.only(
@@ -91,8 +98,8 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          0.0, 12.0, 0.0, 0.0),
                       child: Container(
                         width: 50.0,
                         height: 4.0,
@@ -109,8 +116,8 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          16.0, 0.0, 0.0, 0.0),
                       child: Text(
                         'Update quantity',
                         style: FlutterFlowTheme.of(context)
@@ -138,8 +145,8 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                   ],
                 ),
                 Padding(
-                  padding:
-                      const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                      16.0, 16.0, 16.0, 0.0),
                   child: TextFormField(
                     controller: _model.quantityController,
                     focusNode: _model.quantityFocusNode,
@@ -147,34 +154,10 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                     decoration: InputDecoration(
                       hintText: 'Enter quantity',
                       hintStyle: FlutterFlowTheme.of(context).bodySmall,
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: FlutterFlowTheme.of(context).primaryBackground,
-                          width: 2.0,
-                        ),
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0x00000000),
-                          width: 2.0,
-                        ),
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0x00000000),
-                          width: 2.0,
-                        ),
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      focusedErrorBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Color(0x00000000),
-                          width: 2.0,
-                        ),
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
+                      enabledBorder: border,
+                      focusedBorder: border,
+                      errorBorder: border,
+                      focusedErrorBorder: border,
                       contentPadding: const EdgeInsetsDirectional.fromSTEB(
                           20.0, 32.0, 20.0, 12.0),
                     ),
@@ -187,8 +170,8 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                   ),
                 ),
                 Padding(
-                  padding:
-                      const EdgeInsetsDirectional.fromSTEB(16.0, 20.0, 16.0, 20.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                      16.0, 20.0, 16.0, 20.0),
                   child: FFButtonWidget(
                     onPressed: () async {
                       if (_model.formKey.currentState == null ||
@@ -196,10 +179,16 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                         return;
                       }
 
+                      _model.quantityFocusNode?.unfocus();
+
                       await widget.productRef!.update(createPackagesRecordData(
                         quantity:
                             double.tryParse(_model.quantityController.text),
                       ));
+
+                      if (!context.mounted) {
+                        return;
+                      }
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -219,10 +208,10 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 55.0,
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                      iconPadding:
-                          const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          0.0, 0.0, 0.0, 0.0),
+                      iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                          0.0, 0.0, 0.0, 0.0),
                       color: FlutterFlowTheme.of(context).primary,
                       textStyle:
                           FlutterFlowTheme.of(context).titleMedium.override(
