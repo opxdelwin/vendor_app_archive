@@ -140,6 +140,10 @@ DateTime dateTimeFromSecondsSinceEpoch(int seconds) {
 
 extension DateTimeConversionExtension on DateTime {
   int get secondsSinceEpoch => (millisecondsSinceEpoch / 1000).round();
+
+  String toHumanReadableFormat() {
+    return DateFormat('MMMM d, yyyy h:mm a').format(this);
+  }
 }
 
 extension DateTimeComparisonOperators on DateTime {
