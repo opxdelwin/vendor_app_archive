@@ -26,11 +26,32 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   // stream query for search based product list
   late Stream<List<ProductsRecord>> productsQuery;
 
+  /// bulk visibility updates
+  bool? _isSelectionVisible;
+  bool get isSelectionVisible => _isSelectionVisible ?? false;
+  set isSelectionVisible(bool? newValue) {
+    _isSelectionVisible = newValue;
+    if (newValue == null || !newValue) {
+      _selectedIndex = [];
+    }
+    notifyListeners();
+  }
+
+  List<int>? _selectedIndex;
+  List<int> get selectedIndex => _selectedIndex ?? [];
+  set selectedIndex(List<int>? newValue) {
+    _selectedIndex = newValue;
+    notifyListeners();
+  }
+
+  late List<ProductsRecord> snapshot;
+
   /// Initialization and disposal methods.
 
   @override
   void initState(BuildContext context) {
     listeners = [];
+    snapshot = [];
     _switchValue ??= true;
     updateQuery();
   }

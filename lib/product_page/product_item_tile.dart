@@ -9,10 +9,12 @@ import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_widgets.dart';
 class ProductItemTile extends StatefulWidget {
   const ProductItemTile({
     required this.record,
+    this.showUpdateStatus = true,
     super.key,
   });
 
   final ProductsRecord record;
+  final bool showUpdateStatus;
 
   @override
   State<ProductItemTile> createState() => _ProductItemTileState();
@@ -23,7 +25,6 @@ class _ProductItemTileState extends State<ProductItemTile> {
   Widget build(BuildContext context) {
     return Container(
       width: 100.0,
-      height: 210.0,
       decoration: BoxDecoration(
         color: FlutterFlowTheme.of(context).secondaryBackground,
         borderRadius: BorderRadius.circular(10.0),
@@ -34,6 +35,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
+            const SizedBox(height: 8),
             Row(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -72,18 +74,20 @@ class _ProductItemTileState extends State<ProductItemTile> {
                   ),
               ],
             ),
+            const SizedBox(height: 16),
             PurchasePriceUpdaterWidget(
               key: widget.key,
               productDoc: widget.record,
             ),
+            const SizedBox(height: 8),
             Padding(
               padding:
-                  const EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  FFButtonWidget(
+                  const EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 10.0, 0.0),
+              child: Visibility(
+                visible: widget.showUpdateStatus,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FFButtonWidget(
                     onPressed: () async {
                       await showModalBottomSheet(
                         isScrollControlled: true,
@@ -99,12 +103,11 @@ class _ProductItemTileState extends State<ProductItemTile> {
                         },
                       ).then((value) => safeSetState(() {}));
                     },
-                    text: 'Update  Status',
+                    text: 'Update Status',
                     options: FFButtonOptions(
-                      width: 130.0,
                       height: 40.0,
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                          0.0, 0.0, 0.0, 0.0),
+                      padding:
+                          const EdgeInsetsDirectional.symmetric(horizontal: 16),
                       iconPadding: const EdgeInsetsDirectional.fromSTEB(
                           0.0, 0.0, 0.0, 0.0),
                       color: FlutterFlowTheme.of(context).secondary,
@@ -122,9 +125,10 @@ class _ProductItemTileState extends State<ProductItemTile> {
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
-                ],
+                ),
               ),
             ),
+            const SizedBox(height: 8),
           ],
         ),
       ),
