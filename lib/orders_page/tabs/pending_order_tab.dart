@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
 import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
 import 'package:mysanji_vendor_app/backend/backend.dart';
-import 'package:mysanji_vendor_app/backend/schema/packages_record.dart';
 import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/components/update_quantity_widget.dart';
 import 'package:mysanji_vendor_app/components/url_launcher.dart';
@@ -15,7 +13,6 @@ import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_widgets.dart';
 import 'package:mysanji_vendor_app/orders_page/orders_page_model.dart';
 import 'package:mysanji_vendor_app/orders_page/widgets/icon_text_info_widget.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class PendingOrderTab extends StatelessWidget {
   const PendingOrderTab({super.key});
