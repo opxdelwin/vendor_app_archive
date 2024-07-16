@@ -6,6 +6,7 @@ import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/orders_page/orders_page_model.dart';
+import 'package:mysanji_vendor_app/orders_page/widgets/icon_text_info_widget.dart';
 
 class StatusTab extends StatelessWidget {
   const StatusTab({
@@ -203,94 +204,24 @@ class StatusTab extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Expanded(
-                                child: Container(
-                                  width: 100.0,
-                                  height: 29.6,
-                                  decoration: BoxDecoration(
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      Icon(
-                                        Icons.shopping_bag,
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondary,
-                                        size: 24.0,
-                                      ),
-                                      Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsetsDirectional
-                                              .fromSTEB(5.0, 0.0, 0.0, 0.0),
-                                          child: Text(
-                                            listViewPackagesRecord.productId
-                                                .maybeHandleOverflow(
-                                                    maxChars: 6),
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  fontFamily: 'Poppins',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  fontSize: 14.0,
-                                                ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  child: IconTextInfoWidget(
+                                iconData: Icons.shopping_bag,
+                                iconColor:
+                                    FlutterFlowTheme.of(context).secondary,
+                                text: listViewPackagesRecord.packageId
+                                    .maybeHandleOverflow(
+                                  maxChars: 8,
+                                  reverse: true,
                                 ),
-                              ),
+                              )),
                               Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 5.0, 0.0),
-                                  child: Container(
-                                    width: 100.0,
-                                    height: 29.6,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        Icon(
-                                          Icons.event_note_sharp,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondary,
-                                          size: 24.0,
-                                        ),
-                                        Expanded(
-                                          child: Padding(
-                                            padding: const EdgeInsetsDirectional
-                                                .fromSTEB(5.0, 0.0, 0.0, 0.0),
-                                            child: Text(
-                                              listViewPackagesRecord.orderId
-                                                  .maybeHandleOverflow(
-                                                      maxChars: 6),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Poppins',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                        fontSize: 14.0,
-                                                      ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
+                                  child: IconTextInfoWidget(
+                                iconData: Icons.event_note_sharp,
+                                iconColor:
+                                    FlutterFlowTheme.of(context).secondary,
+                                text: listViewPackagesRecord.orderId
+                                    .maybeHandleOverflow(maxChars: 6),
+                              )),
                             ],
                           ),
                         ),
@@ -299,96 +230,23 @@ class StatusTab extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
-                              child: Container(
-                                width: 100.0,
-                                height: 29.6,
-                                decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Icon(
-                                      Icons.access_time_outlined,
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondary,
-                                      size: 24.0,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsetsDirectional
-                                            .fromSTEB(5.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          valueOrDefault<String>(
-                                            dateTimeFormat(
-                                                'd/M h:mm a',
-                                                listViewPackagesRecord
-                                                    .orderedTime),
-                                            '0',
-                                          ),
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'Poppins',
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                fontSize: 14.0,
-                                              ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                child: IconTextInfoWidget(
+                              text: valueOrDefault<String>(
+                                dateTimeFormat('d/M h:mm a',
+                                    listViewPackagesRecord.orderedTime),
+                                '0',
                               ),
-                            ),
+                              iconData: Icons.access_time_outlined,
+                              iconColor: FlutterFlowTheme.of(context).secondary,
+                            )),
                             Expanded(
-                              child: Padding(
-                                padding: const EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 5.0, 0.0),
-                                child: Container(
-                                  width: 100.0,
-                                  height: 29.6,
-                                  decoration: BoxDecoration(
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Icon(
-                                        Icons.delivery_dining,
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondary,
-                                        size: 24.0,
-                                      ),
-                                      Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsetsDirectional
-                                              .fromSTEB(5.0, 0.0, 0.0, 0.0),
-                                          child: Text(
-                                            listViewPackagesRecord
-                                                .deliveryAgentId
-                                                .substring(0, 6)
-                                                .maybeHandleOverflow(
-                                                    maxChars: 6),
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  fontFamily: 'Poppins',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  fontSize: 14.0,
-                                                ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                              child: IconTextInfoWidget(
+                                iconData: Icons.delivery_dining,
+                                text: listViewPackagesRecord.deliveryAgentId
+                                    .substring(0, 6)
+                                    .maybeHandleOverflow(maxChars: 6),
+                                iconColor:
+                                    FlutterFlowTheme.of(context).secondary,
                               ),
                             ),
                           ],

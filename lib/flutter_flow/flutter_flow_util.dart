@@ -294,9 +294,15 @@ void showSnackbar(
 }
 
 extension FFStringExt on String {
-  String maybeHandleOverflow({int? maxChars, String replacement = ''}) =>
+  String maybeHandleOverflow({
+    int? maxChars,
+    String replacement = '',
+    bool reverse = false,
+  }) =>
       maxChars != null && length > maxChars
-          ? replaceRange(maxChars, null, replacement)
+          ? reverse
+              ? replaceRange(0, length - maxChars - 1, replacement)
+              : replaceRange(maxChars, null, replacement)
           : this;
 }
 

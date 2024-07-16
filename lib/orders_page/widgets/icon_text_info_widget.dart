@@ -6,10 +6,12 @@ class IconTextInfoWidget extends StatelessWidget {
     super.key,
     required this.text,
     required this.iconData,
+    this.iconColor,
   });
 
   final String text;
   final IconData iconData;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class IconTextInfoWidget extends StatelessWidget {
         children: [
           Icon(
             iconData,
-            color: FlutterFlowTheme.of(context).primaryText,
+            color: iconColor ?? FlutterFlowTheme.of(context).primaryText,
             size: 24.0,
           ),
           Expanded(
