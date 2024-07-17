@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_icon_button.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
+
+class CashbookViewTile extends StatelessWidget {
+  const CashbookViewTile({
+    super.key,
+    required this.cashBookRecord,
+    this.isCheckout = false,
+  });
+
+  final CashBookRecord cashBookRecord;
+  final bool isCheckout;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(10.0, 16.0, 10.0, 0.0),
+      child: Container(
+        width: 100.0,
+        height: 133.8,
+        decoration: BoxDecoration(
+          color: FlutterFlowTheme.of(context).secondaryBackground,
+          borderRadius: BorderRadius.circular(10.0),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            FlutterFlowIconButton(
+              borderColor: Colors.transparent,
+              borderRadius: 30.0,
+              borderWidth: 1.0,
+              buttonSize: 60.0,
+              icon: isCheckout
+                  ? FaIcon(
+                      FontAwesomeIcons.moneyBillTransfer,
+                      color: FlutterFlowTheme.of(context).success,
+                      size: 30.0,
+                    )
+                  : FaIcon(
+                      FontAwesomeIcons.arrowCircleRight,
+                      color: FlutterFlowTheme.of(context).secondary,
+                      size: 30.0,
+                    ),
+              onPressed: null,
+            ),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                    child: Text(
+                      isCheckout
+                          ? 'Transaction #${cashBookRecord.transactionId.substring(0, 6)}'
+                          : 'Order #${cashBookRecord.orderId.substring(0, 6)}',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Poppins',
+                            fontSize: 18.0,
+                          ),
+                    ),
+                  ),
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                    child: Text(
+                      valueOrDefault<String>(
+                        DateFormat('d/M/y')
+                            .add_jm()
+                            .format(cashBookRecord.transactionTime!),
+                        '0',
+                      ),
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Poppins',
+                            color: FlutterFlowTheme.of(context).primaryText,
+                          ),
+                    ),
+                  ),
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 10.0, 10.0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 10.0, 0.0, 0.0),
+                          child: Text(
+                            'Balance: ${valueOrDefault<String>(
+                              cashBookRecord.runningBalance.toString(),
+                              '0',
+                            )}',
+                            style: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .override(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 14.0,
+                                  color: Colors.black,
+                                ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 10.0, 0.0, 0.0),
+                          child: Text(
+                            formatNumber(
+                              cashBookRecord.amount,
+                              formatType: FormatType.decimal,
+                              decimalType: DecimalType.automatic,
+                              currency: '₹ ',
+                            ),
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 16.0,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

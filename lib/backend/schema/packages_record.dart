@@ -35,6 +35,11 @@ class PackagesRecord extends FirestoreRecord {
   double get quantity => _quantity ?? 0.0;
   bool hasQuantity() => _quantity != null;
 
+  // "purchase_price" field.
+  double? _purchasePrice;
+  double get purchasePrice => _purchasePrice ?? 0.0;
+  bool hasPurchasePrice() => _purchasePrice != null;
+
   // "unit" field.
   String? _unit;
   String get unit => _unit ?? '';
@@ -119,6 +124,7 @@ class PackagesRecord extends FirestoreRecord {
 
   void _initializeFields() {
     _price = castToType<double>(snapshotData['price']);
+    _purchasePrice = castToType<double>(snapshotData['price']);
     _status = snapshotData['status'] as String?;
     _location = snapshotData['location'] as LatLng?;
     _quantity = castToType<double>(snapshotData['quantity']);
@@ -181,6 +187,7 @@ class PackagesRecord extends FirestoreRecord {
 
 Map<String, dynamic> createPackagesRecordData({
   double? price,
+  double? purchasePrice,
   String? status,
   LatLng? location,
   double? quantity,
@@ -204,6 +211,7 @@ Map<String, dynamic> createPackagesRecordData({
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'price': price,
+      'purchase_price': purchasePrice,
       'status': status,
       'location': location,
       'quantity': quantity,
@@ -238,6 +246,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e1?.status == e2?.status &&
         e1?.location == e2?.location &&
         e1?.quantity == e2?.quantity &&
+        e1?.purchasePrice == e2?.purchasePrice &&
         e1?.unit == e2?.unit &&
         e1?.packageId == e2?.packageId &&
         e1?.productId == e2?.productId &&
@@ -269,6 +278,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e?.deliveryAgentId,
         e?.priceListType,
         e?.pickedTime,
+        e?.purchasePrice,
         e?.phoneNumber,
         e?.deliveredTime,
         e?.orderId,
