@@ -11,9 +11,11 @@ class ProductStatusUpdateWidget extends StatefulWidget {
   const ProductStatusUpdateWidget({
     super.key,
     this.productRef,
+    this.returnValue = false,
   });
 
   final DocumentReference? productRef;
+  final bool returnValue;
 
   @override
   State<ProductStatusUpdateWidget> createState() =>
@@ -74,6 +76,10 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
           children: [
             FFButtonWidget(
               onPressed: () async {
+                if (widget.returnValue) {
+                  Navigator.pop(context, true);
+                  return;
+                }
                 await widget.productRef!.update(createProductsRecordData(
                   showIf: true,
                 ));
@@ -116,6 +122,10 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                   const EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
               child: FFButtonWidget(
                 onPressed: () async {
+                  if (widget.returnValue) {
+                    Navigator.pop(context, false);
+                    return;
+                  }
                   await widget.productRef!.update(createProductsRecordData(
                     showIf: false,
                   ));

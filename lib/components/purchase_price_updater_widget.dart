@@ -40,7 +40,8 @@ class _PurchasePriceUpdaterWidgetState
     _model.purchasePriceController ??= TextEditingController(
         text: widget.productDoc?.purchasePrice.toString());
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => mounted ? setState(() {}) : () {});
   }
 
   @override

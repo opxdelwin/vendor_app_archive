@@ -1,16 +1,12 @@
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:mysanji_vendor_app/components/popups/product_filter/product_filter_popup.dart';
 import 'package:mysanji_vendor_app/product_page/product_item_tile.dart';
-
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/empty_widget.dart';
 import '/components/product_status_update_widget.dart';
-import '/components/purchase_price_updater_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +22,7 @@ class ProductPageWidget extends StatefulWidget {
 
 class _ProductPageWidgetState extends State<ProductPageWidget> {
   late ProductPageModel _model;
+  late bool selectAllValue;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -39,13 +36,56 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
     _model.addListener(() => safeSetState(() {}));
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    selectAllValue = false;
   }
 
   @override
   void dispose() {
     _model.dispose();
-
+    selectAllValue = false;
     super.dispose();
+  }
+
+  void checkboxOnChanged(bool? value, int index) {
+    if (value == null) {
+      return;
+    }
+
+    if (value) {
+      _model.selectedIndex.add(index);
+      _model.notifyListeners();
+    } else {
+      _model.selectedIndex.remove(index);
+      _model.notifyListeners();
+    }
+  }
+
+  Future<void> fabOnPressedUpdate() async {
+    final newVisibility = await showModalBottomSheet(
+      isScrollControlled: true,
+      enableDrag: false,
+      context: context,
+      builder: (context) {
+        return Padding(
+          padding: MediaQuery.viewInsetsOf(context),
+          child: const ProductStatusUpdateWidget(
+            returnValue: true,
+          ),
+        );
+      },
+    );
+
+    if (newVisibility == null) return;
+
+    final docs = _model.snapshot;
+
+    for (var index in _model.selectedIndex) {
+      await docs[index].reference.update(
+            createProductsRecordData(showIf: newVisibility as bool),
+          );
+    }
+
+    _model.isSelectionVisible = false;
   }
 
   @override
@@ -131,7 +171,11 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
               size: 30.0,
             ),
             onPressed: () async {
-              context.pushNamed('homePage');
+              if (_model.isSelectionVisible) {
+                _model.isSelectionVisible = false;
+                return;
+              }
+              context.pop();
             },
           ),
           title: Text(
@@ -159,6 +203,19 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
             )
           ],
         ),
+        floatingActionButton: _model.isSelectionVisible
+            ? FloatingActionButton.extended(
+                onPressed: fabOnPressedUpdate,
+                backgroundColor: FlutterFlowTheme.of(context).warning,
+                elevation: 8.0,
+                icon: const Icon(
+                  Icons.edit_note_sharp,
+                  color: Colors.black,
+                  size: 24.0,
+                ),
+                label: const Text('Change Status'),
+              )
+            : null,
         body: SafeArea(
           top: true,
           child: Column(
@@ -253,6 +310,37 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                   ),
                 ),
               ),
+              if (_model.isSelectionVisible)
+                Row(
+                  children: [
+                    Checkbox(
+                      value: selectAllValue,
+                      onChanged: (value) {
+                        if (value != null && value) {
+                          _model.selectedIndex = List.generate(
+                            _model.snapshot.length,
+                            (index) => index,
+                          );
+                          setState(() {
+                            selectAllValue = true;
+                          });
+                        } else {
+                          _model.selectedIndex = [];
+                          setState(() {
+                            selectAllValue = false;
+                          });
+                        }
+                      },
+                    ),
+                    SizedBox(width: 10),
+                    const Text(
+                      "Select All",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  ],
+                ),
               Expanded(
                 child: StreamBuilder<List<ProductsRecord>>(
                   stream: _model.productsQuery,
@@ -273,6 +361,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                     }
                     List<ProductsRecord> listViewProductsRecordList =
                         snapshot.data!;
+                    _model.snapshot = listViewProductsRecordList;
                     if (listViewProductsRecordList.isEmpty) {
                       return const Center(
                         child: EmptyWidget(),
@@ -286,16 +375,36 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                       itemBuilder: (context, listViewIndex) {
                         final listViewProductsRecord =
                             listViewProductsRecordList[listViewIndex];
-                        return Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              10.0, 12.0, 10.0, 0.0),
-                          child: ProductItemTile(
-                            record: listViewProductsRecord,
-                            key: Key(
-                              'Keyu7v_${listViewIndex}_of_${listViewProductsRecordList.length}',
+
+                        final child = GestureDetector(
+                          onLongPress: () => _model.isSelectionVisible = true,
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                10.0, 12.0, 10.0, 0.0),
+                            child: ProductItemTile(
+                              record: listViewProductsRecord,
+                              showUpdateStatus: !_model.isSelectionVisible,
+                              key: Key(
+                                'Keyu7v_${listViewIndex}_of_${listViewProductsRecordList.length}',
+                              ),
                             ),
                           ),
                         );
+                        return _model.isSelectionVisible
+                            ? Row(
+                                children: [
+                                  Checkbox(
+                                    value: _model.selectedIndex
+                                        .contains(listViewIndex),
+                                    onChanged: (value) => checkboxOnChanged(
+                                      value,
+                                      listViewIndex,
+                                    ),
+                                  ),
+                                  Expanded(child: child)
+                                ],
+                              )
+                            : child;
                       },
                     );
                   },

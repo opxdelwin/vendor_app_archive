@@ -81,6 +81,7 @@ class StatusTab extends StatelessWidget {
                   'vendor_id',
                   isEqualTo: currentUserUid,
                 )
+                .where('status', isEqualTo: 'delivered')
                 .where('ordered_time', isLessThan: ordersPageModel.upper)
                 .where('ordered_time', isGreaterThan: ordersPageModel.lower)
                 .orderBy('ordered_time', descending: true),
