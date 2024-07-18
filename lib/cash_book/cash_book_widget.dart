@@ -102,10 +102,12 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Running Balance (Receivable):',
-                        style: TextStyle(
-                          color: Colors.black,
+                      const Flexible(
+                        child: Text(
+                          'Running Balance (Receivable):',
+                          style: TextStyle(
+                            color: Colors.black,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -126,7 +128,12 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                           }
 
                           if (snapshot.data == null || snapshot.data!.isEmpty) {
-                            return const Text('No Data Available');
+                            return const Flexible(
+                              child: Text(
+                                'No Data Available',
+                                textAlign: TextAlign.right,
+                              ),
+                            );
                           }
 
                           return Text(

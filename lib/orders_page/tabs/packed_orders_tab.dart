@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
 import 'package:mysanji_vendor_app/backend/backend.dart';
+import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/flutter_flow/custom_functions.dart';
@@ -44,6 +45,12 @@ class PackedOrdersTab extends StatelessWidget {
           }
 
           List<PackagesRecord> ordersPagePackagesRecordList = snapshot.data!;
+
+          if (ordersPagePackagesRecordList.isEmpty) {
+            return const Center(
+              child: EmptyWidget(),
+            );
+          }
 
           return Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),

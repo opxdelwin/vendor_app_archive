@@ -62,6 +62,9 @@ class StatusTab extends StatelessWidget {
                           child: CircularProgressIndicator.adaptive(),
                         );
                       }
+                      if (!snapshot.hasData) {
+                        return const Text('No Data');
+                      }
                       return Text(
                         formatNumber(
                           snapshot.data!.getSum('selling_price'),
