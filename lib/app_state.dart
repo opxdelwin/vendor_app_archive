@@ -31,10 +31,10 @@ class FFAppState extends ChangeNotifier {
 
   DocumentReference? _branchRef = FirebaseFirestore.instance.doc('/root/coc01');
   DocumentReference? get branchRef => _branchRef;
-  set branchRef(DocumentReference? _value) {
-    _branchRef = _value;
-    _value != null
-        ? prefs.setString('ff_branchRef', _value.path)
+  set branchRef(DocumentReference? value) {
+    _branchRef = value;
+    value != null
+        ? prefs.setString('ff_branchRef', value.path)
         : prefs.remove('ff_branchRef');
   }
 }
