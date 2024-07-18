@@ -82,7 +82,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                   fontSize: 22.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
