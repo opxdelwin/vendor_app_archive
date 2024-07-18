@@ -332,7 +332,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                         }
                       },
                     ),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     const Text(
                       "Select All",
                       style: TextStyle(

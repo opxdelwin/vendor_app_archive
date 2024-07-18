@@ -55,7 +55,7 @@ class CashbookViewTile extends StatelessWidget {
                 children: [
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                     child: Text(
                       isCheckout
                           ? 'Transaction #${cashBookRecord.transactionId.substring(0, 6)}'
@@ -68,7 +68,7 @@ class CashbookViewTile extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                     child: Text(
                       valueOrDefault<String>(
                         DateFormat('d/M/y')
@@ -84,13 +84,13 @@ class CashbookViewTile extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 10.0, 10.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 10.0, 10.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: Text(
                             'Balance: ${valueOrDefault<String>(
@@ -107,7 +107,7 @@ class CashbookViewTile extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: Text(
                             formatNumber(
