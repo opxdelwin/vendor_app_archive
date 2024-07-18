@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import '../auth_manager.dart';
 
 import '/backend/backend.dart';
@@ -63,7 +64,7 @@ class FirebaseAuthManager extends AuthManager
   Future deleteUser(BuildContext context) async {
     try {
       if (!loggedIn) {
-        print('Error: delete user attempted with no logged in user!');
+        Logger.w('Error: delete user attempted with no logged in user!');
         return;
       }
       await currentUser?.delete();
@@ -86,7 +87,7 @@ class FirebaseAuthManager extends AuthManager
   }) async {
     try {
       if (!loggedIn) {
-        print('Error: update email attempted with no logged in user!');
+        Logger.w('Error: update email attempted with no logged in user!');
         return;
       }
       await currentUser?.updateEmail(email);

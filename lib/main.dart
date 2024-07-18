@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -31,7 +32,7 @@ void main() async {
 
 /// Used to mock local development enviromnent
 Future<void> useEmulators() async {
-  print("Using emulators");
+  Logger.i("Using emulators");
   const String host = '10.0.2.2'; //AVD localhost IP
 
   FirebaseFunctionGroup.baseUrl =
