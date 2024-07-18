@@ -83,6 +83,10 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                 await widget.productRef!.update(createProductsRecordData(
                   showIf: true,
                 ));
+
+                if (!context.mounted) {
+                  return;
+                }
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -129,6 +133,10 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                   await widget.productRef!.update(createProductsRecordData(
                     showIf: false,
                   ));
+
+                  if (!context.mounted) {
+                    return;
+                  }
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

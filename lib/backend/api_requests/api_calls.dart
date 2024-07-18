@@ -1,7 +1,5 @@
 import 'dart:convert';
-
 import 'api_manager.dart';
-
 export 'api_manager.dart' show ApiCallResponse;
 
 const _kPrivateApiFunctionName = 'ffPrivateApiCall';

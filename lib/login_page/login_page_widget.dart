@@ -80,8 +80,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          0.0, 20.0, 0.0, 0.0),
                       child: Lottie.asset(
                         'assets/lottie_animations/96601-order-received-imagery.json',
                         width: MediaQuery.sizeOf(context).width * 1.0,
@@ -91,8 +91,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(22.0, 0.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          22.0, 0.0, 0.0, 0.0),
                       child: Text(
                         'Vendor Login',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -104,8 +104,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(22.0, 15.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          22.0, 15.0, 0.0, 0.0),
                       child: Text(
                         'Enter the credentials',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -115,8 +115,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(22.0, 30.0, 22.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          22.0, 30.0, 22.0, 0.0),
                       child: Container(
                         width: double.infinity,
                         height: 55.0,
@@ -271,8 +271,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(22.0, 0.0, 190.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          22.0, 0.0, 190.0, 0.0),
                       child: FFButtonWidget(
                         onPressed: () async {
                           if (_model.formKey.currentState == null ||
@@ -286,7 +286,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             _model.emailController.text,
                             _model.passwordController.text,
                           );
-                          if (user == null) {
+                          if (user == null || !context.mounted) {
                             return;
                           }
 
