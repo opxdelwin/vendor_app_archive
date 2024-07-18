@@ -199,7 +199,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     );
                     return CashbookViewTile(
                       cashBookRecord: record,
-                      isCheckout: record.transactionType == 'checkout',
+                      isCheckout: record.transactionType == 'vendor-checkout',
                     );
                   },
                 ),
