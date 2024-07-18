@@ -2,7 +2,6 @@ import 'package:firebase_pagination/firebase_pagination.dart';
 import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
 import 'package:mysanji_vendor_app/backend/backend.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
-import 'package:mysanji_vendor_app/backend/schema/index.dart';
 import 'package:mysanji_vendor_app/cash_book/cashbook_view_tile.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
