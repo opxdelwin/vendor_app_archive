@@ -277,7 +277,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                             : IconButton.filledTonal(
                                 visualDensity: VisualDensity.compact,
                                 style: ButtonStyle(
-                                  backgroundColor: MaterialStatePropertyAll(
+                                  backgroundColor: WidgetStatePropertyAll(
                                     Colors.grey.shade300,
                                   ),
                                 ),
