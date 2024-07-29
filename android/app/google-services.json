@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "315868793223",
-    "project_id": "mysanji-dev",
-    "storage_bucket": "mysanji-dev.appspot.com"
+    "project_number": "620311541707",
+    "project_id": "mysanji-v2-dev",
+    "storage_bucket": "mysanji-v2-dev.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:315868793223:android:8958ff80243b0d97cb2b22",
+        "mobilesdk_app_id": "1:620311541707:android:10789b40d762a66b5ce84e",
         "android_client_info": {
-          "package_name": "com.debbo.mysanjibm"
+          "package_name": "com.mysanji.branchManagerAndroid"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s"
+          "current_key": "AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU"
         }
       ],
       "services": {
@@ -26,15 +26,15 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:315868793223:android:1af32d16bef04495cb2b22",
+        "mobilesdk_app_id": "1:620311541707:android:af36871a6e4438e75ce84e",
         "android_client_info": {
-          "package_name": "com.debbo.mysanjican"
+          "package_name": "com.mysanji.deliveryAgentAndroid"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s"
+          "current_key": "AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU"
         }
       ],
       "services": {
@@ -45,26 +45,7 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:315868793223:android:e899ef35112a636fcb2b22",
-        "android_client_info": {
-          "package_name": "com.mycompany.mysanjideliveryapp"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:315868793223:android:d817fd345e86aaaccb2b22",
+        "mobilesdk_app_id": "1:620311541707:android:008fc6e3a319985b5ce84e",
         "android_client_info": {
           "package_name": "com.mysanji.vendorAppAndroid"
         }
@@ -72,7 +53,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s"
+          "current_key": "AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU"
         }
       ],
       "services": {
