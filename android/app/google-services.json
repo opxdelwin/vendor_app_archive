@@ -26,6 +26,25 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:620311541707:android:5ee73c1346cf98ee5ce84e",
+        "android_client_info": {
+          "package_name": "com.mysanji.customerAppAndroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:620311541707:android:af36871a6e4438e75ce84e",
         "android_client_info": {
           "package_name": "com.mysanji.deliveryAgentAndroid"

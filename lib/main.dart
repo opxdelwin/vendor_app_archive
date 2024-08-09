@@ -36,7 +36,7 @@ Future<void> useEmulators() async {
   const String host = '10.0.2.2'; //AVD localhost IP
 
   FirebaseFunctionGroup.baseUrl =
-      'http://$host:5001/mysanji-dev/us-central1/app';
+      'http://$host:5001/mysanji-v2-dev/us-central1/app';
 
   await FirebaseAuth.instance.useAuthEmulator(host, 9099);
   FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);

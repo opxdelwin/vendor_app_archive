@@ -162,6 +162,7 @@ class PendingOrderTab extends StatelessWidget {
                 itemBuilder: (context, listViewIndex) {
                   final listViewPackagesRecord =
                       listViewPackagesRecordList[listViewIndex];
+
                   return Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         16.0, 16.0, 16.0, 0.0),
@@ -220,8 +221,8 @@ class PendingOrderTab extends StatelessWidget {
                                             child: UpdateQuantityWidget(
                                               quantity: listViewPackagesRecord
                                                   .quantity,
-                                              productRef: listViewPackagesRecord
-                                                  .reference,
+                                              productRef:
+                                                  listViewPackagesRecord,
                                             ),
                                           );
                                         },
@@ -351,7 +352,7 @@ class PendingOrderTab extends StatelessWidget {
                                   child: FFButtonWidget(
                                     onPressed: () async {
                                       await OrdersPageModel.markPackageAsPacked(
-                                        ref: listViewPackagesRecord.reference,
+                                        record: listViewPackagesRecord,
                                         context: context,
                                       );
                                     },

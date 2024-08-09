@@ -1,3 +1,5 @@
+import 'package:easy_debounce/easy_debounce.dart';
+import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 
 import '/backend/backend.dart';
@@ -61,18 +63,32 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
     listViewPagingController2?.dispose();
   }
 
+  static Future<void> syncPakcages({required String orderId}) async {
+    await SyncPackageStatus.call(
+      branchCode: FFAppState().branchRef!.id,
+      orderId: orderId,
+    );
+    return;
+  }
+
   /// Action blocks are added here.
 
   /// Additional helper methods are added here.
 
   static Future<void> markPackageAsPacked({
-    required DocumentReference ref,
+    required PackagesRecord record,
     required BuildContext context,
   }) async {
-    await ref.update(createPackagesRecordData(
+    await record.reference.update(createPackagesRecordData(
       status: 'packed',
       packedTime: getCurrentTimestamp,
     ));
+
+    EasyDebounce.debounce(
+      'delayed-autoSync:${record.orderId}',
+      const Duration(seconds: 5),
+      () => syncPakcages(orderId: record.orderId),
+    );
 
     if (!context.mounted) {
       return;
