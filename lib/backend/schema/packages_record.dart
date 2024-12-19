@@ -60,6 +60,10 @@ class PackagesRecord extends FirestoreRecord {
   String get vendorId => _vendorId ?? '';
   bool hasVendorId() => _vendorId != null;
 
+  String? _cutType;
+  String get cutType => _cutType ?? '';
+  bool hasCutType() => _cutType != null;
+
   // "delivery_agent_id" field.
   String? _deliveryAgentId;
   String get deliveryAgentId => _deliveryAgentId ?? '';
@@ -136,6 +140,7 @@ class PackagesRecord extends FirestoreRecord {
     _priceListType = snapshotData['price_list_type'] as String?;
     _pickedTime = snapshotData['picked_time'] as DateTime?;
     _deliveredTime = snapshotData['delivered_time'] as DateTime?;
+    _cutType = snapshotData['cut_type'];
     _orderId = snapshotData['order_id'] as String?;
     _phoneNumber = snapshotData['phone_number'] as String?;
     _customerName = snapshotData['customer_name'] as String?;
@@ -194,6 +199,7 @@ Map<String, dynamic> createPackagesRecordData({
   String? unit,
   String? packageId,
   String? productId,
+  String? cutType,
   String? phoneNumber,
   String? vendorId,
   String? deliveryAgentId,
@@ -222,6 +228,7 @@ Map<String, dynamic> createPackagesRecordData({
       'vendor_id': vendorId,
       'delivery_agent_id': deliveryAgentId,
       'price_list_type': priceListType,
+      'cut_type': cutType,
       'picked_time': pickedTime,
       'delivered_time': deliveredTime,
       'order_id': orderId,
@@ -252,6 +259,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e1?.productId == e2?.productId &&
         e1?.vendorId == e2?.vendorId &&
         e1?.deliveryAgentId == e2?.deliveryAgentId &&
+        e1?.cutType == e2?.cutType &&
         e1?.priceListType == e2?.priceListType &&
         e1?.phoneNumber == e2?.phoneNumber &&
         e1?.pickedTime == e2?.pickedTime &&
@@ -280,6 +288,7 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e?.pickedTime,
         e?.purchasePrice,
         e?.phoneNumber,
+        e?.cutType,
         e?.deliveredTime,
         e?.orderId,
         e?.customerName,

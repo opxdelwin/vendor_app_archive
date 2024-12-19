@@ -185,17 +185,35 @@ class PendingOrderTab extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      listViewPackagesRecord.productName,
-                                      maxLines: 2,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Poppins',
-                                            fontSize: 16.0,
-                                          ),
-                                    ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        listViewPackagesRecord.productName,
+                                        maxLines: 2,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily: 'Poppins',
+                                              fontSize: 16.0,
+                                            ),
+                                      ),
+                                      if (listViewPackagesRecord
+                                          .hasCutType()) ...[
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          listViewPackagesRecord.cutType,
+                                          maxLines: 2,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodySmall
+                                              .override(
+                                                fontFamily: 'Poppins',
+                                                fontSize: 16.0,
+                                              ),
+                                        ),
+                                      ]
+                                    ],
                                   ),
                                   FlutterFlowIconButton(
                                     borderColor: Colors.transparent,

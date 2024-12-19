@@ -35,6 +35,10 @@ class ProductsRecord extends FirestoreRecord {
   double get purchasePrice => _purchasePrice ?? 0.0;
   bool hasPurchasePrice() => _purchasePrice != null;
 
+  List<Map<String, dynamic>?>? _cutOptions;
+  List<Map<String, dynamic>?>? get cutOptions => _cutOptions;
+  bool hasCutOptions() => _cutOptions != null && _cutOptions!.isNotEmpty;
+
   // "vendor_id" field.
   String? _vendorId;
   String get vendorId => _vendorId ?? '';
@@ -60,6 +64,7 @@ class ProductsRecord extends FirestoreRecord {
     _vendorId = snapshotData['vendor_id'] as String?;
     _showIf = snapshotData['show_if'] as bool?;
     _barcode = snapshotData['barcode'] as String?;
+    _cutOptions = List.from(snapshotData['cut_options'] ?? []);
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -107,6 +112,7 @@ Map<String, dynamic> createProductsRecordData({
   double? purchasePrice,
   String? vendorId,
   bool? showIf,
+  List<Map<String, dynamic>?>? cutOptions,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -115,6 +121,7 @@ Map<String, dynamic> createProductsRecordData({
       'purchase_price': purchasePrice,
       'vendor_id': vendorId,
       'show_if': showIf,
+      'cut_options': cutOptions,
     }.withoutNulls,
   );
 
@@ -133,6 +140,7 @@ class ProductsRecordDocumentEquality implements Equality<ProductsRecord> {
         e1?.purchasePrice == e2?.purchasePrice &&
         e1?.vendorId == e2?.vendorId &&
         e1?.barcode == e2?.barcode &&
+        e1?.cutOptions == e2?.cutOptions &&
         e1?.showIf == e2?.showIf;
   }
 
@@ -144,7 +152,8 @@ class ProductsRecordDocumentEquality implements Equality<ProductsRecord> {
         e?.purchasePrice,
         e?.vendorId,
         e?.barcode,
-        e?.showIf
+        e?.showIf,
+        e?.cutOptions,
       ]);
 
   @override
