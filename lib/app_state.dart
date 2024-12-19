@@ -29,7 +29,7 @@ class FFAppState extends ChangeNotifier {
 
   late SharedPreferences prefs;
 
-  DocumentReference? _branchRef = FirebaseFirestore.instance.doc('/root/coc01');
+  DocumentReference? _branchRef;
   DocumentReference? get branchRef => _branchRef;
   set branchRef(DocumentReference? value) {
     _branchRef = value;

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:mysanji_vendor_app/auth/auth_manager.dart';
 import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +24,7 @@ void main() async {
 
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
+  await verifyVendor();
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,

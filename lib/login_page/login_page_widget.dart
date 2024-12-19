@@ -1,3 +1,5 @@
+import 'package:mysanji_vendor_app/auth/auth_manager.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -290,6 +292,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             return;
                           }
 
+                          if (!await verifyVendor()) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'You are not associated to a vendor account.',
+                                    style: TextStyle(
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryBackground,
+                                    ),
+                                  ),
+                                  duration: const Duration(milliseconds: 4000),
+                                  backgroundColor:
+                                      FlutterFlowTheme.of(context).error,
+                                ),
+                              );
+                            }
+                            return;
+                          }
+
+                          if (!context.mounted) return;
                           context.goNamedAuth('homePage', context.mounted);
                         },
                         text: 'Submit',
