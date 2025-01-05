@@ -314,7 +314,7 @@ class PendingOrderTab extends StatelessWidget {
                                     child: IconTextInfoWidget(
                                       iconData: Icons.access_time_outlined,
                                       text: valueOrDefault<String>(
-                                        dateTimeFormat('d/M h:mm a',
+                                        dateTimeFormat('d MMM, y  h:mm a',
                                             listViewPackagesRecord.orderedTime),
                                         '0',
                                       ),

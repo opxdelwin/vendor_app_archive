@@ -208,7 +208,7 @@ class PackedOrdersTab extends StatelessWidget {
                                         const EdgeInsetsDirectional.fromSTEB(
                                             16.0, 0.0, 0.0, 0.0),
                                     child: Text(
-                                      dateTimeFormat('d/M h:mm a',
+                                      dateTimeFormat('d MMM, y  h:mm a',
                                           orderByPackagesItem.orderedTime!),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium,
@@ -219,7 +219,7 @@ class PackedOrdersTab extends StatelessWidget {
                                         const EdgeInsetsDirectional.fromSTEB(
                                             0.0, 0.0, 16.0, 0.0),
                                     child: Text(
-                                      dateTimeFormat('d/M h:mm a',
+                                      dateTimeFormat('d MMM, y  h:mm a',
                                           orderByPackagesItem.packedTime!),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium,

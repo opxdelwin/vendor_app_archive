@@ -236,7 +236,7 @@ class StatusTab extends StatelessWidget {
                             Expanded(
                                 child: IconTextInfoWidget(
                               text: valueOrDefault<String>(
-                                dateTimeFormat('d/M h:mm a',
+                                dateTimeFormat('d MMM, y  h:mm a',
                                     listViewPackagesRecord.orderedTime),
                                 '0',
                               ),
