@@ -182,6 +182,7 @@ enum ParamType {
   Document,
   DocumentReference,
   DataStruct,
+  List,
 }
 
 dynamic deserializeParam<T>(

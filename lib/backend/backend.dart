@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
+import 'package:mysanji_vendor_app/backend/schema/delivery_agents_record.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import '../auth/firebase_auth/auth_util.dart';
 
@@ -621,6 +622,20 @@ Future<List<CashBookRecord>> queryCashBookRecordOnce({
     queryCollectionOnce(
       CashBookRecord.collection(parent),
       CashBookRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<DeliveryAgentsRecord>> queryDeliveryAgentsRecordOnce({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      DeliveryAgentsRecord.collection(parent),
+      DeliveryAgentsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

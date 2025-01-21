@@ -203,7 +203,8 @@ class PendingOrderTab extends StatelessWidget {
                                           .hasCutType()) ...[
                                         const SizedBox(height: 8),
                                         Text(
-                                          listViewPackagesRecord.cutType,
+                                          listViewPackagesRecord.cutType ??
+                                              "No Cut Type",
                                           maxLines: 2,
                                           style: FlutterFlowTheme.of(context)
                                               .bodySmall

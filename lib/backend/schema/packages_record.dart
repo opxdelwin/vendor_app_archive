@@ -20,6 +20,14 @@ class PackagesRecord extends FirestoreRecord {
   double get price => _price ?? 0.0;
   bool hasPrice() => _price != null;
 
+  int? _cutPrice;
+  int? get cutPrice => _cutPrice;
+  bool hasCutPrice() => _cutPrice != null;
+
+  double? _sellingPrice;
+  double? get sellingPrice => _sellingPrice;
+  bool hasSellingPrice() => _sellingPrice != null;
+
   // "status" field.
   String? _status;
   String get status => _status ?? '';
@@ -61,7 +69,7 @@ class PackagesRecord extends FirestoreRecord {
   bool hasVendorId() => _vendorId != null;
 
   String? _cutType;
-  String get cutType => _cutType ?? '';
+  String? get cutType => _cutType;
   bool hasCutType() => _cutType != null;
 
   // "delivery_agent_id" field.
@@ -149,6 +157,8 @@ class PackagesRecord extends FirestoreRecord {
     _orderedTime = snapshotData['ordered_time'] as DateTime?;
     _productName = snapshotData['product_name'] as String?;
     _packedTime = snapshotData['packed_time'] as DateTime?;
+    _cutPrice = castToType<int>(snapshotData['cut_price']);
+    _sellingPrice = castToType<double>(snapshotData['selling_price']);
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -203,6 +213,8 @@ Map<String, dynamic> createPackagesRecordData({
   String? phoneNumber,
   String? vendorId,
   String? deliveryAgentId,
+  int? cutPrice,
+  double? sellingPrice,
   String? priceListType,
   DateTime? pickedTime,
   DateTime? deliveredTime,
@@ -229,6 +241,8 @@ Map<String, dynamic> createPackagesRecordData({
       'delivery_agent_id': deliveryAgentId,
       'price_list_type': priceListType,
       'cut_type': cutType,
+      'cut_price': cutPrice,
+      'selling_price': sellingPrice,
       'picked_time': pickedTime,
       'delivered_time': deliveredTime,
       'order_id': orderId,
@@ -254,6 +268,8 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e1?.location == e2?.location &&
         e1?.quantity == e2?.quantity &&
         e1?.purchasePrice == e2?.purchasePrice &&
+        e1?.cutPrice == e2?.cutPrice &&
+        e1?.sellingPrice == e2?.sellingPrice &&
         e1?.unit == e2?.unit &&
         e1?.packageId == e2?.packageId &&
         e1?.productId == e2?.productId &&
@@ -286,6 +302,8 @@ class PackagesRecordDocumentEquality implements Equality<PackagesRecord> {
         e?.deliveryAgentId,
         e?.priceListType,
         e?.pickedTime,
+        e?.cutPrice,
+        e?.sellingPrice,
         e?.purchasePrice,
         e?.phoneNumber,
         e?.cutType,

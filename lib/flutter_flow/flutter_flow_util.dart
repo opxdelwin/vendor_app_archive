@@ -297,13 +297,17 @@ extension FFStringExt on String {
   String maybeHandleOverflow({
     int? maxChars,
     String replacement = '',
-    bool reverse = false,
-  }) =>
-      maxChars != null && length > maxChars
-          ? reverse
-              ? replaceRange(0, length - maxChars - 1, replacement)
-              : replaceRange(maxChars, null, replacement)
+    bool fromEnd = false,
+  }) {
+    if (fromEnd) {
+      return maxChars != null && length > maxChars
+          ? replaceRange(0, length - maxChars, replacement)
           : this;
+    }
+    return maxChars != null && length > maxChars
+        ? replaceRange(maxChars, null, replacement)
+        : this;
+  }
 }
 
 extension ListFilterExt<T> on Iterable<T?> {
