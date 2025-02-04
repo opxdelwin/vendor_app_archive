@@ -467,9 +467,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                               Text(
                                                 formatNumber(
                                                   packagesListItem.quantity *
-                                                      ((packagesListItem
-                                                                  .sellingPrice ??
-                                                              0) +
+                                                      (packagesListItem
+                                                              .purchasePrice +
                                                           double.parse(
                                                             '${packagesListItem.cutPrice ?? 0}',
                                                           )),
