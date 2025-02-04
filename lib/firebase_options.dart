@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAEpl5GWaGil_lzZBlkOavisNTP86UAS1s',
-    appId: '1:315868793223:android:d817fd345e86aaaccb2b22',
-    messagingSenderId: '315868793223',
-    projectId: 'mysanji-dev',
-    storageBucket: 'mysanji-dev.appspot.com',
+    apiKey: 'AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU',
+    appId: '1:620311541707:android:008fc6e3a319985b5ce84e',
+    messagingSenderId: '620311541707',
+    projectId: 'mysanji-v2-dev',
+    storageBucket: 'mysanji-v2-dev.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCW5A9pqDOSK7xgifOz2DvYROGPXtYNbK0',
-    appId: '1:315868793223:ios:18f57ba53456b4b1cb2b22',
-    messagingSenderId: '315868793223',
-    projectId: 'mysanji-dev',
-    storageBucket: 'mysanji-dev.appspot.com',
+    apiKey: 'AIzaSyCNZsrLenbyKqj8B6Dpl9zkL5LU14Lk120',
+    appId: '1:620311541707:ios:44d09158294452c85ce84e',
+    messagingSenderId: '620311541707',
+    projectId: 'mysanji-v2-dev',
+    storageBucket: 'mysanji-v2-dev.appspot.com',
     iosBundleId: 'com.mysanji.vendorAppIos',
   );
 

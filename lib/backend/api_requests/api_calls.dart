@@ -1,14 +1,39 @@
 import 'dart:convert';
-
 import 'api_manager.dart';
-
 export 'api_manager.dart' show ApiCallResponse;
 
 const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 
 class FirebaseFunctionGroup {
   static String baseUrl =
-      'https://us-central1-mysanji-dev.cloudfunctions.net/app';
+      'https://us-central1-mysanji-v2-dev.cloudfunctions.net/app';
+}
+
+class SyncPackageStatus {
+  static Future<ApiCallResponse> call({
+    required String branchCode,
+    required String orderId,
+  }) async {
+    final ffApiRequestBody = jsonEncode({
+      "branch_code": branchCode,
+      "order_id": orderId,
+    });
+
+    return ApiManager.instance.makeApiCall(
+      callName: 'syncPackages',
+      apiUrl: '${FirebaseFunctionGroup.baseUrl}/syncPackages',
+      callType: ApiCallType.POST,
+      headers: {},
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      alwaysAllowBody: false,
+    );
+  }
 }
 
 class RunReportCall {

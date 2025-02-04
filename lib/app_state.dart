@@ -29,12 +29,12 @@ class FFAppState extends ChangeNotifier {
 
   late SharedPreferences prefs;
 
-  DocumentReference? _branchRef = FirebaseFirestore.instance.doc('/root/coc01');
+  DocumentReference? _branchRef;
   DocumentReference? get branchRef => _branchRef;
-  set branchRef(DocumentReference? _value) {
-    _branchRef = _value;
-    _value != null
-        ? prefs.setString('ff_branchRef', _value.path)
+  set branchRef(DocumentReference? value) {
+    _branchRef = value;
+    value != null
+        ? prefs.setString('ff_branchRef', value.path)
         : prefs.remove('ff_branchRef');
   }
 }
@@ -42,11 +42,5 @@ class FFAppState extends ChangeNotifier {
 void _safeInit(Function() initializeField) {
   try {
     initializeField();
-  } catch (_) {}
-}
-
-Future _safeInitAsync(Function() initializeField) async {
-  try {
-    await initializeField();
   } catch (_) {}
 }

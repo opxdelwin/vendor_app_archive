@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
+import 'package:mysanji_vendor_app/components/package_details/package_details_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_icon_button.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
@@ -53,22 +54,47 @@ class CashbookViewTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
-                    child: Text(
-                      isCheckout
-                          ? 'Transaction #${cashBookRecord.transactionId.substring(0, 6)}'
-                          : 'Order #${cashBookRecord.orderId.substring(0, 6)}',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Poppins',
-                            fontSize: 18.0,
-                          ),
-                    ),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            0.0, 10.0, 0.0, 0.0),
+                        child: Text(
+                          isCheckout
+                              ? 'Transaction #${cashBookRecord.transactionId.substring(0, 6)}'
+                              : 'Order #${cashBookRecord.orderId.substring(0, 6)}',
+                          style:
+                              FlutterFlowTheme.of(context).bodyMedium.override(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 18.0,
+                                  ),
+                        ),
+                      ),
+                      const Spacer(),
+                      if (!isCheckout) ...[
+                        FlutterFlowIconButton(
+                          icon: const Icon(Icons.remove_red_eye_sharp),
+                          onPressed: () async {
+                            return showModalBottomSheet(
+                              context: context,
+                              builder: (context) => PackageDetailsWidget(
+                                orderId: cashBookRecord.orderId,
+                                key: ValueKey(cashBookRecord.orderId),
+                              ),
+                            );
+                          },
+                          fillColor: FlutterFlowTheme.of(context).secondary,
+                          buttonSize: 40,
+                          borderColor: FlutterFlowTheme.of(context).secondary,
+                          borderRadius: 40,
+                        ),
+                        const SizedBox(width: 4),
+                      ]
+                    ],
                   ),
                   Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 10.0, 0.0, 0.0),
                     child: Text(
                       valueOrDefault<String>(
                         DateFormat('d/M/y')
@@ -83,14 +109,14 @@ class CashbookViewTile extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 10.0, 10.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 0.0, 10.0, 10.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: Text(
                             'Balance: ${valueOrDefault<String>(
@@ -107,7 +133,7 @@ class CashbookViewTile extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: Text(
                             formatNumber(

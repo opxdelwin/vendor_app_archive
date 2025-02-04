@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
+import 'package:mysanji_vendor_app/auth/auth_manager.dart';
 import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -16,12 +18,13 @@ void main() async {
   setPathUrlStrategy();
   await initFirebase();
 
-  if (!kReleaseMode) {
-    await useEmulators();
-  }
+  // if (!kReleaseMode) {
+  //   await useEmulators();
+  // }
 
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
+  await verifyVendor();
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
@@ -31,11 +34,11 @@ void main() async {
 
 /// Used to mock local development enviromnent
 Future<void> useEmulators() async {
-  print("Using emulators");
+  Logger.i("Using emulators");
   const String host = '10.0.2.2'; //AVD localhost IP
 
   FirebaseFunctionGroup.baseUrl =
-      'http://$host:5001/mysanji-dev/us-central1/app';
+      'http://$host:5001/mysanji-v2-dev/us-central1/app';
 
   await FirebaseAuth.instance.useAuthEmulator(host, 9099);
   FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);

@@ -2,7 +2,6 @@ import 'package:firebase_pagination/firebase_pagination.dart';
 import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
 import 'package:mysanji_vendor_app/backend/backend.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
-import 'package:mysanji_vendor_app/backend/schema/index.dart';
 import 'package:mysanji_vendor_app/cash_book/cashbook_view_tile.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -66,7 +65,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
             borderRadius: 30.0,
             borderWidth: 1.0,
             buttonSize: 60.0,
-            icon: Icon(
+            icon: const Icon(
               Icons.arrow_back_rounded,
               color: Colors.white,
               size: 30.0,
@@ -83,7 +82,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                   fontSize: 22.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -103,10 +102,12 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Running Balance (Receivable):',
-                        style: TextStyle(
-                          color: Colors.black,
+                      const Flexible(
+                        child: Text(
+                          'Running Balance (Receivable):',
+                          style: TextStyle(
+                            color: Colors.black,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -127,7 +128,12 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                           }
 
                           if (snapshot.data == null || snapshot.data!.isEmpty) {
-                            return const Text('No Data Available');
+                            return const Flexible(
+                              child: Text(
+                                'No Data Available',
+                                textAlign: TextAlign.right,
+                              ),
+                            );
                           }
 
                           return Text(
@@ -193,7 +199,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     );
                     return CashbookViewTile(
                       cashBookRecord: record,
-                      isCheckout: record.transactionType == 'checkout',
+                      isCheckout: record.transactionType == 'vendor-checkout',
                     );
                   },
                 ),

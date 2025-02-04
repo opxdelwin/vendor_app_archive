@@ -1,4 +1,3 @@
-
 import '/backend/backend.dart';
 
 int? newCustomFunction(DateTime? timestamp) {
@@ -34,4 +33,14 @@ List<ConsoldatedPackageStruct> newCustomFunction2(
   }
 
   return consolidatedList;
+}
+
+double returnGrandTotalOfPackages(List<PackagesRecord> packagelist) {
+  // use the quantity and price give grand total
+  double grandTotal = 0.0;
+  for (PackagesRecord package in packagelist) {
+    grandTotal += ((package.sellingPrice ?? 0) + (package.cutPrice ?? 0)) *
+        (package.quantity);
+  }
+  return grandTotal;
 }

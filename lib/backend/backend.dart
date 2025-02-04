@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
+import 'package:mysanji_vendor_app/backend/schema/delivery_agents_record.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import '../auth/firebase_auth/auth_util.dart';
 
 import '../flutter_flow/flutter_flow_util.dart';
@@ -439,8 +441,9 @@ Future<int> queryCollectionCount(
     query = query.limit(limit);
   }
 
+  // ignore: body_might_complete_normally_catch_error
   return query.count().get().catchError((err) {
-    print('Error querying $collection: $err');
+    Logger.e('Error querying $collection: $err');
   }).then((value) => value.count ?? 0);
 }
 
@@ -457,12 +460,12 @@ Stream<List<T>> queryCollection<T>(
     query = query.limit(singleRecord ? 1 : limit);
   }
   return query.snapshots().handleError((err) {
-    print('Error querying $collection: $err');
+    Logger.e('Error querying $collection: $err');
   }).map((s) => s.docs
       .map(
         (d) => safeGet(
           () => recordBuilder(d),
-          (e) => print('Error serializing doc ${d.reference.path}:\n$e'),
+          (e) => Logger.e('Error serializing doc ${d.reference.path}:\n$e'),
         ),
       )
       .where((d) => d != null)
@@ -486,7 +489,7 @@ Future<List<T>> queryCollectionOnce<T>(
       .map(
         (d) => safeGet(
           () => recordBuilder(d),
-          (e) => print('Error serializing doc ${d.reference.path}:\n$e'),
+          (e) => Logger.e('Error serializing doc ${d.reference.path}:\n$e'),
         ),
       )
       .where((d) => d != null)
@@ -542,7 +545,7 @@ Future<FFFirestorePage<T>> queryCollectionPage<T>(
       .map(
         (d) => safeGet(
           () => recordBuilder(d),
-          (e) => print('Error serializing doc ${d.reference.path}:\n$e'),
+          (e) => Logger.e('Error serializing doc ${d.reference.path}:\n$e'),
         ),
       )
       .where((d) => d != null)
@@ -619,6 +622,20 @@ Future<List<CashBookRecord>> queryCashBookRecordOnce({
     queryCollectionOnce(
       CashBookRecord.collection(parent),
       CashBookRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<DeliveryAgentsRecord>> queryDeliveryAgentsRecordOnce({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      DeliveryAgentsRecord.collection(parent),
+      DeliveryAgentsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

@@ -40,12 +40,26 @@ class _EmptyWidgetState extends State<EmptyWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
-    return Lottie.asset(
-      'assets/lottie_animations/98121-empty-state.json',
-      width: 300.0,
-      height: 150.0,
-      fit: BoxFit.cover,
-      animate: true,
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox.square(
+          dimension: MediaQuery.of(context).size.width * 0.56,
+          child: Lottie.asset(
+            'assets/lottie_animations/98121-empty-state.json',
+            animate: true,
+          ),
+        ),
+        const SizedBox(height: 32),
+        const Text(
+          'No Data Available',
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.48,
+            fontSize: 18,
+          ),
+        )
+      ],
     );
   }
 }

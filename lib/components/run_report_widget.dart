@@ -134,31 +134,31 @@ class _RunReportWidgetState extends State<RunReportWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        final _datePicked1Date = await showDatePicker(
+                        final datePicked1Date = await showDatePicker(
                           context: context,
                           initialDate: getCurrentTimestamp,
                           firstDate: DateTime(1900),
                           lastDate: getCurrentTimestamp,
                         );
 
-                        TimeOfDay? _datePicked1Time;
-                        if (_datePicked1Date != null) {
-                          _datePicked1Time = await showTimePicker(
+                        TimeOfDay? datePicked1Time;
+                        if (datePicked1Date != null) {
+                          datePicked1Time = await showTimePicker(
                             context: context,
                             initialTime:
                                 TimeOfDay.fromDateTime(getCurrentTimestamp),
                           );
                         }
 
-                        if (_datePicked1Date != null &&
-                            _datePicked1Time != null) {
+                        if (datePicked1Date != null &&
+                            datePicked1Time != null) {
                           safeSetState(() {
                             _model.datePicked1 = DateTime(
-                              _datePicked1Date.year,
-                              _datePicked1Date.month,
-                              _datePicked1Date.day,
-                              _datePicked1Time!.hour,
-                              _datePicked1Time.minute,
+                              datePicked1Date.year,
+                              datePicked1Date.month,
+                              datePicked1Date.day,
+                              datePicked1Time!.hour,
+                              datePicked1Time.minute,
                             );
                           });
                         }
@@ -209,31 +209,31 @@ class _RunReportWidgetState extends State<RunReportWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        final _datePicked2Date = await showDatePicker(
+                        final datePicked2Date = await showDatePicker(
                           context: context,
                           initialDate: getCurrentTimestamp,
                           firstDate: DateTime(1900),
                           lastDate: getCurrentTimestamp,
                         );
 
-                        TimeOfDay? _datePicked2Time;
-                        if (_datePicked2Date != null) {
-                          _datePicked2Time = await showTimePicker(
+                        TimeOfDay? datePicked2Time;
+                        if (datePicked2Date != null) {
+                          datePicked2Time = await showTimePicker(
                             context: context,
                             initialTime:
                                 TimeOfDay.fromDateTime(getCurrentTimestamp),
                           );
                         }
 
-                        if (_datePicked2Date != null &&
-                            _datePicked2Time != null) {
+                        if (datePicked2Date != null &&
+                            datePicked2Time != null) {
                           safeSetState(() {
                             _model.datePicked2 = DateTime(
-                              _datePicked2Date.year,
-                              _datePicked2Date.month,
-                              _datePicked2Date.day,
-                              _datePicked2Time!.hour,
-                              _datePicked2Time.minute,
+                              datePicked2Date.year,
+                              datePicked2Date.month,
+                              datePicked2Date.day,
+                              datePicked2Time!.hour,
+                              datePicked2Time.minute,
                             );
                           });
                         }

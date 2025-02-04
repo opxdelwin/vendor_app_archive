@@ -1,6 +1,9 @@
+// ignore_for_file: constant_identifier_names
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 
 import '/backend/backend.dart';
 
@@ -94,7 +97,7 @@ String? serializeParam(
         return null;
     }
   } catch (e) {
-    print('Error serializing parameter: $e');
+    Logger.e('Error serializing parameter: $e');
     return null;
   }
 }
@@ -179,6 +182,7 @@ enum ParamType {
   Document,
   DocumentReference,
   DataStruct,
+  List,
 }
 
 dynamic deserializeParam<T>(
@@ -198,8 +202,7 @@ dynamic deserializeParam<T>(
         return null;
       }
       return paramValues
-          .where((p) => p is String)
-          .map((p) => p as String)
+          .whereType<String>()
           .map((p) => deserializeParam<T>(
                 p,
                 paramType,
@@ -248,7 +251,7 @@ dynamic deserializeParam<T>(
         return null;
     }
   } catch (e) {
-    print('Error deserializing parameter: $e');
+    Logger.e('Error deserializing parameter: $e');
     return null;
   }
 }
@@ -270,7 +273,7 @@ Future<List<T>> Function(String) getDocList<T>(
     List<String> docIds = [];
     try {
       final ids = json.decode(idsList) as Iterable;
-      docIds = ids.where((d) => d is String).map((d) => d as String).toList();
+      docIds = ids.whereType<String>().map((d) => d).toList();
     } catch (_) {}
     return Future.wait(
       docIds.map(

@@ -82,6 +82,9 @@ class _HomePageWidgetState extends State<HomePageWidget> {
               onPressed: () async {
                 GoRouter.of(context).prepareAuthEvent();
                 await authManager.signOut();
+                if (!context.mounted) {
+                  return;
+                }
                 GoRouter.of(context).clearRedirectLocation();
 
                 context.goNamedAuth('LoginPage', context.mounted);

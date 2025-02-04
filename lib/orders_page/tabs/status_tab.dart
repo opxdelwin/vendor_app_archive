@@ -62,6 +62,9 @@ class StatusTab extends StatelessWidget {
                           child: CircularProgressIndicator.adaptive(),
                         );
                       }
+                      if (!snapshot.hasData) {
+                        return const Text('No Data');
+                      }
                       return Text(
                         formatNumber(
                           snapshot.data!.getSum('selling_price'),
@@ -118,13 +121,15 @@ class StatusTab extends StatelessWidget {
             itemBuilder: (context, records, index) {
               final listViewPackagesRecord =
                   PackagesRecord.fromSnapshot(records[index]);
+              double itemPrice = ((listViewPackagesRecord.sellingPrice ?? 0) +
+                      (listViewPackagesRecord.cutPrice ?? 0)) *
+                  listViewPackagesRecord.quantity;
 
               return Padding(
                 padding:
                     const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
                 child: Container(
                   width: 100.0,
-                  height: 183.2,
                   decoration: BoxDecoration(
                     color: FlutterFlowTheme.of(context).secondaryBackground,
                     borderRadius: BorderRadius.circular(8.0),
@@ -134,23 +139,34 @@ class StatusTab extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [
-                        Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 10.0),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Text(
-                                listViewPackagesRecord.productName,
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Poppins',
-                                      fontSize: 18.0,
-                                    ),
+                        Row(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Text(
+                              listViewPackagesRecord.productName,
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 18.0,
+                                  ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              formatNumber(
+                                itemPrice,
+                                formatType: FormatType.decimal,
+                                decimalType: DecimalType.automatic,
+                                currency: '₹ ',
                               ),
-                            ],
-                          ),
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 18.0,
+                                  ),
+                            )
+                          ],
                         ),
                         Row(
                           mainAxisSize: MainAxisSize.max,
@@ -174,58 +190,48 @@ class StatusTab extends StatelessWidget {
                                     fontSize: 16.0,
                                   ),
                             ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 16.0, 0.0),
-                                child: Text(
-                                  listViewPackagesRecord.status,
-                                  textAlign: TextAlign.end,
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: 'Poppins',
-                                        color: listViewPackagesRecord.status ==
-                                                'packed'
-                                            ? FlutterFlowTheme.of(context)
-                                                .secondary
-                                            : const Color(0xFFB51414),
-                                        fontSize: 16.0,
-                                      ),
-                                ),
-                              ),
+                            const Spacer(),
+                            Text(
+                              listViewPackagesRecord.status,
+                              textAlign: TextAlign.end,
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Poppins',
+                                    color: listViewPackagesRecord.status ==
+                                            'packed'
+                                        ? FlutterFlowTheme.of(context).secondary
+                                        : const Color(0xFFB51414),
+                                    fontSize: 16.0,
+                                  ),
                             ),
                           ],
                         ),
-                        Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 8.0, 0.0, 15.0),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                  child: IconTextInfoWidget(
-                                iconData: Icons.shopping_bag,
-                                iconColor:
-                                    FlutterFlowTheme.of(context).secondary,
-                                text: listViewPackagesRecord.packageId
-                                    .maybeHandleOverflow(
-                                  maxChars: 8,
-                                  reverse: true,
-                                ),
-                              )),
-                              Expanded(
-                                  child: IconTextInfoWidget(
-                                iconData: Icons.event_note_sharp,
-                                iconColor:
-                                    FlutterFlowTheme.of(context).secondary,
-                                text: listViewPackagesRecord.orderId
-                                    .maybeHandleOverflow(maxChars: 6),
-                              )),
-                            ],
-                          ),
+                        const SizedBox(height: 16),
+                        Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                                child: IconTextInfoWidget(
+                              iconData: Icons.shopping_bag,
+                              iconColor: FlutterFlowTheme.of(context).secondary,
+                              text: listViewPackagesRecord.packageId
+                                  .maybeHandleOverflow(
+                                maxChars: 8,
+                                fromEnd: true,
+                              ),
+                            )),
+                            Expanded(
+                                child: IconTextInfoWidget(
+                              iconData: Icons.event_note_sharp,
+                              iconColor: FlutterFlowTheme.of(context).secondary,
+                              text: listViewPackagesRecord.orderId
+                                  .maybeHandleOverflow(maxChars: 6),
+                            )),
+                          ],
                         ),
+                        const SizedBox(height: 16),
                         Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -233,7 +239,7 @@ class StatusTab extends StatelessWidget {
                             Expanded(
                                 child: IconTextInfoWidget(
                               text: valueOrDefault<String>(
-                                dateTimeFormat('d/M h:mm a',
+                                dateTimeFormat('d MMM, y  h:mm a',
                                     listViewPackagesRecord.orderedTime),
                                 '0',
                               ),
@@ -252,6 +258,7 @@ class StatusTab extends StatelessWidget {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 8),
                       ],
                     ),
                   ),

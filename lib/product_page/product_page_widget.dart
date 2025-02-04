@@ -277,7 +277,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                             : IconButton.filledTonal(
                                 visualDensity: VisualDensity.compact,
                                 style: ButtonStyle(
-                                  backgroundColor: MaterialStatePropertyAll(
+                                  backgroundColor: WidgetStatePropertyAll(
                                     Colors.grey.shade300,
                                   ),
                                 ),
@@ -332,7 +332,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                         }
                       },
                     ),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     const Text(
                       "Select All",
                       style: TextStyle(

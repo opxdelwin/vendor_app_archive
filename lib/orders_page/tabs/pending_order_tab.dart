@@ -156,12 +156,13 @@ class PendingOrderTab extends StatelessWidget {
               ListView.builder(
                 padding: EdgeInsets.zero,
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 scrollDirection: Axis.vertical,
                 itemCount: listViewPackagesRecordList.length,
                 itemBuilder: (context, listViewIndex) {
                   final listViewPackagesRecord =
                       listViewPackagesRecordList[listViewIndex];
+
                   return Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         16.0, 16.0, 16.0, 0.0),
@@ -184,17 +185,36 @@ class PendingOrderTab extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      listViewPackagesRecord.productName,
-                                      maxLines: 2,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Poppins',
-                                            fontSize: 16.0,
-                                          ),
-                                    ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        listViewPackagesRecord.productName,
+                                        maxLines: 2,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily: 'Poppins',
+                                              fontSize: 16.0,
+                                            ),
+                                      ),
+                                      if (listViewPackagesRecord
+                                          .hasCutType()) ...[
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          listViewPackagesRecord.cutType ??
+                                              "No Cut Type",
+                                          maxLines: 2,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodySmall
+                                              .override(
+                                                fontFamily: 'Poppins',
+                                                fontSize: 16.0,
+                                              ),
+                                        ),
+                                      ]
+                                    ],
                                   ),
                                   FlutterFlowIconButton(
                                     borderColor: Colors.transparent,
@@ -220,8 +240,8 @@ class PendingOrderTab extends StatelessWidget {
                                             child: UpdateQuantityWidget(
                                               quantity: listViewPackagesRecord
                                                   .quantity,
-                                              productRef: listViewPackagesRecord
-                                                  .reference,
+                                              productRef:
+                                                  listViewPackagesRecord,
                                             ),
                                           );
                                         },
@@ -295,7 +315,7 @@ class PendingOrderTab extends StatelessWidget {
                                     child: IconTextInfoWidget(
                                       iconData: Icons.access_time_outlined,
                                       text: valueOrDefault<String>(
-                                        dateTimeFormat('d/M h:mm a',
+                                        dateTimeFormat('d MMM, y  h:mm a',
                                             listViewPackagesRecord.orderedTime),
                                         '0',
                                       ),
@@ -351,7 +371,7 @@ class PendingOrderTab extends StatelessWidget {
                                   child: FFButtonWidget(
                                     onPressed: () async {
                                       await OrdersPageModel.markPackageAsPacked(
-                                        ref: listViewPackagesRecord.reference,
+                                        record: listViewPackagesRecord,
                                         context: context,
                                       );
                                     },

@@ -1,3 +1,5 @@
+import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
+
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -8,6 +10,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'update_quantity_model.dart';
 export 'update_quantity_model.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 
 class UpdateQuantityWidget extends StatefulWidget {
   const UpdateQuantityWidget({
@@ -17,7 +20,7 @@ class UpdateQuantityWidget extends StatefulWidget {
   });
 
   final double? quantity;
-  final DocumentReference? productRef;
+  final PackagesRecord? productRef;
 
   @override
   State<UpdateQuantityWidget> createState() => _UpdateQuantityWidgetState();
@@ -49,6 +52,14 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
     _model.maybeDispose();
 
     super.dispose();
+  }
+
+  Future<void> syncPakcages({required String orderId}) async {
+    await SyncPackageStatus.call(
+      branchCode: FFAppState().branchRef!.id,
+      orderId: orderId,
+    );
+    return;
   }
 
   @override
@@ -181,10 +192,19 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
 
                       _model.quantityFocusNode?.unfocus();
 
-                      await widget.productRef!.update(createPackagesRecordData(
-                        quantity:
-                            double.tryParse(_model.quantityController.text),
-                      ));
+                      await widget.productRef!.reference.update(
+                        createPackagesRecordData(
+                          quantity: double.tryParse(
+                            _model.quantityController.text,
+                          ),
+                        ),
+                      );
+
+                      EasyDebounce.debounce(
+                        'delayed-autoSync:${widget.productRef!.orderId}',
+                        const Duration(seconds: 5),
+                        () => syncPakcages(orderId: widget.productRef!.orderId),
+                      );
 
                       if (!context.mounted) {
                         return;
