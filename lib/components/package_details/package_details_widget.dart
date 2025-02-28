@@ -1,3 +1,5 @@
+import 'package:mysanji_vendor_app/backend/schema/delivery_agents_record.dart';
+
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -23,6 +25,28 @@ class PackageDetailsWidget extends StatefulWidget {
 class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
   late PackageDetailsModel _model;
   late TextStyle boldStyle;
+  // Cache for agent fetch results to prevent multiple DB calls
+  final Map<String, Future<List<DeliveryAgentsRecord>>> _agentCache = {};
+
+  Future<List<DeliveryAgentsRecord>> agentFetchFuture(String? agentId) {
+    if (agentId == null) {
+      return Future.value([]);
+    }
+
+    // Return cached result if available
+    if (_agentCache.containsKey(agentId)) {
+      return _agentCache[agentId]!;
+    }
+
+    // Store and return new fetch operation
+    final future = queryDeliveryAgentsRecordOnce(
+      parent: FFAppState().branchRef,
+      queryBuilder: (q) => q.where('uid', isEqualTo: agentId),
+    );
+
+    _agentCache[agentId] = future;
+    return future;
+  }
 
   @override
   void setState(VoidCallback callback) {
@@ -186,7 +210,9 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                         child: Text(
                           formatNumber(
                             functions.returnGrandTotalOfPackages(
-                                containerPackagesRecordList.toList()),
+                              packagelist: containerPackagesRecordList.toList(),
+                              isPurchasePrice: true,
+                            ),
                             formatType: FormatType.decimal,
                             decimalType: DecimalType.automatic,
                             currency: '₹ ',
@@ -221,13 +247,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                               0.0, 0.0, 16.0, 0.0),
                           child: FutureBuilder(
                             key: ValueKey('Details.Agent:${widget.orderId}'),
-                            future: queryDeliveryAgentsRecordOnce(
-                              parent: FFAppState().branchRef,
-                              queryBuilder: (q) => q.where(
-                                'uid',
-                                isEqualTo: containerPackagesRecordList
-                                    .first.deliveryAgentId,
-                              ),
+                            future: agentFetchFuture(
+                              containerPackagesRecordList.first.deliveryAgentId,
                             ),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState !=
