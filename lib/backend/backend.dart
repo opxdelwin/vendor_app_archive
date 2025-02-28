@@ -273,7 +273,7 @@ Future<int> queryPackagesRecordCount({
   int limit = -1,
 }) =>
     queryCollectionCount(
-      PackagesRecord.collection(parent),
+      PackagesRecord.collection(parent: parent),
       queryBuilder: queryBuilder,
       limit: limit,
     );
@@ -285,7 +285,7 @@ Stream<List<PackagesRecord>> queryPackagesRecord({
   bool singleRecord = false,
 }) =>
     queryCollection(
-      PackagesRecord.collection(parent),
+      PackagesRecord.collection(parent: parent),
       PackagesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
@@ -299,7 +299,7 @@ Future<List<PackagesRecord>> queryPackagesRecordOnce({
   bool singleRecord = false,
 }) =>
     queryCollectionOnce(
-      PackagesRecord.collection(parent),
+      PackagesRecord.collection(parent: parent),
       PackagesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
@@ -315,7 +315,7 @@ Future<FFFirestorePage<PackagesRecord>> queryPackagesRecordPage({
   List<StreamSubscription?>? streamSubscriptions,
 }) =>
     queryCollectionPage(
-      PackagesRecord.collection(parent),
+      PackagesRecord.collection(parent: parent),
       PackagesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       nextPageMarker: nextPageMarker,

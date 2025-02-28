@@ -16,6 +16,23 @@ class StatusTab extends StatelessWidget {
 
   final OrdersPageModel ordersPageModel;
 
+  Future future() async {
+    // return PackagesRecord.collection(
+    //   parent: FFAppState().branchRef,
+    // )
+    //     .where(
+    //       'vendor_id',
+    //       isEqualTo: currentUserUid,
+    //     )
+    //     .where('status', isEqualTo: 'delivered')
+    //     .where('ordered_time', isLessThan: ordersPageModel.upper)
+    //     .where('ordered_time', isGreaterThan: ordersPageModel.lower)
+    //     .aggregate(sum('purchase_price'))
+    //     .get();
+
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -42,19 +59,7 @@ class StatusTab extends StatelessWidget {
                 )),
                 const SizedBox(width: 24),
                 FutureBuilder(
-                    future: PackagesRecord.collection()
-                        .where(
-                          'vendor_id',
-                          isEqualTo: currentUserUid,
-                        )
-                        .where('status', isEqualTo: 'delivered')
-                        .where('ordered_time',
-                            isLessThan: ordersPageModel.upper)
-                        .where('ordered_time',
-                            isGreaterThan: ordersPageModel.lower)
-                        .orderBy('ordered_time', descending: true)
-                        .aggregate(sum('selling_price'))
-                        .get(),
+                    future: future(),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState != ConnectionState.done) {
                         return const SizedBox.square(
@@ -67,7 +72,7 @@ class StatusTab extends StatelessWidget {
                       }
                       return Text(
                         formatNumber(
-                          snapshot.data!.getSum('selling_price'),
+                          snapshot.data!.getSum('purchase_price'),
                           formatType: FormatType.decimal,
                           currency: '₹ ',
                           decimalType: DecimalType.automatic,
@@ -121,7 +126,7 @@ class StatusTab extends StatelessWidget {
             itemBuilder: (context, records, index) {
               final listViewPackagesRecord =
                   PackagesRecord.fromSnapshot(records[index]);
-              double itemPrice = ((listViewPackagesRecord.sellingPrice ?? 0) +
+              double itemPrice = (listViewPackagesRecord.purchasePrice +
                       (listViewPackagesRecord.cutPrice ?? 0)) *
                   listViewPackagesRecord.quantity;
 
@@ -218,7 +223,7 @@ class StatusTab extends StatelessWidget {
                               iconColor: FlutterFlowTheme.of(context).secondary,
                               text: listViewPackagesRecord.packageId
                                   .maybeHandleOverflow(
-                                maxChars: 8,
+                                maxChars: 12,
                                 fromEnd: true,
                               ),
                             )),

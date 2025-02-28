@@ -161,7 +161,7 @@ class PackagesRecord extends FirestoreRecord {
     _sellingPrice = castToType<double>(snapshotData['selling_price']);
   }
 
-  static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
+  static Query<Map<String, dynamic>> collection({DocumentReference? parent}) =>
       parent != null
           ? parent.collection('packages')
           : FirebaseFirestore.instance.collectionGroup('packages');
