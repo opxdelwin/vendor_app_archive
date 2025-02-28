@@ -1,2 +1,0 @@
-C:/code/freelance/mysanji/vendor_app_archive_fork/android/app/.cxx/Debug/134t2r5f/armeabi-v7a/CMakeFiles/edit_cache.dir
-C:/code/freelance/mysanji/vendor_app_archive_fork/android/app/.cxx/Debug/134t2r5f/armeabi-v7a/CMakeFiles/rebuild_cache.dir
