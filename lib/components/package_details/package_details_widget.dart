@@ -1,3 +1,4 @@
+import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
 import 'package:mysanji_vendor_app/backend/schema/delivery_agents_record.dart';
 
 import '/backend/backend.dart';
@@ -101,7 +102,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
             ),
           );
         }
-        List<PackagesRecord> containerPackagesRecordList = snapshot.data!;
+        List<PackagesRecord> containerPackagesRecordList =
+            snapshot.data!.where((e) => e.vendorId == currentUserUid).toList();
         return Material(
           color: Colors.transparent,
           elevation: 5.0,
@@ -283,8 +285,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                         0.0, 4.0, 0.0, 0.0),
                     child: Builder(
                       builder: (context) {
-                        final packagesList =
-                            containerPackagesRecordList.map((e) => e).toList();
+                        final packagesList = containerPackagesRecordList;
                         return SingleChildScrollView(
                           child: Column(
                             mainAxisSize: MainAxisSize.max,
