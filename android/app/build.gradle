@@ -31,8 +31,8 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    compileSdkVersion 34
-    
+    compileSdk 34
+
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -68,6 +68,13 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    buildToolsVersion '35.0.0 rc3'
+    ndkVersion '27.0.12077973'
+    namespace 'com.mysanji.vendorAppAndroid'
 }
 
 flutter {

@@ -1,4 +1,4 @@
-package com.debbo.mysanjiVA
+package com.mysanji.vendorAppAndroid
 
 import io.flutter.embedding.android.FlutterActivity
 
