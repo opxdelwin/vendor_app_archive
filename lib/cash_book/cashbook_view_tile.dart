@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
-import 'package:mysanji_vendor_app/components/package_details/package_details_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_icon_button.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
@@ -11,18 +10,42 @@ class CashbookViewTile extends StatelessWidget {
     super.key,
     required this.cashBookRecord,
     this.isCheckout = false,
+    this.isReversal = false,
   });
 
   final CashBookRecord cashBookRecord;
   final bool isCheckout;
+  final bool isReversal;
 
   @override
   Widget build(BuildContext context) {
+    FaIcon icon;
+
+    if (isCheckout) {
+      icon = FaIcon(
+        FontAwesomeIcons.moneyBillTransfer,
+        color: FlutterFlowTheme.of(context).success,
+        size: 30.0,
+      );
+    } else if (isReversal) {
+      icon = FaIcon(
+        Icons.rotate_left_outlined,
+        color: FlutterFlowTheme.of(context).tertiary,
+        size: 30.0,
+      );
+    } else {
+      icon = FaIcon(
+        FontAwesomeIcons.arrowCircleRight,
+        color: FlutterFlowTheme.of(context).secondary,
+        size: 30.0,
+      );
+    }
+
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(10.0, 16.0, 10.0, 0.0),
       child: Container(
         width: 100.0,
-        height: 133.8,
+        // height: 133.8,
         decoration: BoxDecoration(
           color: FlutterFlowTheme.of(context).secondaryBackground,
           borderRadius: BorderRadius.circular(10.0),
@@ -35,17 +58,7 @@ class CashbookViewTile extends StatelessWidget {
               borderRadius: 30.0,
               borderWidth: 1.0,
               buttonSize: 60.0,
-              icon: isCheckout
-                  ? FaIcon(
-                      FontAwesomeIcons.moneyBillTransfer,
-                      color: FlutterFlowTheme.of(context).success,
-                      size: 30.0,
-                    )
-                  : FaIcon(
-                      FontAwesomeIcons.arrowCircleRight,
-                      color: FlutterFlowTheme.of(context).secondary,
-                      size: 30.0,
-                    ),
+              icon: icon,
               onPressed: null,
             ),
             Expanded(
@@ -54,43 +67,27 @@ class CashbookViewTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                            0.0, 10.0, 0.0, 0.0),
-                        child: Text(
-                          isCheckout
-                              ? 'Transaction #${cashBookRecord.transactionId.substring(0, 6)}'
-                              : 'Order #${cashBookRecord.orderId.substring(0, 6)}',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Poppins',
-                                    fontSize: 18.0,
-                                  ),
-                        ),
-                      ),
-                      const Spacer(),
-                      if (!isCheckout) ...[
-                        FlutterFlowIconButton(
-                          icon: const Icon(Icons.remove_red_eye_sharp),
-                          onPressed: () async {
-                            return showModalBottomSheet(
-                              context: context,
-                              builder: (context) => PackageDetailsWidget(
-                                orderId: cashBookRecord.orderId,
-                                key: ValueKey(cashBookRecord.orderId),
-                              ),
-                            );
-                          },
-                          fillColor: FlutterFlowTheme.of(context).secondary,
-                          buttonSize: 40,
-                          borderColor: FlutterFlowTheme.of(context).secondary,
-                          borderRadius: 40,
-                        ),
-                        const SizedBox(width: 4),
-                      ]
-                    ],
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 10.0, 0.0, 0.0),
+                    child: Text(
+                      'Txn #${cashBookRecord.transactionId.substring(0, 6)}',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Poppins',
+                            fontSize: 18.0,
+                          ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 8.0, 0.0, 0.0),
+                    child: Text(
+                      'Order #${cashBookRecord.orderId.substring(0, 6)}',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Poppins',
+                            fontSize: 14.0,
+                          ),
+                    ),
                   ),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(

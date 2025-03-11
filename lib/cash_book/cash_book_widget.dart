@@ -201,6 +201,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     return CashbookViewTile(
                       cashBookRecord: record,
                       isCheckout: record.transactionType == 'vendor-checkout',
+                      isReversal: record.transactionType == 'vendor-reversal',
                     );
                   },
                 ),
