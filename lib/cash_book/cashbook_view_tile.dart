@@ -71,7 +71,7 @@ class CashbookViewTile extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 10.0, 0.0, 0.0),
                     child: Text(
-                      'Txn #${cashBookRecord.transactionId.substring(0, 6)}',
+                      'Txn #${cashBookRecord.transactionId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             fontFamily: 'Poppins',
                             fontSize: 18.0,
@@ -82,7 +82,7 @@ class CashbookViewTile extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 8.0, 0.0, 0.0),
                     child: Text(
-                      'Order #${cashBookRecord.orderId.substring(0, 6)}',
+                      'Order #${cashBookRecord.orderId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             fontFamily: 'Poppins',
                             fontSize: 14.0,
