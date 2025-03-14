@@ -113,6 +113,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                       const SizedBox(width: 8),
                       FutureBuilder(
                         future: queryCashBookRecordOnce(
+                          parent: FFAppState().branchRef,
                           queryBuilder: (q) => q
                               .where(
                                 'vendor_id',
@@ -200,6 +201,7 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                     return CashbookViewTile(
                       cashBookRecord: record,
                       isCheckout: record.transactionType == 'vendor-checkout',
+                      isReversal: record.transactionType == 'vendor-reversal',
                     );
                   },
                 ),

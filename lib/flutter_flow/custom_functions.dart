@@ -35,12 +35,17 @@ List<ConsoldatedPackageStruct> newCustomFunction2(
   return consolidatedList;
 }
 
-double returnGrandTotalOfPackages(List<PackagesRecord> packagelist) {
+double returnGrandTotalOfPackages({
+  required List<PackagesRecord> packagelist,
+  bool isPurchasePrice = false,
+}) {
   // use the quantity and price give grand total
   double grandTotal = 0.0;
   for (PackagesRecord package in packagelist) {
-    grandTotal += ((package.sellingPrice ?? 0) + (package.cutPrice ?? 0)) *
-        (package.quantity);
+    double? basePrice =
+        isPurchasePrice ? package.purchasePrice : package.sellingPrice;
+    grandTotal +=
+        ((basePrice ?? 0) + (package.cutPrice ?? 0)) * (package.quantity);
   }
   return grandTotal;
 }

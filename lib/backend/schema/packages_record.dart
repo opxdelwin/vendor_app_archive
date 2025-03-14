@@ -136,7 +136,7 @@ class PackagesRecord extends FirestoreRecord {
 
   void _initializeFields() {
     _price = castToType<double>(snapshotData['price']);
-    _purchasePrice = castToType<double>(snapshotData['price']);
+    _purchasePrice = castToType<double>(snapshotData['purchase_price']);
     _status = snapshotData['status'] as String?;
     _location = snapshotData['location'] as LatLng?;
     _quantity = castToType<double>(snapshotData['quantity']);
@@ -161,7 +161,7 @@ class PackagesRecord extends FirestoreRecord {
     _sellingPrice = castToType<double>(snapshotData['selling_price']);
   }
 
-  static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
+  static Query<Map<String, dynamic>> collection({DocumentReference? parent}) =>
       parent != null
           ? parent.collection('packages')
           : FirebaseFirestore.instance.collectionGroup('packages');
