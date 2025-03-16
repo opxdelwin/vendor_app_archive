@@ -42,6 +42,9 @@ double returnGrandTotalOfPackages({
   // use the quantity and price give grand total
   double grandTotal = 0.0;
   for (PackagesRecord package in packagelist) {
+    if (package.status == 'canceled') {
+      continue;
+    }
     double? basePrice =
         isPurchasePrice ? package.purchasePrice : package.sellingPrice;
     grandTotal +=
