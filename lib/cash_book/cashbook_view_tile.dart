@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
+import 'package:mysanji_vendor_app/components/package_details/package_details_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_icon_button.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
@@ -67,27 +68,55 @@ class CashbookViewTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                        0.0, 10.0, 0.0, 0.0),
-                    child: Text(
-                      'Txn #${cashBookRecord.transactionId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Poppins',
-                            fontSize: 18.0,
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Txn #${cashBookRecord.transactionId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 18.0,
+                                ),
                           ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                        0.0, 8.0, 0.0, 0.0),
-                    child: Text(
-                      'Order #${cashBookRecord.orderId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Poppins',
-                            fontSize: 14.0,
-                          ),
-                    ),
+                          if (!isCheckout && !isReversal) ...[
+                            Text(
+                              'Order #${cashBookRecord.orderId.maybeHandleOverflow(maxChars: 6, replacement: '')}',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 14.0,
+                                  ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const Spacer(),
+                      if (!isCheckout && !isReversal) ...[
+                        FlutterFlowIconButton(
+                          icon: const Icon(Icons.remove_red_eye_sharp),
+                          onPressed: () async {
+                            return showModalBottomSheet(
+                              context: context,
+                              builder: (context) => PackageDetailsWidget(
+                                orderId: cashBookRecord.orderId,
+                                key: ValueKey(cashBookRecord.orderId),
+                              ),
+                            );
+                          },
+                          fillColor: FlutterFlowTheme.of(context).secondary,
+                          buttonSize: 40,
+                          borderColor: FlutterFlowTheme.of(context).secondary,
+                          borderRadius: 40,
+                        ),
+                        const SizedBox(width: 8),
+                      ]
+                    ],
                   ),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
