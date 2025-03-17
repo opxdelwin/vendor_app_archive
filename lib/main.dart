@@ -18,9 +18,9 @@ void main() async {
   setPathUrlStrategy();
   await initFirebase();
 
-  // if (!kReleaseMode) {
-  //   await useEmulators();
-  // }
+  if (!kReleaseMode) {
+    await useEmulators();
+  }
 
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();

@@ -140,7 +140,6 @@ class PackedOrdersTab extends StatelessWidget {
                           0.0, 0.0, 0.0, 10.0),
                       child: Container(
                         width: 100.0,
-                        height: 100.0,
                         decoration: BoxDecoration(
                           color:
                               FlutterFlowTheme.of(context).secondaryBackground,
@@ -151,6 +150,7 @@ class PackedOrdersTab extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            const SizedBox(height: 8),
                             Padding(
                               padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 5.0, 0.0, 0.0),
@@ -195,9 +195,33 @@ class PackedOrdersTab extends StatelessWidget {
                                 ],
                               ),
                             ),
+                            const SizedBox(height: 8),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16),
+                                  child: Text(
+                                    orderByPackagesItem.packageId
+                                        .maybeHandleOverflow(
+                                      maxChars: 12,
+                                      replacement: '',
+                                      fromEnd: true,
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 16),
+                                  child: Text(
+                                    orderByPackagesItem.cutType ?? "No Cut",
+                                  ),
+                                )
+                              ],
+                            ),
+                            const SizedBox(height: 16),
                             Padding(
                               padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 5.0, 0.0, 0.0),
+                                  0.0, 0.0, 0.0, 0.0),
                               child: Row(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
@@ -219,8 +243,10 @@ class PackedOrdersTab extends StatelessWidget {
                                         const EdgeInsetsDirectional.fromSTEB(
                                             0.0, 0.0, 16.0, 0.0),
                                     child: Text(
-                                      dateTimeFormat('d MMM, y  h:mm a',
-                                          orderByPackagesItem.packedTime!),
+                                      "Order: #${orderByPackagesItem.orderId.maybeHandleOverflow(
+                                        maxChars: 6,
+                                        replacement: '',
+                                      )}",
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium,
                                     ),
@@ -228,6 +254,7 @@ class PackedOrdersTab extends StatelessWidget {
                                 ],
                               ),
                             ),
+                            const SizedBox(height: 16),
                           ],
                         ),
                       ),
