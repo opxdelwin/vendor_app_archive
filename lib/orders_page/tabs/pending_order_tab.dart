@@ -299,7 +299,7 @@ class PendingOrderTab extends StatelessWidget {
                                   ),
                                   Expanded(
                                     child: IconTextInfoWidget(
-                                        text: listViewPackagesRecord.productId
+                                        text: listViewPackagesRecord.orderId
                                             .maybeHandleOverflow(maxChars: 6),
                                         iconData: Icons.event_note_sharp),
                                   ),
