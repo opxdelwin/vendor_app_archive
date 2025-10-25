@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -50,20 +47,29 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCdEwN36_am47yo1Hl7mzxJ7Y_lSGhCmoU',
-    appId: '1:620311541707:android:008fc6e3a319985b5ce84e',
-    messagingSenderId: '620311541707',
-    projectId: 'mysanji-v2-dev',
-    storageBucket: 'mysanji-v2-dev.appspot.com',
+    apiKey: 'AIzaSyC85Z3S27PS2Vtsrx9re7YMfrps8PSd_NY',
+    appId: '1:337167312213:android:9f6545cdd29e30c835fbdc',
+    messagingSenderId: '337167312213',
+    projectId: 'mysanji-dev-d068c',
+    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCNZsrLenbyKqj8B6Dpl9zkL5LU14Lk120',
-    appId: '1:620311541707:ios:44d09158294452c85ce84e',
-    messagingSenderId: '620311541707',
-    projectId: 'mysanji-v2-dev',
-    storageBucket: 'mysanji-v2-dev.appspot.com',
+    apiKey: 'AIzaSyAZ6lJtHkbFb5DzLMbUtmiTqNLBk03P5ZA',
+    appId: '1:337167312213:ios:90fdce2cd0a3755c35fbdc',
+    messagingSenderId: '337167312213',
+    projectId: 'mysanji-dev-d068c',
+    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
     iosBundleId: 'com.mysanji.vendorAppIos',
+  );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyBdejX6AzSE0q5UtM3B-T9snR3ppEjaO20',
+    appId: '1:337167312213:web:554e695d1660cc4435fbdc',
+    messagingSenderId: '337167312213',
+    projectId: 'mysanji-dev-d068c',
+    authDomain: 'mysanji-dev-d068c.firebaseapp.com',
+    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
   );
 
 }

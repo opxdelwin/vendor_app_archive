@@ -1,4 +1,4 @@
-import 'package:mysanji_vendor_app/auth/auth_manager.dart';
+import 'package:mysanji_vendor_app/shared/auth/auth_manager.dart';
 
 import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';

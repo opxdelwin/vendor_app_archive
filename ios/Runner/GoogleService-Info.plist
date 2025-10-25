@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCW5A9pqDOSK7xgifOz2DvYROGPXtYNbK0</string>
+	<string>AIzaSyAZ6lJtHkbFb5DzLMbUtmiTqNLBk03P5ZA</string>
 	<key>GCM_SENDER_ID</key>
-	<string>315868793223</string>
+	<string>337167312213</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.mysanji.vendorAppIos</string>
 	<key>PROJECT_ID</key>
-	<string>mysanji-dev</string>
+	<string>mysanji-dev-d068c</string>
 	<key>STORAGE_BUCKET</key>
-	<string>mysanji-dev.appspot.com</string>
+	<string>mysanji-dev-d068c.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:315868793223:ios:18f57ba53456b4b1cb2b22</string>
+	<string>1:337167312213:ios:90fdce2cd0a3755c35fbdc</string>
 </dict>
 </plist>

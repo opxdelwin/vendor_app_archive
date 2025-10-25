@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mysanji_vendor_app/cash_book/cash_book_widget.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/base_auth_user_provider.dart';
+import '../../shared/auth/base_auth_user_provider.dart';
 
 import '/index.dart';
 import '/flutter_flow/flutter_flow_util.dart';

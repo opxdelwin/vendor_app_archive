@@ -1,16 +1,18 @@
-import 'package:mysanji_vendor_app/auth/api_auth/index.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:mysanji_vendor_app/firebase_options.dart';
+import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:url_strategy/url_strategy.dart';
-
-import 'backend/firebase/firebase_config.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setPathUrlStrategy();
-  await initFirebase();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   final appState = FFAppState();
   await appState.initializePersistedState();
