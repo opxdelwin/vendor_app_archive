@@ -77,7 +77,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
             const SizedBox(height: 16),
             PurchasePriceUpdaterWidget(
               key: widget.key,
-              productDoc: widget.record,
+              product: widget.record,
             ),
             const SizedBox(height: 8),
             Padding(
@@ -97,7 +97,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
                           return Padding(
                             padding: MediaQuery.viewInsetsOf(context),
                             child: ProductStatusUpdateWidget(
-                              productRef: widget.record.id,
+                              product: widget.record,
                             ),
                           );
                         },

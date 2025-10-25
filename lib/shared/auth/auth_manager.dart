@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import 'package:mysanji_vendor_app/shared/repositories/branch/repo.dart';
+import 'package:mysanji_vendor_app/shared/repositories/vendor/repo.dart';
 import 'base_auth_user_provider.dart';
 import 'api_auth/token_storage.dart';
 import '../app_state.dart';
@@ -98,6 +99,58 @@ Future<bool> verifyBranchManager() async {
 
     // Call API to verify if current user is a branch manager
     final response = await BranchRepository().branchSignIn();
+
+    if (response.success && response.data != null) {
+      final data = response.data as Map<String, dynamic>;
+      final branchCode = data['branch_code'] as String?;
+
+      if (branchCode != null && branchCode.isNotEmpty) {
+        // Store branch reference in app state
+        // Note: You may need to update this based on your new backend structure
+        // FFAppState().branchRef = 'branch_reference_for_$branchCode';
+        Logger.i("Current User is manager of $branchCode");
+        FFAppState().branchId = branchCode;
+        return true;
+      } else {
+        Logger.w("User is not a branch manager");
+        await TokenStorage.clearAll();
+        return false;
+      }
+    } else {
+      Logger.w("Failed to verify branch manager status: ${response.data}");
+      Logger.w(response.error);
+      await TokenStorage.clearAll();
+      return false;
+    }
+  } catch (e) {
+    Logger.e("Error during manager verification: $e");
+    await TokenStorage.clearAll();
+    return false;
+  }
+}
+
+Future<bool> verifyVendor() async {
+  Logger.i("Starting Vendor Verification");
+
+  // Check if user is logged in via API auth
+  if (!loggedIn || currentUser == null) {
+    Logger.i("No User Signed In, Quitting Manager Verification");
+    return false;
+  }
+
+  try {
+    // Get the current user's token for API calls
+    final uid = currentUser?.uid;
+    if (uid == null) {
+      Logger.w("No auth uid found");
+      return false;
+    }
+
+    final token = await currentUser?.firebaseUser?.getIdToken();
+    await TokenStorage.storeToken(token!);
+
+    // Call API to verify if current user is a branch manager
+    final response = await VendorRepository().signInVendor();
 
     if (response.success && response.data != null) {
       final data = response.data as Map<String, dynamic>;

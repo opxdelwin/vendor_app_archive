@@ -1,7 +1,7 @@
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:mysanji_vendor_app/components/popups/product_filter/product_filter_popup.dart';
 import 'package:mysanji_vendor_app/product_page/product_item_tile.dart';
-import '/backend/backend.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
 import '/components/empty_widget.dart';
 import '/components/product_status_update_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -77,15 +77,43 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
 
     if (newVisibility == null) return;
 
-    final docs = _model.snapshot;
+    final products = _model.snapshot;
 
-    for (var index in _model.selectedIndex) {
-      await docs[index].reference.update(
-            createProductsRecordData(showIf: newVisibility as bool),
-          );
+    try {
+      // Update each selected product using the repository
+      for (var index in _model.selectedIndex) {
+        await Repositories.products.updateProduct(
+          productId: products[index].id,
+          updates: {
+            'isAvailable': newVisibility as bool,
+          },
+        );
+      }
+
+      _model.isSelectionVisible = false;
+
+      // Reload products to reflect changes
+      await _model.loadProducts();
+
+      if (mounted) {
+        setState(() {});
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Error updating products: $e',
+              style: TextStyle(
+                color: FlutterFlowTheme.of(context).primaryText,
+              ),
+            ),
+            duration: const Duration(milliseconds: 4000),
+            backgroundColor: FlutterFlowTheme.of(context).error,
+          ),
+        );
+      }
     }
-
-    _model.isSelectionVisible = false;
   }
 
   @override
@@ -342,12 +370,8 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                   ],
                 ),
               Expanded(
-                child: StreamBuilder<List<ProductsRecord>>(
-                  stream: _model.productsQuery,
-                  builder: (context, snapshot) {
-                    // Customize what your widget looks like when it's loading.
-                    if (!snapshot.hasData) {
-                      return Center(
+                child: _model.isLoading
+                    ? Center(
                         child: SizedBox(
                           width: 50.0,
                           height: 50.0,
@@ -357,58 +381,62 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
                             ),
                           ),
                         ),
-                      );
-                    }
-                    List<ProductsRecord> listViewProductsRecordList =
-                        snapshot.data!;
-                    _model.snapshot = listViewProductsRecordList;
-                    if (listViewProductsRecordList.isEmpty) {
-                      return const Center(
-                        child: EmptyWidget(),
-                      );
-                    }
-                    return ListView.builder(
-                      padding: EdgeInsets.zero,
-                      shrinkWrap: true,
-                      scrollDirection: Axis.vertical,
-                      itemCount: listViewProductsRecordList.length,
-                      itemBuilder: (context, listViewIndex) {
-                        final listViewProductsRecord =
-                            listViewProductsRecordList[listViewIndex];
-
-                        final child = GestureDetector(
-                          onLongPress: () => _model.isSelectionVisible = true,
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                                10.0, 12.0, 10.0, 0.0),
-                            child: ProductItemTile(
-                              record: listViewProductsRecord,
-                              showUpdateStatus: !_model.isSelectionVisible,
-                              key: Key(
-                                'Keyu7v_${listViewIndex}_of_${listViewProductsRecordList.length}',
-                              ),
+                      )
+                    : _model.error != null
+                        ? Center(
+                            child: Text(
+                              'Error: ${_model.error}',
+                              style: FlutterFlowTheme.of(context).bodyMedium,
                             ),
-                          ),
-                        );
-                        return _model.isSelectionVisible
-                            ? Row(
-                                children: [
-                                  Checkbox(
-                                    value: _model.selectedIndex
-                                        .contains(listViewIndex),
-                                    onChanged: (value) => checkboxOnChanged(
-                                      value,
-                                      listViewIndex,
-                                    ),
-                                  ),
-                                  Expanded(child: child)
-                                ],
+                          )
+                        : _model.products.isEmpty
+                            ? const Center(
+                                child: EmptyWidget(),
                               )
-                            : child;
-                      },
-                    );
-                  },
-                ),
+                            : ListView.builder(
+                                padding: EdgeInsets.zero,
+                                shrinkWrap: true,
+                                scrollDirection: Axis.vertical,
+                                itemCount: _model.products.length,
+                                itemBuilder: (context, listViewIndex) {
+                                  final product =
+                                      _model.products[listViewIndex];
+
+                                  final child = GestureDetector(
+                                    onLongPress: () =>
+                                        _model.isSelectionVisible = true,
+                                    child: Padding(
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              10.0, 12.0, 10.0, 0.0),
+                                      child: ProductItemTile(
+                                        record: product,
+                                        showUpdateStatus:
+                                            !_model.isSelectionVisible,
+                                        key: Key(
+                                          'Keyu7v_${listViewIndex}_of_${_model.products.length}',
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                  return _model.isSelectionVisible
+                                      ? Row(
+                                          children: [
+                                            Checkbox(
+                                              value: _model.selectedIndex
+                                                  .contains(listViewIndex),
+                                              onChanged: (value) =>
+                                                  checkboxOnChanged(
+                                                value,
+                                                listViewIndex,
+                                              ),
+                                            ),
+                                            Expanded(child: child)
+                                          ],
+                                        )
+                                      : child;
+                                },
+                              ),
               ),
             ],
           ),

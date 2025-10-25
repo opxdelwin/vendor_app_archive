@@ -1,6 +1,5 @@
+import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
 import 'package:mysanji_vendor_app/shared/auth/auth_manager.dart';
-
-import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -283,7 +282,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                           }
                           GoRouter.of(context).prepareAuthEvent();
 
-                          final user = await authManager.signInWithEmail(
+                          final user = await ApiAuthManager().signInWithEmail(
                             context,
                             _model.emailController.text,
                             _model.passwordController.text,

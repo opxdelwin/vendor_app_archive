@@ -1,4 +1,4 @@
-import '/auth/firebase_auth/auth_util.dart';
+import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
 import '/components/profile_popup_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -81,7 +81,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
               ),
               onPressed: () async {
                 GoRouter.of(context).prepareAuthEvent();
-                await authManager.signOut();
+                await ApiAuthManager().signOut();
                 if (!context.mounted) {
                   return;
                 }
@@ -203,7 +203,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                               return Padding(
                                 padding: MediaQuery.viewInsetsOf(context),
                                 child: ProfilePopupWidget(
-                                  userId: currentUserUid,
+                                  userId: currentUser?.uid,
                                 ),
                               );
                             },

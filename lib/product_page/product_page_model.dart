@@ -1,5 +1,6 @@
-import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
-import 'package:mysanji_vendor_app/backend/backend.dart';
+import 'package:mysanji_vendor_app/shared/auth/base_auth_user_provider.dart';
+import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'product_page_widget.dart' show ProductPageWidget;
@@ -9,12 +10,13 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   ///  State fields for stateful widgets in this page.
 
   final unfocusNode = FocusNode();
+
   // State field(s) for Switch widget.
   bool? _switchValue;
   bool? get switchValue => _switchValue;
   set switchValue(bool? newValue) {
     _switchValue = newValue;
-    updateQuery();
+    notifyListeners();
   }
 
   late List<Function> listeners;
@@ -23,8 +25,10 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   TextEditingController? searchKeyController;
   FocusNode? searchKeyFocusNode;
 
-  // stream query for search based product list
-  late Stream<List<ProductsRecord>> productsQuery;
+  // Products list
+  List<Product> products = [];
+  bool isLoading = false;
+  String? error;
 
   /// bulk visibility updates
   bool? _isSelectionVisible;
@@ -44,7 +48,7 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
     notifyListeners();
   }
 
-  late List<ProductsRecord> snapshot;
+  late List<Product> snapshot;
 
   /// Initialization and disposal methods.
 
@@ -53,12 +57,14 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
     listeners = [];
     snapshot = [];
     _switchValue ??= true;
-    updateQuery();
+    loadProducts();
   }
 
   @override
   void dispose() {
     unfocusNode.dispose();
+    searchKeyController?.dispose();
+    searchKeyFocusNode?.dispose();
   }
 
   /// Action blocks are added here.
@@ -74,32 +80,52 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
     }
   }
 
-  /// updates the stream query based on current search bar text
-  /// to show the queried item.
-  void updateQuery() {
-    productsQuery = queryProductsRecord(
-      parent: FFAppState().branchRef,
-      queryBuilder: (productsRecord) {
-        productsRecord = productsRecord
-            .where(
-              'vendor_id',
-              isEqualTo: currentUserUid != '' ? currentUserUid : null,
-            )
-            .where(
-              'show_if',
-              isEqualTo: switchValue,
-            );
-
-        if (searchKeyController.text != '') {
-          productsRecord = productsRecord.whereArrayContainsAny(
-            'keyword',
-            [searchKeyController.text],
-          );
-        }
-
-        return productsRecord;
-      },
-    );
+  /// Load products from the API
+  Future<void> loadProducts() async {
+    isLoading = true;
+    error = null;
     notifyListeners();
+
+    try {
+      // Get current user's UID
+      final userId = currentUser?.uid;
+      if (userId == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Build filters
+      final filters = <String, String>{};
+
+      // Filter by vendor ID (current user)
+      filters['vendorId'] = userId;
+
+      // Filter by availability if needed
+      if (switchValue != null) {
+        filters['isAvailable'] = switchValue.toString();
+      }
+
+      // Add search query if present
+      if (searchKeyController?.text.isNotEmpty == true) {
+        filters['search'] = searchKeyController!.text;
+      }
+
+      // Fetch products using the repository
+      products = await Repositories.products.getAll(filters: filters);
+      snapshot = products;
+      isLoading = false;
+      error = null;
+    } catch (e) {
+      isLoading = false;
+      error = e.toString();
+      products = [];
+      snapshot = [];
+    }
+
+    notifyListeners();
+  }
+
+  /// updates the query based on current search bar text
+  void updateQuery() {
+    loadProducts();
   }
 }

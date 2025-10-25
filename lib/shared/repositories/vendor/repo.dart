@@ -2,7 +2,24 @@ import '../../services/api_client.dart';
 import 'class.dart';
 
 class VendorRepository extends BaseRepository<Vendor> {
-  // GET /v1/vendors - Get all vendors
+  @override
+  String get endpoint => 'vendors';
+
+  @override
+  Vendor fromJson(Map<String, dynamic> json) {
+    return Vendor.fromJson(json);
+  }
+
+  @override
+  Map<String, dynamic> toJson(Vendor item) {
+    return item.toJson();
+  }
+
+  // ============================================================================
+  // SWAGGER API ENDPOINTS (matching vendor-controller)
+  // ============================================================================
+
+  /// GET /v1/vendors - Get all vendors with pagination and filters
   Future<ApiResponse> getAllVendors({
     int page = 1,
     int limit = 20,
@@ -21,38 +38,45 @@ class VendorRepository extends BaseRepository<Vendor> {
       params['branchId'] = branchId;
     }
 
-    return await ApiClient.get('vendors', queryParams: params);
+    return await ApiClient.get(endpoint, queryParams: params);
   }
 
-  // POST /v1/vendors - Create a new vendor
+  /// POST /v1/vendors - Create a new vendor
   Future<ApiResponse> createVendor(Map<String, dynamic> vendorData) async {
-    return await ApiClient.post('vendors', vendorData);
+    return await ApiClient.post(endpoint, vendorData);
   }
 
-  // GET /v1/vendors/{id} - Get vendor by ID
-  Future<ApiResponse> getVendor(String vendorId) async {
-    return await ApiClient.get('vendors/$vendorId');
+  /// GET /v1/vendors/{id} - Get vendor by ID
+  Future<ApiResponse> getVendorById(String vendorId) async {
+    return await ApiClient.get('$endpoint/$vendorId');
   }
 
-  // DELETE /v1/vendors/{id} - Delete vendor
+  /// DELETE /v1/vendors/{id} - Delete vendor by ID
   Future<ApiResponse> deleteVendor(String vendorId) async {
-    return await ApiClient.delete('vendors/$vendorId');
+    return await ApiClient.delete('$endpoint/$vendorId');
   }
 
-  // PATCH /v1/vendors/{id} - Update vendor
+  /// PATCH /v1/vendors/{id} - Update vendor by ID
   Future<ApiResponse> updateVendor(
       String vendorId, Map<String, dynamic> updates) async {
-    return await ApiClient.patch('vendors/$vendorId', updates);
+    return await ApiClient.patch('$endpoint/$vendorId', updates);
   }
 
-  // GET /v1/vendors/signIn - Get user entity for vendor sign in
+  /// GET /v1/vendors/signIn - Get user entity for vendor sign in
   Future<ApiResponse> signInVendor() async {
-    return await ApiClient.get('vendors/signIn');
+    return await ApiClient.get('$endpoint/signIn');
   }
 
-  // Additional helper methods for common operations
+  /// GET /v1/vendors/export - Export all vendors data
+  Future<ApiResponse> exportVendors() async {
+    return await ApiClient.get('$endpoint/export');
+  }
 
-  // Get vendors by branch
+  // ============================================================================
+  // ADDITIONAL HELPER METHODS
+  // ============================================================================
+
+  /// Get vendors by branch
   Future<ApiResponse> getVendorsByBranch(
     String branchId, {
     int page = 1,
@@ -61,7 +85,7 @@ class VendorRepository extends BaseRepository<Vendor> {
     return await getAllVendors(page: page, limit: limit, branchId: branchId);
   }
 
-  // Search vendors by name or shop name
+  /// Search vendors by name or shop name
   Future<ApiResponse> searchVendors(
     String query, {
     int page = 1,
@@ -70,7 +94,7 @@ class VendorRepository extends BaseRepository<Vendor> {
     return await getAllVendors(page: page, limit: limit, search: query);
   }
 
-  // Update vendor profile information
+  /// Update vendor profile information
   Future<ApiResponse> updateVendorProfile(
     String vendorId, {
     String? vendorName,
@@ -90,7 +114,7 @@ class VendorRepository extends BaseRepository<Vendor> {
     return await updateVendor(vendorId, updates);
   }
 
-  // Update vendor contact information
+  /// Update vendor contact information
   Future<ApiResponse> updateVendorContact(
     String vendorId, {
     String? email,
@@ -104,68 +128,30 @@ class VendorRepository extends BaseRepository<Vendor> {
     return await updateVendor(vendorId, updates);
   }
 
-  // Get vendor statistics
-  Future<ApiResponse> getVendorStats(String vendorId) async {
-    return await ApiClient.get('vendors/$vendorId/stats');
-  }
-
-  // Get vendor orders
-  Future<ApiResponse> getVendorOrders(
-    String vendorId, {
-    int page = 1,
-    int limit = 20,
-    String? status,
-  }) async {
-    final params = <String, String>{
-      'page': page.toString(),
-      'limit': limit.toString(),
-    };
-
-    if (status != null) {
-      params['status'] = status;
-    }
-
-    return await ApiClient.get('vendors/$vendorId/orders', queryParams: params);
-  }
-
-  // Get vendor products
-  Future<ApiResponse> getVendorProducts(
-    String vendorId, {
-    int page = 1,
-    int limit = 20,
-    bool? isActive,
-  }) async {
-    final params = <String, String>{
-      'page': page.toString(),
-      'limit': limit.toString(),
-    };
-
-    if (isActive != null) {
-      params['isActive'] = isActive.toString();
-    }
-
-    return await ApiClient.get('vendors/$vendorId/products',
-        queryParams: params);
-  }
-
-  // Activate/deactivate vendor
+  /// Activate/deactivate vendor
   Future<ApiResponse> updateVendorStatus(String vendorId, bool isActive) async {
     return await updateVendor(vendorId, {'is_active': isActive});
   }
 
-  // Helper method to parse vendor data
+  /// Helper method to parse vendor data
   Vendor parseVendor(Map<String, dynamic> json) => Vendor.fromJson(json);
 
+  /// Get vendor by ID (convenience method that returns Vendor object)
   @override
-  String get endpoint => 'vendors';
-
-  @override
-  Vendor fromJson(Map<String, dynamic> json) {
-    return Vendor.fromJson(json);
+  Future<Vendor?> getById(String id) async {
+    final response = await getVendorById(id);
+    if (response.success && response.data != null) {
+      return fromJson(response.data!);
+    }
+    return null;
   }
 
+  /// Delete vendor (overridden to use deleteVendor method)
   @override
-  Map<String, dynamic> toJson(Vendor item) {
-    return item.toJson();
+  Future<void> delete(String id) async {
+    final response = await deleteVendor(id);
+    if (!response.success) {
+      throw Exception(response.error ?? 'Failed to delete vendor');
+    }
   }
 }
