@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 class AuthUserInfo {
   const AuthUserInfo({
     this.uid,
@@ -18,6 +20,7 @@ abstract class BaseAuthUser {
   bool get loggedIn;
   bool get emailVerified;
 
+  User? firebaseUser;
   AuthUserInfo get authUserInfo;
 
   Future? delete();

@@ -65,6 +65,8 @@ dependencies:
   http: any
   http_parser: any
   url_strategy: ^0.2.0
+  firebase_storage: ^12.4.10
+  file_picker: ^10.3.3
 
 dev_dependencies:
   flutter_launcher_icons: 0.13.1

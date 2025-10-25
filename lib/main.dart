@@ -1,10 +1,8 @@
-import 'package:mysanji_vendor_app/auth/auth_manager.dart';
+import 'package:mysanji_vendor_app/auth/api_auth/index.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:url_strategy/url_strategy.dart';
-import 'auth/firebase_auth/firebase_user_provider.dart';
-import 'auth/firebase_auth/auth_util.dart';
 
 import 'backend/firebase/firebase_config.dart';
 import 'flutter_flow/flutter_flow_util.dart';
@@ -16,7 +14,8 @@ void main() async {
 
   final appState = FFAppState();
   await appState.initializePersistedState();
-  await verifyVendor();
+  // TODO: verify vendor before app start
+  // await verifyVendor();
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
@@ -43,17 +42,14 @@ class _MyAppState extends State<MyApp> {
   late AppStateNotifier _appStateNotifier;
   late GoRouter _router;
 
-  final authUserSub = authenticatedUserStream.listen((_) {});
-
   @override
   void initState() {
     super.initState();
 
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
-    userStream = mysanjiVendorAppFirebaseUserStream()
+    userStream = mysanjiApiUserStream()
       ..listen((user) => _appStateNotifier.update(user));
-    jwtTokenStream.listen((_) {});
     Future.delayed(
       const Duration(milliseconds: 1000),
       () => _appStateNotifier.stopShowingSplashImage(),
@@ -62,8 +58,6 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void dispose() {
-    authUserSub.cancel();
-
     super.dispose();
   }
 

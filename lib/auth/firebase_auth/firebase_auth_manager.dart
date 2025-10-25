@@ -1,44 +1,15 @@
 import 'dart:async';
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:mysanji_vendor_app/auth/api_auth/index.dart';
+import 'package:mysanji_vendor_app/auth/auth_manager.dart';
+import 'package:mysanji_vendor_app/auth/base_auth_user_provider.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
-import '../auth_manager.dart';
-
-import '/backend/backend.dart';
-import 'anonymous_auth.dart';
-import 'apple_auth.dart';
-import 'email_auth.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'firebase_user_provider.dart';
-import 'google_auth.dart';
-import 'jwt_token_auth.dart';
-import 'github_auth.dart';
 
 export '../base_auth_user_provider.dart';
-
-class FirebasePhoneAuthManager extends ChangeNotifier {
-  bool? _triggerOnCodeSent;
-  FirebaseAuthException? phoneAuthError;
-  // Set when using phone verification (after phone number is provided).
-  String? phoneAuthVerificationCode;
-  // Set when using phone sign in in web mode (ignored otherwise).
-  ConfirmationResult? webPhoneAuthConfirmationResult;
-  // Used for handling verification codes for phone sign in.
-  void Function(BuildContext)? _onCodeSent;
-
-  bool get triggerOnCodeSent => _triggerOnCodeSent ?? false;
-  set triggerOnCodeSent(bool val) => _triggerOnCodeSent = val;
-
-  void Function(BuildContext) get onCodeSent =>
-      _onCodeSent == null ? (_) {} : _onCodeSent!;
-  set onCodeSent(void Function(BuildContext) func) => _onCodeSent = func;
-
-  void update(VoidCallback callback) {
-    callback();
-    notifyListeners();
-  }
-}
 
 class FirebaseAuthManager extends AuthManager
     with
@@ -46,38 +17,26 @@ class FirebaseAuthManager extends AuthManager
         GoogleSignInManager,
         AppleSignInManager,
         AnonymousSignInManager,
-        JwtSignInManager,
-        GithubSignInManager,
         PhoneSignInManager {
-  // Set when using phone verification (after phone number is provided).
-  String? _phoneAuthVerificationCode;
-  // Set when using phone sign in in web mode (ignored otherwise).
-  ConfirmationResult? _webPhoneAuthConfirmationResult;
-  FirebasePhoneAuthManager phoneAuthManager = FirebasePhoneAuthManager();
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
 
   @override
-  Future signOut() {
-    return FirebaseAuth.instance.signOut();
+  Future signOut() async {
+    try {
+      await _firebaseAuth.signOut();
+      await _googleSignIn.signOut();
+      await clearFirebaseAuthState();
+      Logger.i('User signed out successfully');
+    } catch (e) {
+      Logger.e('Error during sign out: $e');
+      await clearFirebaseAuthState();
+    }
   }
 
   @override
-  Future deleteUser(BuildContext context) async {
-    try {
-      if (!loggedIn) {
-        Logger.w('Error: delete user attempted with no logged in user!');
-        return;
-      }
-      await currentUser?.delete();
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'requires-recent-login' && context.mounted) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text(
-                  'Too long since most recent sign in. Sign in again before deleting your account.')),
-        );
-      }
-    }
+  Future deleteUser(BuildContext context, String uid) async {
+    throw UnimplementedError();
   }
 
   @override
@@ -85,23 +44,30 @@ class FirebaseAuthManager extends AuthManager
     required String email,
     required BuildContext context,
   }) async {
-    try {
-      if (!loggedIn) {
-        Logger.w('Error: update email attempted with no logged in user!');
-        return;
-      }
-      await currentUser?.updateEmail(email);
-      await updateUserDocument(email: email);
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'requires-recent-login' && context.mounted) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text(
-                  'Too long since most recent sign in. Sign in again before updating your email.')),
-        );
-      }
-    }
+    throw UnimplementedError();
+    // try {
+    //   final user = _firebaseAuth.currentUser;
+    //   if (user == null) {
+    //     throw Exception('No user logged in');
+    //   }
+
+    //   await user.updateEmail(email);
+    //   Logger.i('Email updated successfully');
+
+    //   if (context.mounted) {
+    //     ScaffoldMessenger.of(context).showSnackBar(
+    //       const SnackBar(content: Text('Email updated successfully')),
+    //     );
+    //   }
+    // } catch (e) {
+    //   Logger.e('Error updating email: $e');
+    //   if (context.mounted) {
+    //     ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    //     ScaffoldMessenger.of(context).showSnackBar(
+    //       SnackBar(content: Text('Error updating email: ${e.toString()}')),
+    //     );
+    //   }
+    // }
   }
 
   @override
@@ -109,24 +75,35 @@ class FirebaseAuthManager extends AuthManager
     required String email,
     required BuildContext context,
   }) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future sendEmailVerification() async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future refreshUser() async {
     try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
-    } on FirebaseAuthException catch (e) {
-      if (!context.mounted) {
-        return null;
+      final user = _firebaseAuth.currentUser;
+      if (user == null) {
+        return;
       }
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.message!}')),
-      );
-      return null;
+
+      await user.reload();
+      final updatedUser = _firebaseAuth.currentUser;
+      if (updatedUser != null) {
+        final firebaseUser =
+            MysanjiBranchManagerFirebaseUser.fromUser(updatedUser);
+        if (firebaseUser != null) {
+          emitFirebaseAuthStateChange(firebaseUser);
+        }
+        Logger.i('User refreshed successfully');
+      }
+    } catch (e) {
+      Logger.e('Error refreshing user: $e');
     }
-    if (!context.mounted) {
-      return;
-    }
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Password reset email sent')),
-    );
   }
 
   @override
@@ -134,69 +111,57 @@ class FirebaseAuthManager extends AuthManager
     BuildContext context,
     String email,
     String password,
-  ) =>
-      _signInOrCreateAccount(
-        context,
-        () => emailSignInFunc(email, password),
-        'EMAIL',
-      );
+  ) async {
+    return _signInOrCreateAccount(
+      context,
+      () => _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      ),
+      'EMAIL_SIGNIN',
+    );
+  }
 
   @override
   Future<BaseAuthUser?> createAccountWithEmail(
     BuildContext context,
     String email,
     String password,
-  ) =>
-      _signInOrCreateAccount(
-        context,
-        () => emailCreateAccountFunc(email, password),
-        'EMAIL',
-      );
-
-  @override
-  Future<BaseAuthUser?> signInAnonymously(
-    BuildContext context,
-  ) =>
-      _signInOrCreateAccount(context, anonymousSignInFunc, 'ANONYMOUS');
-
-  @override
-  Future<BaseAuthUser?> signInWithApple(BuildContext context) =>
-      _signInOrCreateAccount(context, appleSignIn, 'APPLE');
-
-  @override
-  Future<BaseAuthUser?> signInWithGoogle(BuildContext context) =>
-      _signInOrCreateAccount(context, googleSignInFunc, 'GOOGLE');
-
-  @override
-  Future<BaseAuthUser?> signInWithGithub(BuildContext context) =>
-      _signInOrCreateAccount(context, githubSignInFunc, 'GITHUB');
-
-  @override
-  Future<BaseAuthUser?> signInWithJwtToken(
-    BuildContext context,
-    String jwtToken,
-  ) =>
-      _signInOrCreateAccount(context, () => jwtTokenSignIn(jwtToken), 'JWT');
-
-  void handlePhoneAuthStateChanges(BuildContext context) {
-    phoneAuthManager.addListener(() {
-      if (!context.mounted) {
-        return;
-      }
-
-      if (phoneAuthManager.triggerOnCodeSent) {
-        phoneAuthManager.onCodeSent(context);
-        phoneAuthManager
-            .update(() => phoneAuthManager.triggerOnCodeSent = false);
-      } else if (phoneAuthManager.phoneAuthError != null) {
-        final e = phoneAuthManager.phoneAuthError!;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Error: ${e.message!}'),
-        ));
-        phoneAuthManager.update(() => phoneAuthManager.phoneAuthError = null);
-      }
-    });
+  ) async {
+    return _signInOrCreateAccount(
+      context,
+      () => _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      ),
+      'EMAIL_SIGNUP',
+    );
   }
+
+  @override
+  Future<BaseAuthUser?> signInWithGoogle(BuildContext context) async {
+    return _signInOrCreateAccount(
+      context,
+      () => _signInWithGoogle(),
+      'GOOGLE_SIGNIN',
+    );
+  }
+
+  @override
+  Future<BaseAuthUser?> signInWithApple(BuildContext context) async {
+    return _signInOrCreateAccount(
+      context,
+      () => _signInWithApple(),
+      'APPLE_SIGNIN',
+    );
+  }
+
+  @override
+  Future<BaseAuthUser?> signInAnonymously(BuildContext context) async {
+    throw UnimplementedError();
+  }
+
+  String? _phoneVerificationId;
 
   @override
   Future beginPhoneAuth({
@@ -204,112 +169,176 @@ class FirebaseAuthManager extends AuthManager
     required String phoneNumber,
     required void Function(BuildContext) onCodeSent,
   }) async {
-    phoneAuthManager.update(() => phoneAuthManager.onCodeSent = onCodeSent);
-    if (kIsWeb) {
-      phoneAuthManager.webPhoneAuthConfirmationResult =
-          await FirebaseAuth.instance.signInWithPhoneNumber(phoneNumber);
-      phoneAuthManager.update(() => phoneAuthManager.triggerOnCodeSent = true);
-      return;
+    try {
+      await _firebaseAuth.verifyPhoneNumber(
+        phoneNumber: phoneNumber,
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          // Auto-retrieval or instant verification
+          final userCredential =
+              await _firebaseAuth.signInWithCredential(credential);
+          final user = MysanjiBranchManagerFirebaseUser.fromUserCredential(
+            userCredential,
+          );
+          emitAuthStateChange(user);
+          Logger.i('Phone authentication completed automatically');
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          Logger.e('Phone verification failed: $e');
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Phone verification failed: ${e.message}'),
+              ),
+            );
+          }
+        },
+        codeSent: (String verificationId, int? resendToken) {
+          _phoneVerificationId = verificationId;
+          Logger.i('SMS code sent to $phoneNumber');
+          onCodeSent(context);
+        },
+        codeAutoRetrievalTimeout: (String verificationId) {
+          _phoneVerificationId = verificationId;
+          Logger.i('Code auto-retrieval timeout');
+        },
+      );
+      return true;
+    } catch (e) {
+      Logger.e('Error starting phone auth: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: ${e.toString()}')),
+        );
+      }
+      return false;
     }
-    final completer = Completer<bool>();
-    // If you'd like auto-verification, without the user having to enter the SMS
-    // code manually. Follow these instructions:
-    // * For Android: https://firebase.google.com/docs/auth/android/phone-auth?authuser=0#enable-app-verification (SafetyNet set up)
-    // * For iOS: https://firebase.google.com/docs/auth/ios/phone-auth?authuser=0#start-receiving-silent-notifications
-    // * Finally modify verificationCompleted below as instructed.
-    await FirebaseAuth.instance.verifyPhoneNumber(
-      phoneNumber: phoneNumber,
-      timeout: const Duration(
-          seconds: 0), // Skips Android's default auto-verification
-      verificationCompleted: (phoneAuthCredential) async {
-        await FirebaseAuth.instance.signInWithCredential(phoneAuthCredential);
-        phoneAuthManager.update(() {
-          phoneAuthManager.triggerOnCodeSent = false;
-          phoneAuthManager.phoneAuthError = null;
-        });
-        // If you've implemented auto-verification, navigate to home page or
-        // onboarding page here manually. Uncomment the lines below and replace
-        // DestinationPage() with the desired widget.
-        // await Navigator.push(
-        //   context,
-        //   MaterialPageRoute(builder: (_) => DestinationPage()),
-        // );
-      },
-      verificationFailed: (e) {
-        phoneAuthManager.update(() {
-          phoneAuthManager.triggerOnCodeSent = false;
-          phoneAuthManager.phoneAuthError = e;
-        });
-        completer.complete(false);
-      },
-      codeSent: (verificationId, _) {
-        phoneAuthManager.update(() {
-          phoneAuthManager.phoneAuthVerificationCode = verificationId;
-          phoneAuthManager.triggerOnCodeSent = true;
-          phoneAuthManager.phoneAuthError = null;
-        });
-        completer.complete(true);
-      },
-      codeAutoRetrievalTimeout: (_) {},
-    );
-
-    return completer.future;
   }
 
   @override
-  Future verifySmsCode({
+  Future<BaseAuthUser?> verifySmsCode({
     required BuildContext context,
     required String smsCode,
-  }) {
-    if (kIsWeb) {
-      return _signInOrCreateAccount(
-        context,
-        () => phoneAuthManager.webPhoneAuthConfirmationResult!.confirm(smsCode),
-        'PHONE',
-      );
-    } else {
-      final authCredential = PhoneAuthProvider.credential(
-        verificationId: phoneAuthManager.phoneAuthVerificationCode!,
+  }) async {
+    try {
+      if (_phoneVerificationId == null) {
+        throw Exception('Phone verification not initiated');
+      }
+
+      final credential = PhoneAuthProvider.credential(
+        verificationId: _phoneVerificationId!,
         smsCode: smsCode,
       );
-      return _signInOrCreateAccount(
-        context,
-        () => FirebaseAuth.instance.signInWithCredential(authCredential),
-        'PHONE',
+
+      final userCredential = await _firebaseAuth.signInWithCredential(
+        credential,
       );
+      final user = MysanjiBranchManagerFirebaseUser.fromUserCredential(
+        userCredential,
+      );
+      emitAuthStateChange(user);
+      Logger.i('Phone authentication successful');
+      return user;
+    } catch (e) {
+      Logger.e('Error verifying SMS code: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error verifying code: ${e.toString()}')),
+        );
+      }
+      return null;
     }
   }
 
-  /// Tries to sign in or create an account using Firebase Auth.
-  /// Returns the User object if sign in was successful.
+  // Private helper methods
+
+  Future<UserCredential> _signInWithGoogle() async {
+    final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+    if (googleUser == null) {
+      throw Exception('Google sign-in was cancelled');
+    }
+
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser.authentication;
+    final credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    return await _firebaseAuth.signInWithCredential(credential);
+  }
+
+  Future<UserCredential> _signInWithApple() async {
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+    );
+
+    final oauthCredential = OAuthProvider("apple.com").credential(
+      idToken: appleCredential.identityToken,
+      accessToken: appleCredential.authorizationCode,
+    );
+
+    return await _firebaseAuth.signInWithCredential(oauthCredential);
+  }
+
   Future<BaseAuthUser?> _signInOrCreateAccount(
     BuildContext context,
-    Future<UserCredential?> Function() signInFunc,
+    Future<UserCredential> Function() authFunc,
     String authProvider,
   ) async {
     try {
-      final userCredential = await signInFunc();
-      if (userCredential?.user != null) {
-        await maybeCreateUser(userCredential!.user!);
+      final userCredential = await authFunc();
+      final user =
+          MysanjiBranchManagerFirebaseUser.fromUserCredential(userCredential);
+      emitAuthStateChange(user);
+      Logger.i('$authProvider authentication successful');
+      return user;
+    } catch (e) {
+      Logger.e('Error during $authProvider: $e');
+
+      String errorMsg = 'Authentication failed';
+      if (e is FirebaseAuthException) {
+        switch (e.code) {
+          case 'email-already-in-use':
+            errorMsg =
+                'Error: The email is already in use by a different account';
+            break;
+          case 'invalid-credential':
+          case 'wrong-password':
+          case 'user-not-found':
+            errorMsg =
+                'Error: The supplied credentials are incorrect or invalid';
+            break;
+          case 'weak-password':
+            errorMsg = 'Error: The password is too weak';
+            break;
+          case 'invalid-email':
+            errorMsg = 'Error: The email address is invalid';
+            break;
+          case 'operation-not-allowed':
+            errorMsg = 'Error: This sign-in method is not enabled';
+            break;
+          case 'user-disabled':
+            errorMsg = 'Error: This account has been disabled';
+            break;
+          default:
+            errorMsg = 'Error: ${e.message}';
+        }
+      } else {
+        errorMsg = 'Error: ${e.toString()}';
       }
-      return userCredential == null
-          ? null
-          : MysanjiVendorAppFirebaseUser.fromUserCredential(userCredential);
-    } on FirebaseAuthException catch (e) {
-      final errorMsg = switch (e.code) {
-        'email-already-in-use' =>
-          'Error: The email is already in use by a different account',
-        'INVALID_LOGIN_CREDENTIALS' =>
-          'Error: The supplied auth credential is incorrect, malformed or has expired',
-        _ => 'Error: ${e.message!}',
-      };
-      if (!context.mounted) {
-        return null;
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMsg)),
+        );
       }
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMsg)),
-      );
       return null;
     }
   }

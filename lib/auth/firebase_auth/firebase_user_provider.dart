@@ -1,15 +1,20 @@
+import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:rxdart/rxdart.dart';
-
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import '../base_auth_user_provider.dart';
 
-export '../base_auth_user_provider.dart';
+class MysanjiBranchManagerFirebaseUser extends BaseAuthUser {
+  MysanjiBranchManagerFirebaseUser(this.user);
 
-class MysanjiVendorAppFirebaseUser extends BaseAuthUser {
-  MysanjiVendorAppFirebaseUser(this.user);
-  User? user;
+  final User? user;
+  @override
+  User? get firebaseUser => user;
+
   @override
   bool get loggedIn => user != null;
+
+  @override
+  bool get emailVerified => user?.emailVerified ?? false;
 
   @override
   AuthUserInfo get authUserInfo => AuthUserInfo(
@@ -21,52 +26,97 @@ class MysanjiVendorAppFirebaseUser extends BaseAuthUser {
       );
 
   @override
-  Future? delete() => user?.delete();
-
-  @override
-  Future? updateEmail(String email) async {
+  Future? delete() async {
     try {
-      await user?.updateEmail(email);
-    } catch (_) {
-      await user?.verifyBeforeUpdateEmail(email);
+      await user?.delete();
+      Logger.i('Firebase user deleted successfully');
+    } catch (e) {
+      Logger.e('Error deleting Firebase user: $e');
+      rethrow;
     }
   }
 
   @override
-  Future? sendEmailVerification() => user?.sendEmailVerification();
+  Future? updateEmail(String email) async {
+    throw UnimplementedError();
+  }
 
   @override
-  bool get emailVerified {
-    // Reloads the user when checking in order to get the most up to date
-    // email verified status.
-    if (loggedIn && !user!.emailVerified) {
-      refreshUser();
+  Future? sendEmailVerification() async {
+    try {
+      await user?.sendEmailVerification();
+      Logger.i('Firebase email verification sent successfully');
+    } catch (e) {
+      Logger.e('Error sending Firebase email verification: $e');
+      rethrow;
     }
-    return user?.emailVerified ?? false;
   }
 
   @override
   Future refreshUser() async {
-    await FirebaseAuth.instance.currentUser
-        ?.reload()
-        .then((_) => user = FirebaseAuth.instance.currentUser);
+    try {
+      await user?.reload();
+      Logger.i('Firebase user refreshed successfully');
+    } catch (e) {
+      Logger.e('Error refreshing Firebase user: $e');
+    }
   }
 
-  static BaseAuthUser fromUserCredential(UserCredential userCredential) =>
-      fromFirebaseUser(userCredential.user);
-  static BaseAuthUser fromFirebaseUser(User? user) =>
-      MysanjiVendorAppFirebaseUser(user);
+  static MysanjiBranchManagerFirebaseUser fromUserCredential(
+    UserCredential userCredential,
+  ) =>
+      MysanjiBranchManagerFirebaseUser(userCredential.user);
+
+  static MysanjiBranchManagerFirebaseUser? fromUser(User? user) =>
+      user != null ? MysanjiBranchManagerFirebaseUser(user) : null;
 }
 
-Stream<BaseAuthUser> mysanjiVendorAppFirebaseUserStream() =>
-    FirebaseAuth.instance
-        .authStateChanges()
-        .debounce((user) => user == null && !loggedIn
-            ? TimerStream(true, const Duration(seconds: 1))
-            : Stream.value(user))
-        .map<BaseAuthUser>(
-      (user) {
-        currentUser = MysanjiVendorAppFirebaseUser(user);
-        return currentUser!;
-      },
-    );
+Stream<MysanjiBranchManagerFirebaseUser>
+    mysanjiBranchManagerFirebaseUserStream() =>
+        FirebaseAuth.instance.authStateChanges().map(
+              (user) => MysanjiBranchManagerFirebaseUser(user),
+            );
+
+// Auth state management
+StreamSubscription<MysanjiBranchManagerFirebaseUser>? _userStreamSubscription;
+
+/// Initialize Firebase Auth state tracking
+Future<void> initializeFirebaseAuth() async {
+  Logger.i('Initializing Firebase Auth');
+
+  // Listen to auth state changes
+  _userStreamSubscription = mysanjiBranchManagerFirebaseUserStream().listen(
+    (user) {
+      Logger.i(
+        'Firebase auth state changed: ${user.loggedIn ? 'logged in' : 'logged out'}',
+      );
+      currentUser = user;
+    },
+    onError: (error) {
+      Logger.e('Firebase auth stream error: $error');
+    },
+  );
+
+  // Set initial user
+  final initialUser = FirebaseAuth.instance.currentUser;
+  if (initialUser != null) {
+    currentUser = MysanjiBranchManagerFirebaseUser(initialUser);
+    Logger.i('Initial Firebase user found: ${initialUser.email}');
+  } else {
+    Logger.i('No initial Firebase user found');
+  }
+}
+
+/// Clean up Firebase auth state
+Future<void> clearFirebaseAuthState() async {
+  Logger.i('Clearing Firebase auth state');
+  await _userStreamSubscription?.cancel();
+  _userStreamSubscription = null;
+  currentUser = null;
+}
+
+/// Emit auth state change for Firebase
+void emitFirebaseAuthStateChange(MysanjiBranchManagerFirebaseUser user) {
+  currentUser = user;
+  Logger.i('Firebase auth state change emitted');
+}
