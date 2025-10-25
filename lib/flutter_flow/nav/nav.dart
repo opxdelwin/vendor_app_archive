@@ -2,17 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:mysanji_vendor_app/cash_book/cash_book_widget.dart';
-import 'package:provider/provider.dart';
-
 import '../../shared/auth/base_auth_user_provider.dart';
-
 import '/index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-
 export 'package:go_router/go_router.dart';
-export 'serialization_util.dart';
-
-const kTransitionInfoKey = '__transition_info__';
 
 class AppStateNotifier extends ChangeNotifier {
   AppStateNotifier._();
@@ -75,41 +68,41 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ? const HomePageWidget()
           : const LoginPageWidget(),
       routes: [
-        FFRoute(
+        GoRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) => appStateNotifier.loggedIn
               ? const HomePageWidget()
               : const LoginPageWidget(),
           routes: [
-            FFRoute(
+            GoRoute(
               name: 'LoginPage',
               path: 'loginPage',
               builder: (context, params) => const LoginPageWidget(),
             ),
-            FFRoute(
+            GoRoute(
               name: 'homePage',
               path: 'homePage',
               builder: (context, params) => const HomePageWidget(),
             ),
-            FFRoute(
+            GoRoute(
               name: 'productPage',
               path: 'productPage',
               builder: (context, params) => const ProductPageWidget(),
             ),
-            FFRoute(
+            GoRoute(
               name: 'ordersPage',
               path: 'ordersPage',
               builder: (context, params) => const OrdersPageWidget(),
             ),
-            FFRoute(
+            GoRoute(
               name: 'cashbook',
               path: 'cashbook',
               builder: (context, params) => const CashBookWidget(),
             )
-          ].map((r) => r.toRoute(appStateNotifier)).toList(),
+          ],
         ),
-      ].map((r) => r.toRoute(appStateNotifier)).toList(),
+      ],
     );
 
 extension NavParamExtensions on Map<String, String?> {
@@ -186,9 +179,6 @@ extension _GoRouterStateExtensions on GoRouterState {
     ..addAll(pathParameters)
     ..addAll(queryParameters)
     ..addAll(extraMap);
-  TransitionInfo get transitionInfo => extraMap.containsKey(kTransitionInfoKey)
-      ? extraMap[kTransitionInfoKey] as TransitionInfo
-      : TransitionInfo.appDefault();
 }
 
 class FFParameters {
@@ -201,10 +191,7 @@ class FFParameters {
 
   // Parameters are empty if the params map is empty or if the only parameter
   // present is the special extra parameter reserved for the transition info.
-  bool get isEmpty =>
-      state.allParams.isEmpty ||
-      (state.extraMap.length == 1 &&
-          state.extraMap.containsKey(kTransitionInfoKey));
+  bool get isEmpty => state.allParams.isEmpty || (state.extraMap.length == 1);
   bool isAsyncParam(MapEntry<String, dynamic> param) =>
       asyncParams.containsKey(param.key) && param.value is String;
   bool get hasFutures => state.allParams.entries.any(isAsyncParam);
@@ -221,141 +208,4 @@ class FFParameters {
           },
         ),
       ).onError((_, __) => [false]).then((v) => v.every((e) => e));
-
-  dynamic getParam<T>(
-    String paramName,
-    ParamType type, [
-    bool isList = false,
-    List<String>? collectionNamePath,
-  ]) {
-    if (futureParamValues.containsKey(paramName)) {
-      return futureParamValues[paramName];
-    }
-    if (!state.allParams.containsKey(paramName)) {
-      return null;
-    }
-    final param = state.allParams[paramName];
-    // Got parameter from `extras`, so just directly return it.
-    if (param is! String) {
-      return param;
-    }
-    // Return serialized value.
-    return deserializeParam<T>(param, type, isList,
-        collectionNamePath: collectionNamePath);
-  }
-}
-
-class FFRoute {
-  const FFRoute({
-    required this.name,
-    required this.path,
-    required this.builder,
-    this.requireAuth = false,
-    this.asyncParams = const {},
-    this.routes = const [],
-  });
-
-  final String name;
-  final String path;
-  final bool requireAuth;
-  final Map<String, Future<dynamic> Function(String)> asyncParams;
-  final Widget Function(BuildContext, FFParameters) builder;
-  final List<GoRoute> routes;
-
-  GoRoute toRoute(AppStateNotifier appStateNotifier) => GoRoute(
-        name: name,
-        path: path,
-        redirect: (context, state) {
-          if (appStateNotifier.shouldRedirect) {
-            final redirectLocation = appStateNotifier.getRedirectLocation();
-            appStateNotifier.clearRedirectLocation();
-            return redirectLocation;
-          }
-
-          if (requireAuth && !appStateNotifier.loggedIn) {
-            appStateNotifier.setRedirectLocationIfUnset(state.location);
-            return '/loginPage';
-          }
-          return null;
-        },
-        pageBuilder: (context, state) {
-          final ffParams = FFParameters(state, asyncParams);
-          final page = ffParams.hasFutures
-              ? FutureBuilder(
-                  future: ffParams.completeFutures(),
-                  builder: (context, _) => builder(context, ffParams),
-                )
-              : builder(context, ffParams);
-          final child = appStateNotifier.loading
-              ? Container(
-                  color: Colors.transparent,
-                  child: Image.asset(
-                    'assets/images/MySanji_Shop_Splashscreen-01.png',
-                    fit: BoxFit.cover,
-                  ),
-                )
-              : page;
-
-          final transitionInfo = state.transitionInfo;
-          return transitionInfo.hasTransition
-              ? CustomTransitionPage(
-                  key: state.pageKey,
-                  child: child,
-                  transitionDuration: transitionInfo.duration,
-                  transitionsBuilder:
-                      (context, animation, secondaryAnimation, child) =>
-                          PageTransition(
-                    type: transitionInfo.transitionType,
-                    duration: transitionInfo.duration,
-                    reverseDuration: transitionInfo.duration,
-                    alignment: transitionInfo.alignment,
-                    child: child,
-                  ).buildTransitions(
-                    context,
-                    animation,
-                    secondaryAnimation,
-                    child,
-                  ),
-                )
-              : MaterialPage(key: state.pageKey, child: child);
-        },
-        routes: routes,
-      );
-}
-
-class TransitionInfo {
-  const TransitionInfo({
-    required this.hasTransition,
-    this.transitionType = PageTransitionType.fade,
-    this.duration = const Duration(milliseconds: 300),
-    this.alignment,
-  });
-
-  final bool hasTransition;
-  final PageTransitionType transitionType;
-  final Duration duration;
-  final Alignment? alignment;
-
-  static TransitionInfo appDefault() =>
-      const TransitionInfo(hasTransition: false);
-}
-
-class RootPageContext {
-  const RootPageContext(this.isRootPage, [this.errorRoute]);
-  final bool isRootPage;
-  final String? errorRoute;
-
-  static bool isInactiveRootPage(BuildContext context) {
-    final rootPageContext = context.read<RootPageContext?>();
-    final isRootPage = rootPageContext?.isRootPage ?? false;
-    final location = GoRouter.of(context).location;
-    return isRootPage &&
-        location != '/' &&
-        location != rootPageContext?.errorRoute;
-  }
-
-  static Widget wrap(Widget child, {String? errorRoute}) => Provider.value(
-        value: RootPageContext(true, errorRoute),
-        child: child,
-      );
 }
