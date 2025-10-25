@@ -1,8 +1,5 @@
-import 'package:firebase_pagination/firebase_pagination.dart';
-import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
-import 'package:mysanji_vendor_app/backend/backend.dart';
-import 'package:mysanji_vendor_app/backend/schema/cash_book_record.dart';
 import 'package:mysanji_vendor_app/cash_book/cashbook_view_tile.dart';
+import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -113,11 +110,11 @@ class _CashBookWidgetState extends State<CashBookWidget> {
                       const SizedBox(width: 8),
                       FutureBuilder(
                         future: queryCashBookRecordOnce(
-                          parent: FFAppState().branchRef,
+                          parent: FFAppState().branchId,
                           queryBuilder: (q) => q
                               .where(
                                 'vendor_id',
-                                isEqualTo: currentUserUid,
+                                isEqualTo: currentUser.uid,
                               )
                               .orderBy('transaction_time', descending: true)
                               .limit(1),

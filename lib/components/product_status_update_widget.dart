@@ -1,4 +1,4 @@
-import '/backend/backend.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -10,11 +10,11 @@ export 'product_status_update_model.dart';
 class ProductStatusUpdateWidget extends StatefulWidget {
   const ProductStatusUpdateWidget({
     super.key,
-    this.productRef,
+    this.product,
     this.returnValue = false,
   });
 
-  final DocumentReference? productRef;
+  final Product? product;
   final bool returnValue;
 
   @override
@@ -80,26 +80,52 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                   Navigator.pop(context, true);
                   return;
                 }
-                await widget.productRef!.update(createProductsRecordData(
-                  showIf: true,
-                ));
 
-                if (!context.mounted) {
+                if (widget.product == null) {
+                  Navigator.pop(context);
                   return;
                 }
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'Status Updated',
-                      style: TextStyle(
-                        color: FlutterFlowTheme.of(context).primaryBtnText,
+
+                try {
+                  await Repositories.products.updateProduct(
+                    productId: widget.product!.id,
+                    updates: {'isAvailable': true},
+                  );
+
+                  if (!context.mounted) {
+                    return;
+                  }
+                  Navigator.pop(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Status Updated',
+                        style: TextStyle(
+                          color: FlutterFlowTheme.of(context).primaryBtnText,
+                        ),
                       ),
+                      duration: const Duration(milliseconds: 4000),
+                      backgroundColor: const Color(0xFF068C1A),
                     ),
-                    duration: const Duration(milliseconds: 4000),
-                    backgroundColor: const Color(0xFF068C1A),
-                  ),
-                );
+                  );
+                } catch (e) {
+                  if (!context.mounted) {
+                    return;
+                  }
+                  Navigator.pop(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Failed to update status: $e',
+                        style: TextStyle(
+                          color: FlutterFlowTheme.of(context).primaryBtnText,
+                        ),
+                      ),
+                      duration: const Duration(milliseconds: 4000),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
               },
               text: 'Available',
               options: FFButtonOptions(
@@ -130,26 +156,52 @@ class _ProductStatusUpdateWidgetState extends State<ProductStatusUpdateWidget> {
                     Navigator.pop(context, false);
                     return;
                   }
-                  await widget.productRef!.update(createProductsRecordData(
-                    showIf: false,
-                  ));
 
-                  if (!context.mounted) {
+                  if (widget.product == null) {
+                    Navigator.pop(context);
                     return;
                   }
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Status Updated',
-                        style: TextStyle(
-                          color: FlutterFlowTheme.of(context).primaryBtnText,
+
+                  try {
+                    await Repositories.products.updateProduct(
+                      productId: widget.product!.id,
+                      updates: {'isAvailable': false},
+                    );
+
+                    if (!context.mounted) {
+                      return;
+                    }
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          'Status Updated',
+                          style: TextStyle(
+                            color: FlutterFlowTheme.of(context).primaryBtnText,
+                          ),
                         ),
+                        duration: const Duration(milliseconds: 4000),
+                        backgroundColor: const Color(0xFF068C1A),
                       ),
-                      duration: const Duration(milliseconds: 4000),
-                      backgroundColor: const Color(0xFF068C1A),
-                    ),
-                  );
+                    );
+                  } catch (e) {
+                    if (!context.mounted) {
+                      return;
+                    }
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          'Failed to update status: $e',
+                          style: TextStyle(
+                            color: FlutterFlowTheme.of(context).primaryBtnText,
+                          ),
+                        ),
+                        duration: const Duration(milliseconds: 4000),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
                 },
                 text: 'Out of Stock',
                 options: FFButtonOptions(

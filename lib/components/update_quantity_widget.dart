@@ -1,6 +1,6 @@
-import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
+import 'package:mysanji_vendor_app/shared/repositories/order_item/class.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
 
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -10,17 +10,16 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'update_quantity_model.dart';
 export 'update_quantity_model.dart';
-import 'package:easy_debounce/easy_debounce.dart';
 
 class UpdateQuantityWidget extends StatefulWidget {
   const UpdateQuantityWidget({
     super.key,
     this.quantity,
-    this.productRef,
+    this.orderItem,
   });
 
   final double? quantity;
-  final PackagesRecord? productRef;
+  final OrderItem? orderItem;
 
   @override
   State<UpdateQuantityWidget> createState() => _UpdateQuantityWidgetState();
@@ -52,14 +51,6 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
     _model.maybeDispose();
 
     super.dispose();
-  }
-
-  Future<void> syncPakcages({required String orderId}) async {
-    await SyncPackageStatus.call(
-      branchCode: FFAppState().branchRef!.id,
-      orderId: orderId,
-    );
-    return;
   }
 
   @override
@@ -192,37 +183,57 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
 
                       _model.quantityFocusNode?.unfocus();
 
-                      await widget.productRef!.reference.update(
-                        createPackagesRecordData(
-                          quantity: double.tryParse(
-                            _model.quantityController.text,
-                          ),
-                        ),
-                      );
+                      try {
+                        final newQuantity = double.tryParse(
+                          _model.quantityController.text,
+                        );
 
-                      EasyDebounce.debounce(
-                        'delayed-autoSync:${widget.productRef!.orderId}',
-                        const Duration(seconds: 5),
-                        () => syncPakcages(orderId: widget.productRef!.orderId),
-                      );
+                        if (newQuantity == null || widget.orderItem == null) {
+                          throw Exception('Invalid quantity or order item');
+                        }
 
-                      if (!context.mounted) {
-                        return;
-                      }
-                      Navigator.pop(context);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Quantity Updated',
-                            style: TextStyle(
-                              color: FlutterFlowTheme.of(context).primaryText,
+                        // Update the order item quantity using the repository
+                        await Repositories.orderItems.updateOrderItem(
+                          widget.orderItem!.id,
+                          {'quantity': newQuantity},
+                        );
+
+                        if (!context.mounted) {
+                          return;
+                        }
+
+                        Navigator.pop(context);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Quantity Updated',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primaryText,
+                              ),
                             ),
+                            duration: const Duration(milliseconds: 4000),
+                            backgroundColor:
+                                FlutterFlowTheme.of(context).secondary,
                           ),
-                          duration: const Duration(milliseconds: 4000),
-                          backgroundColor:
-                              FlutterFlowTheme.of(context).secondary,
-                        ),
-                      );
+                        );
+                      } catch (e) {
+                        if (!context.mounted) {
+                          return;
+                        }
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Error updating quantity: $e',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primaryText,
+                              ),
+                            ),
+                            duration: const Duration(milliseconds: 4000),
+                            backgroundColor: FlutterFlowTheme.of(context).error,
+                          ),
+                        );
+                      }
                     },
                     text: 'Save Changes',
                     options: FFButtonOptions(

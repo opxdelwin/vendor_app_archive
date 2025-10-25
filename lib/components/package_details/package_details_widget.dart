@@ -1,11 +1,9 @@
-import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
-import 'package:mysanji_vendor_app/backend/schema/delivery_agents_record.dart';
-
-import '/backend/backend.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+import 'package:mysanji_vendor_app/shared/auth/firebase_auth/firebase_auth_manager.dart';
+import 'package:mysanji_vendor_app/shared/auth/base_auth_user_provider.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package_details_model.dart';
@@ -27,11 +25,11 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
   late PackageDetailsModel _model;
   late TextStyle boldStyle;
   // Cache for agent fetch results to prevent multiple DB calls
-  final Map<String, Future<List<DeliveryAgentsRecord>>> _agentCache = {};
+  final Map<String, Future<DeliveryAgent?>> _agentCache = {};
 
-  Future<List<DeliveryAgentsRecord>> agentFetchFuture(String? agentId) {
-    if (agentId == null) {
-      return Future.value([]);
+  Future<DeliveryAgent?> agentFetchFuture(String? agentId) async {
+    if (agentId == null || agentId.isEmpty) {
+      return null;
     }
 
     // Return cached result if available
@@ -40,13 +38,47 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
     }
 
     // Store and return new fetch operation
-    final future = queryDeliveryAgentsRecordOnce(
-      parent: FFAppState().branchRef,
-      queryBuilder: (q) => q.where('uid', isEqualTo: agentId),
-    );
-
+    final future = _fetchDeliveryAgent(agentId);
     _agentCache[agentId] = future;
     return future;
+  }
+
+  Future<DeliveryAgent?> _fetchDeliveryAgent(String agentId) async {
+    try {
+      final agent = await Repositories.deliveryAgents.getById(agentId);
+      return agent;
+    } catch (e) {
+      print('Error fetching delivery agent: $e');
+    }
+    return null;
+  }
+
+  Future<List<OrderItem>> _getOrderItems() async {
+    try {
+      final response =
+          await Repositories.orderItems.getOrderItems(widget.orderId);
+      if (response.success && response.data != null) {
+        final List<dynamic> data = response.data as List<dynamic>;
+        return data
+            .map((item) => OrderItem.fromJson(item as Map<String, dynamic>))
+            .toList();
+      }
+    } catch (e) {
+      print('Error fetching order items: $e');
+    }
+    return [];
+  }
+
+  double _calculateItemTotal(OrderItem item) {
+    double basePrice = item.product.pricing?.purchase ?? 0;
+    double cutPrice = item.cutOption?.price ?? 0;
+    return (basePrice + cutPrice) * item.quantity;
+  }
+
+  double _calculateTotalAmount(List<OrderItem> items) {
+    return items
+        .where((item) => item.status != OrderStatus.CANCELLED)
+        .fold(0.0, (total, item) => total + _calculateItemTotal(item));
   }
 
   @override
@@ -78,15 +110,9 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
         );
     context.watch<FFAppState>();
 
-    return StreamBuilder<List<PackagesRecord>>(
+    return FutureBuilder<List<OrderItem>>(
       key: ValueKey('Details:${widget.orderId}'),
-      stream: queryPackagesRecord(
-        parent: FFAppState().branchRef,
-        queryBuilder: (packagesRecord) => packagesRecord.where(
-          'order_id',
-          isEqualTo: widget.orderId,
-        ),
-      ),
+      future: _getOrderItems(),
       builder: (context, snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
@@ -102,8 +128,9 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
             ),
           );
         }
-        List<PackagesRecord> containerPackagesRecordList =
-            snapshot.data!.where((e) => e.vendorId == currentUserUid).toList();
+        List<OrderItem> containerPackagesRecordList = snapshot.data!
+            .where((e) => e.vendorId == currentUser?.uid)
+            .toList();
         return Material(
           color: Colors.transparent,
           elevation: 5.0,
@@ -211,10 +238,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                             0.0, 0.0, 16.0, 0.0),
                         child: Text(
                           formatNumber(
-                            functions.returnGrandTotalOfPackages(
-                              packagelist: containerPackagesRecordList.toList(),
-                              isPurchasePrice: true,
-                            ),
+                            _calculateTotalAmount(containerPackagesRecordList),
                             formatType: FormatType.decimal,
                             decimalType: DecimalType.automatic,
                             currency: '₹ ',
@@ -247,7 +271,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                       Padding(
                           padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 16.0, 0.0),
-                          child: FutureBuilder(
+                          child: FutureBuilder<DeliveryAgent?>(
                             key: ValueKey('Details.Agent:${widget.orderId}'),
                             future: agentFetchFuture(
                               containerPackagesRecordList.first.deliveryAgentId,
@@ -260,20 +284,14 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                   style: boldStyle,
                                 );
                               }
-                              if (snapshot.hasError || !snapshot.hasData) {
-                                return Text(
-                                  'Error Occoured',
-                                  style: boldStyle,
-                                );
-                              }
-                              if (snapshot.hasData && snapshot.data!.isEmpty) {
+                              if (snapshot.hasError || snapshot.data == null) {
                                 return Text(
                                   'No Agent',
                                   style: boldStyle,
                                 );
                               }
                               return Text(
-                                snapshot.data!.first.deliveryAgentName,
+                                snapshot.data!.name,
                                 style: boldStyle,
                               );
                             },
@@ -325,7 +343,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                             children: [
                                               Expanded(
                                                 child: Text(
-                                                  packagesListItem.productName,
+                                                  packagesListItem.product.name,
                                                   maxLines: 2,
                                                   style: FlutterFlowTheme.of(
                                                           context)
@@ -337,7 +355,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                 ),
                                               ),
                                               Text(
-                                                '${packagesListItem.quantity.toString()} ${packagesListItem.unit}',
+                                                '${packagesListItem.quantity.toString()} ${packagesListItem.product.unitOfMeasure}',
                                                 style:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -361,7 +379,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                 mainAxisSize: MainAxisSize.max,
                                                 children: [
                                                   Text(
-                                                    packagesListItem.packageId
+                                                    packagesListItem.product.id
                                                         .maybeHandleOverflow(
                                                       maxChars: 12,
                                                       fromEnd: true,
@@ -406,7 +424,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                 mainAxisSize: MainAxisSize.max,
                                                 children: [
                                                   Text(
-                                                    packagesListItem.cutType ??
+                                                    packagesListItem
+                                                            .cutOption?.name ??
                                                         "No Cut Type",
                                                     style: FlutterFlowTheme.of(
                                                             context)
@@ -419,8 +438,9 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                             0.0, 0.0),
                                                     child: Text(
                                                       packagesListItem
-                                                              .hasCutPrice()
-                                                          ? "${packagesListItem.cutPrice}/kg"
+                                                                  .cutOption !=
+                                                              null
+                                                          ? "${packagesListItem.cutOption!.price}/kg"
                                                           : "",
                                                       style:
                                                           FlutterFlowTheme.of(
@@ -431,7 +451,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                 ],
                                               ),
                                               Text(
-                                                packagesListItem.status,
+                                                packagesListItem.status.name
+                                                    .toLowerCase(),
                                                 style:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -488,12 +509,8 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                             children: [
                                               Text(
                                                 formatNumber(
-                                                  packagesListItem.quantity *
-                                                      (packagesListItem
-                                                              .purchasePrice +
-                                                          double.parse(
-                                                            '${packagesListItem.cutPrice ?? 0}',
-                                                          )),
+                                                  _calculateItemTotal(
+                                                      packagesListItem),
                                                   formatType:
                                                       FormatType.decimal,
                                                   decimalType:

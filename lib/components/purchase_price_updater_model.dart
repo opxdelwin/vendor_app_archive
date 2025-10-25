@@ -1,5 +1,5 @@
-import 'package:mysanji_vendor_app/backend/backend.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'purchase_price_updater_widget.dart' show PurchasePriceUpdaterWidget;
@@ -42,11 +42,62 @@ class PurchasePriceUpdaterModel
         ),
       );
       return false;
-    } else {
-      await widget.productDoc!.reference.update(createProductsRecordData(
-        purchasePrice: double.tryParse(purchasePriceController.text),
-      ));
+    }
+
+    final purchasePrice = double.tryParse(purchasePriceController.text);
+    if (purchasePrice == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Invalid price format',
+            style: TextStyle(
+              color: FlutterFlowTheme.of(context).accent1,
+            ),
+          ),
+          duration: const Duration(milliseconds: 4000),
+          backgroundColor: FlutterFlowTheme.of(context).error,
+        ),
+      );
+      return false;
+    }
+
+    try {
+      final product = widget.product;
+      if (product == null) {
+        throw Exception('No product selected');
+      }
+
+      // Create updated pricing object
+      final updatedPricing = {
+        'pricing': {
+          'purchase': purchasePrice,
+          'mrp': product.pricing?.mrp ?? 0,
+          'margin': product.pricing?.margin ?? 0,
+          'marginType': product.pricing?.marginType ?? 'FLAT',
+        }
+      };
+
+      // Update the product using the repository
+      await Repositories.products.updateProduct(
+        productId: product.id,
+        updates: updatedPricing,
+      );
+
       return true;
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Error updating price: $e',
+            style: TextStyle(
+              color: FlutterFlowTheme.of(context).accent1,
+            ),
+          ),
+          duration: const Duration(milliseconds: 4000),
+          backgroundColor: FlutterFlowTheme.of(context).error,
+        ),
+      );
+      return false;
     }
   }
 }

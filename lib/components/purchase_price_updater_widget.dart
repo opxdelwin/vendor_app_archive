@@ -1,6 +1,6 @@
 import 'package:easy_debounce/easy_debounce.dart';
+import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
 
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -12,10 +12,10 @@ export 'purchase_price_updater_model.dart';
 class PurchasePriceUpdaterWidget extends StatefulWidget {
   const PurchasePriceUpdaterWidget({
     super.key,
-    required this.productDoc,
+    required this.product,
   });
 
-  final ProductsRecord? productDoc;
+  final Product? product;
 
   @override
   State<PurchasePriceUpdaterWidget> createState() =>
@@ -38,7 +38,7 @@ class _PurchasePriceUpdaterWidgetState
     _model = createModel(context, () => PurchasePriceUpdaterModel());
 
     _model.purchasePriceController ??= TextEditingController(
-        text: widget.productDoc?.purchasePrice.toString());
+        text: widget.product?.pricing?.purchase.toString() ?? '');
 
     WidgetsBinding.instance
         .addPostFrameCallback((_) => mounted ? setState(() {}) : () {});
@@ -55,7 +55,7 @@ class _PurchasePriceUpdaterWidgetState
     required bool waitBeforeTrigger,
   }) async {
     EasyDebounce.debounce(
-      widget.productDoc!.barcode,
+      widget.product?.id ?? 'unknown',
       waitBeforeTrigger ? const Duration(seconds: 8) : Duration.zero,
       () async {
         final didChange = await _model.updateProductPrice(context);

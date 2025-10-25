@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:mysanji_vendor_app/shared/backend/api_manager.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
+import 'package:mysanji_vendor_app/shared/backend/api_manager.dart';
 import '../auth_manager.dart';
 import 'api_user_provider.dart';
 

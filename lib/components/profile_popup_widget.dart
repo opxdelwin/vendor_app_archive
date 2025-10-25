@@ -1,5 +1,6 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+import 'package:mysanji_vendor_app/shared/auth/base_auth_user_provider.dart';
+import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -44,6 +45,27 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
     super.dispose();
   }
 
+  Future<Vendor?> _fetchVendorData() async {
+    try {
+      // Get the current user's UID
+      final currentUserId = currentUser?.uid;
+      if (currentUserId == null) {
+        throw Exception('No authenticated user found');
+      }
+
+      // Use the signInVendor endpoint to get the current vendor's profile
+      final response = await Repositories.vendors.signInVendor();
+      if (response.success && response.data != null) {
+        return Vendor.fromJson(response.data as Map<String, dynamic>);
+      }
+
+      throw Exception('Failed to fetch vendor data: ${response.error}');
+    } catch (e) {
+      print('Error fetching vendor data: $e');
+      rethrow;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -64,18 +86,11 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
       ),
       child: Padding(
         padding: const EdgeInsets.all(10.0),
-        child: StreamBuilder<List<VendorsRecord>>(
-          stream: queryVendorsRecord(
-            parent: FFAppState().branchRef,
-            queryBuilder: (vendorsRecord) => vendorsRecord.where(
-              'uid',
-              isEqualTo: currentUserUid,
-            ),
-            singleRecord: true,
-          ),
+        child: FutureBuilder<Vendor?>(
+          future: _fetchVendorData(),
           builder: (context, snapshot) {
             // Customize what your widget looks like when it's loading.
-            if (!snapshot.hasData) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(
                 child: SizedBox(
                   width: 50.0,
@@ -88,14 +103,27 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                 ),
               );
             }
-            List<VendorsRecord> columnVendorsRecordList = snapshot.data!;
-            // Return an empty Container when the item does not exist.
-            if (snapshot.data!.isEmpty) {
-              return Container();
+
+            if (snapshot.hasError) {
+              return Center(
+                child: Text(
+                  'Error loading profile: ${snapshot.error}',
+                  style: FlutterFlowTheme.of(context).bodyMedium,
+                ),
+              );
             }
-            final columnVendorsRecord = columnVendorsRecordList.isNotEmpty
-                ? columnVendorsRecordList.first
-                : null;
+
+            // Return an empty Container when the item does not exist.
+            if (!snapshot.hasData || snapshot.data == null) {
+              return Center(
+                child: Text(
+                  'No vendor profile found',
+                  style: FlutterFlowTheme.of(context).bodyMedium,
+                ),
+              );
+            }
+
+            final columnVendorsRecord = snapshot.data!;
             return SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -151,7 +179,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord!.vendorName,
+                          columnVendorsRecord.name,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',
@@ -179,7 +207,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord.shopName,
+                          columnVendorsRecord.name,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',
@@ -207,7 +235,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord.phoneNumber,
+                          columnVendorsRecord.contactOptions.phone ?? 'N/A',
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',
@@ -235,7 +263,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord.email,
+                          columnVendorsRecord.contactOptions.email ?? 'N/A',
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',
@@ -263,7 +291,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord.uid,
+                          columnVendorsRecord.id,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',
@@ -291,7 +319,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
                               ),
                         ),
                         Text(
-                          columnVendorsRecord.address,
+                          columnVendorsRecord.address.address,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Poppins',

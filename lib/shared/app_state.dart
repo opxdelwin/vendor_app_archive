@@ -66,7 +66,7 @@ class FFAppState extends ChangeNotifier {
 
   late SharedPreferences prefs;
 
-  String branchId = '';
+  String? branchId;
 
   DateTime? _tempFromDate;
   DateTime? get tempFromDate => _tempFromDate;

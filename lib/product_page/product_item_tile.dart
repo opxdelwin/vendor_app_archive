@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mysanji_vendor_app/backend/backend.dart';
 import 'package:mysanji_vendor_app/components/product_status_update_widget.dart';
 import 'package:mysanji_vendor_app/components/purchase_price_updater_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_widgets.dart';
+import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
 
 class ProductItemTile extends StatefulWidget {
   const ProductItemTile({
@@ -13,7 +13,7 @@ class ProductItemTile extends StatefulWidget {
     super.key,
   });
 
-  final ProductsRecord record;
+  final Product record;
   final bool showUpdateStatus;
 
   @override
@@ -43,14 +43,14 @@ class _ProductItemTileState extends State<ProductItemTile> {
                 Expanded(
                   flex: 2,
                   child: Text(
-                    widget.record.productName,
+                    widget.record.name,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           fontFamily: 'Poppins',
                           fontSize: 16.0,
                         ),
                   ),
                 ),
-                if (widget.record.showIf == true)
+                if (widget.record.isAvailable == true)
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 0.0, 10.0, 0.0),
@@ -63,7 +63,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
                           ),
                     ),
                   ),
-                if (widget.record.showIf == false)
+                if (widget.record.isAvailable == false)
                   Text(
                     'Out Of Stock',
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -97,7 +97,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
                           return Padding(
                             padding: MediaQuery.viewInsetsOf(context),
                             child: ProductStatusUpdateWidget(
-                              productRef: widget.record.reference,
+                              productRef: widget.record.id,
                             ),
                           );
                         },
