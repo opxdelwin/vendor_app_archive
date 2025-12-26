@@ -1,4 +1,5 @@
 import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/repositories/order/repo.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -192,10 +193,14 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                           throw Exception('Invalid quantity or order item');
                         }
 
-                        // Update the order item quantity using the repository
-                        await Repositories.orderItems.updateOrderItem(
-                          widget.orderItem!.id,
-                          {'quantity': newQuantity},
+                        await Repositories.orders.updateOrder(
+                          widget.orderItem!.orderId,
+                          items: [
+                            OrderItemRequest(
+                              productId: widget.orderItem!.product.id,
+                              quantity: newQuantity,
+                            ),
+                          ],
                         );
 
                         if (!context.mounted) {

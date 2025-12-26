@@ -62,12 +62,9 @@ class OrdersPageModel extends FlutterFlowModel<OrdersPageWidget> {
   }) async {
     try {
       // Update the order item status to 'PACKED' using the repository
-      await Repositories.orderItems.updateOrderItem(
-        orderItem.id,
-        {
-          'status': 'PACKED',
-          'packedTime': DateTime.now().toIso8601String(),
-        },
+      await Repositories.orderItems.updateStatus(
+        itemIds: [orderItem.id],
+        status: 'PACKED',
       );
 
       if (!context.mounted) {

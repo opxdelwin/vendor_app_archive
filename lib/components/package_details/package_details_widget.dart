@@ -57,14 +57,10 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
 
   Future<List<OrderItem>> _getOrderItems() async {
     try {
-      final response =
-          await Repositories.orderItems.getOrderItems(widget.orderId);
-      if (response.success && response.data != null) {
-        final List<dynamic> data = response.data as List<dynamic>;
-        return data
-            .map((item) => OrderItem.fromJson(item as Map<String, dynamic>))
-            .toList();
-      }
+      final response = await Repositories.orderItems.getOrderItems(
+        filter: "orderId==${widget.orderId}",
+      );
+      return response;
     } catch (e) {
       Logger.e('Error fetching order items: $e');
     }

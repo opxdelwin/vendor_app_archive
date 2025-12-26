@@ -171,7 +171,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                       controller: _model.tabBarController,
                       children: const [
                         QueuedOrdersTab(),
-                        PendingOrderTab(),
+                        PendingOrdersTab(),
                         PackedOrdersTab(),
                         DeliveredOrdersTab(),
                       ],

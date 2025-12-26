@@ -4,6 +4,7 @@ import 'package:mysanji_shared/repositories/repositories.dart';
 import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/orders_page/widgets/packed_order_item_tile.dart';
+import 'package:mysanji_vendor_app/providers/vendor_provider.dart';
 
 class QueuedOrdersTab extends StatefulWidget {
   const QueuedOrdersTab({super.key});
@@ -38,8 +39,9 @@ class _QueuedOrdersTabState extends State<QueuedOrdersTab> {
       errorBuilder: (error) => Center(
         child: Text('Error: $error'),
       ),
-      filters: const {
-        'filter': 'status==NEW',
+      filters: {
+        'filter':
+            'status==NEW,vendorId==${VendorProvider.instance.currentVendor?.id}',
       },
       repository: Repositories.orderItems,
       itemBuilder: (context, item, index) {
