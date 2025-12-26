@@ -1,6 +1,7 @@
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -62,7 +63,7 @@ class _ProfilePopupWidgetState extends State<ProfilePopupWidget> {
 
       throw Exception('Failed to fetch vendor data: ${response.error}');
     } catch (e) {
-      print('Error fetching vendor data: $e');
+      Logger.e('Error fetching vendor data: $e');
       rethrow;
     }
   }

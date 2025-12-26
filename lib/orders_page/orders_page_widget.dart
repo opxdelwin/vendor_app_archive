@@ -2,7 +2,7 @@ import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/packed_orders_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/pending_order_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/queued_orders_tab.dart';
-import 'package:mysanji_vendor_app/orders_page/tabs/status_tab.dart';
+import 'package:mysanji_vendor_app/orders_page/tabs/delivered_orders_tab.dart';
 import '/components/run_report_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -169,18 +169,11 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                   Expanded(
                     child: TabBarView(
                       controller: _model.tabBarController,
-                      children: [
-                        const QueuedOrderTab(),
-                        const PendingOrderTab(),
-                        const PackedOrdersTab(),
-                        StatusTab(
-                          key: ValueKey(
-                            'StatusTab'
-                            '-${_model.lower.millisecondsSinceEpoch}'
-                            ':${_model.upper.millisecondsSinceEpoch}',
-                          ),
-                          ordersPageModel: _model,
-                        ),
+                      children: const [
+                        QueuedOrdersTab(),
+                        PendingOrderTab(),
+                        PackedOrdersTab(),
+                        DeliveredOrdersTab(),
                       ],
                     ),
                   ),

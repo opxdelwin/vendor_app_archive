@@ -135,7 +135,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               FaIcon(
-                                FontAwesomeIcons.boxes,
+                                FontAwesomeIcons.boxesStacked,
                                 color: FlutterFlowTheme.of(context).secondary,
                                 size: 75.0,
                               ),

@@ -85,6 +85,9 @@ class PurchasePriceUpdaterModel
 
       return true;
     } catch (e) {
+      if (!context.mounted) {
+        return false;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(

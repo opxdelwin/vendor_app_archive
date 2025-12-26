@@ -1,5 +1,4 @@
 import 'package:mysanji_shared/app_state.dart';
-import 'package:mysanji_shared/repositories/order_item/class.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -137,7 +136,7 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                       borderWidth: 1.0,
                       buttonSize: 60.0,
                       icon: FaIcon(
-                        FontAwesomeIcons.windowClose,
+                        FontAwesomeIcons.rectangleXmark,
                         color: FlutterFlowTheme.of(context).primaryText,
                         size: 30.0,
                       ),

@@ -2,6 +2,7 @@ import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
 import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
+import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -49,7 +50,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
       final agent = await Repositories.deliveryAgents.getById(agentId);
       return agent;
     } catch (e) {
-      print('Error fetching delivery agent: $e');
+      Logger.e('Error fetching delivery agent: $e');
     }
     return null;
   }
@@ -65,7 +66,7 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
             .toList();
       }
     } catch (e) {
-      print('Error fetching order items: $e');
+      Logger.e('Error fetching order items: $e');
     }
     return [];
   }
@@ -462,31 +463,36 @@ class _PackageDetailsWidgetState extends State<PackageDetailsWidget> {
                                                           color: () {
                                                             if (packagesListItem
                                                                     .status ==
-                                                                'pending') {
+                                                                OrderStatus
+                                                                    .NEW) {
                                                               return FlutterFlowTheme
                                                                       .of(context)
                                                                   .warning;
                                                             } else if (packagesListItem
                                                                     .status ==
-                                                                'picked') {
+                                                                OrderStatus
+                                                                    .PICKED) {
                                                               return FlutterFlowTheme
                                                                       .of(context)
                                                                   .tertiary;
                                                             } else if (packagesListItem
                                                                     .status ==
-                                                                'delivered') {
+                                                                OrderStatus
+                                                                    .DELIVERED) {
                                                               return FlutterFlowTheme
                                                                       .of(context)
                                                                   .primary;
                                                             } else if (packagesListItem
                                                                     .status ==
-                                                                'packed') {
+                                                                OrderStatus
+                                                                    .PACKED) {
                                                               return FlutterFlowTheme
                                                                       .of(context)
                                                                   .info;
                                                             } else if (packagesListItem
                                                                     .status ==
-                                                                'canceled') {
+                                                                OrderStatus
+                                                                    .CANCELLED) {
                                                               return const Color(
                                                                   0xFFD31C1C);
                                                             } else {

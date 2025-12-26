@@ -1,5 +1,5 @@
+import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/api_auth/index.dart';
-import 'package:mysanji_shared/auth/auth_manager.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -291,7 +291,6 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             return;
                           }
 
-                          // TODO: verify vendor before app start
                           if (!await verifyVendor()) {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
-import 'package:mysanji_shared/repositories/order_item/class.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
 import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/components/update_quantity_widget.dart';
@@ -174,7 +173,7 @@ class _PendingOrderTabState extends State<PendingOrderTab> {
                             borderWidth: 1.0,
                             buttonSize: 60.0,
                             icon: FaIcon(
-                              FontAwesomeIcons.balanceScale,
+                              FontAwesomeIcons.scaleBalanced,
                               color: FlutterFlowTheme.of(context).secondary,
                               size: 30.0,
                             ),

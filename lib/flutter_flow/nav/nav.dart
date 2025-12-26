@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
-import 'package:mysanji_vendor_app/cash_book/cash_book_widget.dart';
 import '/index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 export 'package:go_router/go_router.dart';
@@ -95,11 +93,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               path: 'ordersPage',
               builder: (context, params) => const OrdersPageWidget(),
             ),
-            GoRoute(
-              name: 'cashbook',
-              path: 'cashbook',
-              builder: (context, params) => const CashBookWidget(),
-            )
+            // GoRoute(
+            //   name: 'cashbook',
+            //   path: 'cashbook',
+            //   builder: (context, params) => const CashBookWidget(),
+            // )
           ],
         ),
       ],

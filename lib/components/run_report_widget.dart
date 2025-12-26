@@ -109,7 +109,7 @@ class _RunReportWidgetState extends State<RunReportWidget> {
                     borderWidth: 1.0,
                     buttonSize: 60.0,
                     icon: FaIcon(
-                      FontAwesomeIcons.windowClose,
+                      FontAwesomeIcons.rectangleXmark,
                       color: FlutterFlowTheme.of(context).primaryText,
                       size: 30.0,
                     ),
@@ -143,7 +143,7 @@ class _RunReportWidgetState extends State<RunReportWidget> {
                         );
 
                         TimeOfDay? datePicked1Time;
-                        if (datePicked1Date != null) {
+                        if (datePicked1Date != null && context.mounted) {
                           datePicked1Time = await showTimePicker(
                             context: context,
                             initialTime:
@@ -218,7 +218,7 @@ class _RunReportWidgetState extends State<RunReportWidget> {
                         );
 
                         TimeOfDay? datePicked2Time;
-                        if (datePicked2Date != null) {
+                        if (datePicked2Date != null && context.mounted) {
                           datePicked2Time = await showTimePicker(
                             context: context,
                             initialTime:

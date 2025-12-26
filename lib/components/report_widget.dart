@@ -102,7 +102,7 @@ class _ReportWidgetState extends State<ReportWidget> {
                     borderWidth: 1.0,
                     buttonSize: 60.0,
                     icon: FaIcon(
-                      FontAwesomeIcons.windowClose,
+                      FontAwesomeIcons.rectangleXmark,
                       color: FlutterFlowTheme.of(context).primaryText,
                       size: 30.0,
                     ),

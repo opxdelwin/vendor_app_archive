@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/api_auth/index.dart';
-import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import 'package:mysanji_vendor_app/firebase_options.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +17,7 @@ void main() async {
 
   final appState = FFAppState();
   await appState.initializePersistedState();
-  // TODO: verify vendor before app start
-  // await verifyVendor();
+  await verifyVendor();
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
@@ -32,13 +30,13 @@ class MyApp extends StatefulWidget {
 
   // This widget is the root of your application.
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<MyApp> createState() => MyAppState();
 
-  static _MyAppState of(BuildContext context) =>
-      context.findAncestorStateOfType<_MyAppState>()!;
+  static MyAppState of(BuildContext context) =>
+      context.findAncestorStateOfType<MyAppState>()!;
 }
 
-class _MyAppState extends State<MyApp> {
+class MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.system;
 
   late Stream<BaseAuthUser> userStream;
