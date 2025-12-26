@@ -1,6 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/auth/api_auth/index.dart';
+import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import 'package:mysanji_vendor_app/firebase_options.dart';
-import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';

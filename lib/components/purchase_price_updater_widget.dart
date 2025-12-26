@@ -1,5 +1,6 @@
 import 'package:easy_debounce/easy_debounce.dart';
-import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
+import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/repositories/product/class.dart';
 
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';

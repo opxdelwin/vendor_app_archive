@@ -1,5 +1,5 @@
-import 'package:mysanji_vendor_app/shared/repositories/order/class.dart';
-import 'package:mysanji_vendor_app/shared/repositories/order_item/class.dart';
+import 'package:mysanji_shared/repositories/order/class.dart';
+import 'package:mysanji_shared/repositories/order_item/class.dart';
 
 int? newCustomFunction(DateTime? timestamp) {
   // firebase Timestamp to epoch timestamp converter

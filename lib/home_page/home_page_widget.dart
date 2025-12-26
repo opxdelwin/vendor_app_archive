@@ -1,4 +1,5 @@
-import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
+import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/auth/api_auth/index.dart';
 import '/components/profile_popup_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';

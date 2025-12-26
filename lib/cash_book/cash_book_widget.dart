@@ -1,5 +1,5 @@
 import 'package:mysanji_vendor_app/cash_book/cashbook_view_tile.dart';
-import 'package:mysanji_vendor_app/shared/auth/api_auth/index.dart';
+import 'package:mysanji_shared/auth/api_auth/index.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';

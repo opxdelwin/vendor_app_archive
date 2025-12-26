@@ -1,5 +1,5 @@
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
-import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+import 'package:mysanji_shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'purchase_price_updater_widget.dart' show PurchasePriceUpdaterWidget;

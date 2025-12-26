@@ -1,6 +1,6 @@
-import 'package:mysanji_vendor_app/shared/auth/base_auth_user_provider.dart';
-import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
-import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
+import 'package:mysanji_shared/repositories/product/class.dart';
+import 'package:mysanji_shared/repositories/repositories.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'product_page_widget.dart' show ProductPageWidget;

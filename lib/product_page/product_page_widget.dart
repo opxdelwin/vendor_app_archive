@@ -1,7 +1,8 @@
 import 'package:easy_debounce/easy_debounce.dart';
+import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_vendor_app/components/popups/product_filter/product_filter_popup.dart';
 import 'package:mysanji_vendor_app/product_page/product_item_tile.dart';
-import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+import 'package:mysanji_shared/repositories/repositories.dart';
 import '/components/empty_widget.dart';
 import '/components/product_status_update_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';

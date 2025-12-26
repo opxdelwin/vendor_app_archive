@@ -1,3 +1,5 @@
+import 'package:mysanji_shared/app_state.dart';
+
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';

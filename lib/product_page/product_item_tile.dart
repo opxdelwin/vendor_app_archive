@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:mysanji_shared/repositories/product/class.dart';
 import 'package:mysanji_vendor_app/components/product_status_update_widget.dart';
 import 'package:mysanji_vendor_app/components/purchase_price_updater_widget.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_widgets.dart';
-import 'package:mysanji_vendor_app/shared/repositories/product/class.dart';
 
 class ProductItemTile extends StatefulWidget {
   const ProductItemTile({
@@ -50,7 +50,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
                         ),
                   ),
                 ),
-                if (widget.record.isAvailable == true)
+                if (widget.record.available == true)
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 0.0, 10.0, 0.0),
@@ -63,7 +63,7 @@ class _ProductItemTileState extends State<ProductItemTile> {
                           ),
                     ),
                   ),
-                if (widget.record.isAvailable == false)
+                if (widget.record.available == false)
                   Text(
                     'Out Of Stock',
                     style: FlutterFlowTheme.of(context).bodyMedium.override(

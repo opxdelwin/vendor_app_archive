@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import 'package:mysanji_vendor_app/cash_book/cash_book_widget.dart';
-import '../../shared/auth/base_auth_user_provider.dart';
 import '/index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 export 'package:go_router/go_router.dart';

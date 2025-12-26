@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:mysanji_vendor_app/auth/firebase_auth/auth_util.dart';
-import 'package:mysanji_vendor_app/backend/api_requests/api_calls.dart';
-import 'package:mysanji_vendor_app/backend/backend.dart';
+import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/repositories/repositories.dart';
 import 'package:mysanji_vendor_app/components/empty_widget.dart';
 import 'package:mysanji_vendor_app/components/update_quantity_widget.dart';
 import 'package:mysanji_vendor_app/components/url_launcher.dart';
@@ -18,10 +17,10 @@ class QueuedOrderTab extends StatelessWidget {
   const QueuedOrderTab({super.key});
 
   Future<void> reportPackage({
-    required PackagesRecord package,
+    required OrderItem package,
     required BuildContext context,
   }) async {
-    if (FFAppState().branchRef == null) {
+    if (FFAppState().branchId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text(
@@ -38,24 +37,23 @@ class QueuedOrderTab extends StatelessWidget {
     }
 
     final message = '*----- Report Package -----*\n'
-        'packageID : ${package.packageId}\n'
+        'packageID : ${package.id}\n'
         'orderID   : ${package.orderId}\n'
         'status    : ${package.status}\n'
-        'customer  : ${package.customerName}\n'
-        'Phone Num : ${package.phoneNumber}\n\n'
+        'customer  : ${package.product}\n'
         'message   : ';
+    throw UnimplementedError();
+    // final apiResponse = await CustomerCareNumber.call(
+    //   branchCode: FFAppState().branchRef!.id,
+    // );
+    // final number = Map.from(apiResponse.jsonBody)['customer_care_number'];
 
-    final apiResponse = await CustomerCareNumber.call(
-      branchCode: FFAppState().branchRef!.id,
-    );
-    final number = Map.from(apiResponse.jsonBody)['customer_care_number'];
-
-    await UrlLauncher.launchWhatsapp(phone: number, message: message);
+    // await UrlLauncher.launchWhatsapp(phone: number, message: message);
   }
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<PackagesRecord>>(
+    return StreamBuilder<List<OrderItem>>(
       stream: queryPackagesRecord(
         parent: FFAppState().branchRef,
         queryBuilder: (packagesRecord) => packagesRecord

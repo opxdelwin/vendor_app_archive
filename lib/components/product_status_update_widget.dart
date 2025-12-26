@@ -1,4 +1,5 @@
-import 'package:mysanji_vendor_app/shared/repositories/repositories.dart';
+import 'package:mysanji_shared/app_state.dart';
+import 'package:mysanji_shared/repositories/repositories.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';

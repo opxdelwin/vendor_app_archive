@@ -52,6 +52,8 @@ dependencies:
   rxdart: 0.27.7
   easy_debounce: ^2.0.3
   shared_preferences: ^2.2.3
+  mysanji_shared:
+    path: ../shared
   sign_in_with_apple: ^6.1.1
   stream_transform: 2.1.0
   timeago: ^3.7.0
@@ -70,8 +72,8 @@ dependencies:
   google_maps_flutter: ^2.13.1
   google_maps_flutter_platform_interface: ^2.14.0
   firebase_messaging: ^15.2.10
-  flutter_local_notifications: ^19.5.0
-  permission_handler: ^12.0.1
+  flutter_local_notifications: ^17.2.2
+  permission_handler: ^11.3.1
 
 dev_dependencies:
   flutter_launcher_icons: 0.13.1
