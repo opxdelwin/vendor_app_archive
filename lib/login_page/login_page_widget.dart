@@ -135,6 +135,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             controller: _model.phoneNumberController,
                             focusNode: _model.phoneNumberFocusNode,
                             autofocus: true,
+                            readOnly: _model.otpSent,
                             obscureText: false,
                             decoration: InputDecoration(
                               prefix: const Text('+91 '),
@@ -180,6 +181,18 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                   topRight: Radius.circular(4.0),
                                 ),
                               ),
+                              suffixIcon: _model.otpSent
+                                  ? IconButton(
+                                      icon: const Icon(Icons.edit),
+                                      onPressed: () {
+                                        setState(() {
+                                          _model.otpSent = false;
+                                          _model.verificationCode = null;
+                                          _model.otpController?.clear();
+                                        });
+                                      },
+                                    )
+                                  : null,
                             ),
                             style: FlutterFlowTheme.of(context).bodyMedium,
                             keyboardType: TextInputType.phone,

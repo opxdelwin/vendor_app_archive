@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/api_auth/index.dart';
 import 'package:mysanji_vendor_app/firebase_options.dart';
+import 'package:mysanji_vendor_app/providers/vendor_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -17,10 +18,21 @@ void main() async {
 
   final appState = FFAppState();
   await appState.initializePersistedState();
-  await verifyVendor();
 
-  runApp(ChangeNotifierProvider(
-    create: (context) => appState,
+  // Try to load vendor data if user is already authenticated
+  if (currentUser?.uid != null) {
+    try {
+      await VendorProvider.instance.loadVendorData();
+    } catch (e) {
+      // Failed to load vendor data, will be loaded after login
+    }
+  }
+
+  runApp(MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (context) => appState),
+      ChangeNotifierProvider.value(value: VendorProvider.instance),
+    ],
     child: const MyApp(),
   ));
 }
@@ -51,7 +63,10 @@ class MyAppState extends State<MyApp> {
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
     userStream = mysanjiApiUserStream()
-      ..listen((user) => _appStateNotifier.update(user));
+      ..listen((user) {
+        _appStateNotifier.update(user);
+        VendorProvider.instance.loadVendorData();
+      });
     Future.delayed(
       const Duration(milliseconds: 1000),
       () => _appStateNotifier.stopShowingSplashImage(),

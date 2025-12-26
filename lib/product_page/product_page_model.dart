@@ -8,8 +8,6 @@ import 'package:flutter/material.dart';
 class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  final unfocusNode = FocusNode();
-
   // State field(s) for Switch widget.
   bool? _switchValue;
   bool? get switchValue => _switchValue;
@@ -22,7 +20,6 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
 
   // search controllers
   TextEditingController? searchKeyController;
-  FocusNode? searchKeyFocusNode;
 
   // Products list
   List<Product> products = [];
@@ -61,9 +58,7 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
 
   @override
   void dispose() {
-    unfocusNode.dispose();
     searchKeyController?.dispose();
-    searchKeyFocusNode?.dispose();
   }
 
   /// Action blocks are added here.
