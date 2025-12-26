@@ -17,7 +17,10 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -47,29 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC85Z3S27PS2Vtsrx9re7YMfrps8PSd_NY',
-    appId: '1:337167312213:android:9f6545cdd29e30c835fbdc',
-    messagingSenderId: '337167312213',
-    projectId: 'mysanji-dev-d068c',
-    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
+    apiKey: 'AIzaSyATDR7dU0wUV_aVDo-4iTJJPmQEVlDD-rs',
+    appId: '1:414875286930:android:61e6cc27a9b592235cd54b',
+    messagingSenderId: '414875286930',
+    projectId: 'sun-dev-456617',
+    storageBucket: 'sun-dev-456617.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAZ6lJtHkbFb5DzLMbUtmiTqNLBk03P5ZA',
-    appId: '1:337167312213:ios:90fdce2cd0a3755c35fbdc',
-    messagingSenderId: '337167312213',
-    projectId: 'mysanji-dev-d068c',
-    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
+    apiKey: 'AIzaSyD65Xdwf_sbaYFyuMY866MOHxcObTMMw5Q',
+    appId: '1:414875286930:ios:feb7f4a1c08b66305cd54b',
+    messagingSenderId: '414875286930',
+    projectId: 'sun-dev-456617',
+    storageBucket: 'sun-dev-456617.firebasestorage.app',
     iosBundleId: 'com.mysanji.vendorAppIos',
   );
-
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBdejX6AzSE0q5UtM3B-T9snR3ppEjaO20',
-    appId: '1:337167312213:web:554e695d1660cc4435fbdc',
-    messagingSenderId: '337167312213',
-    projectId: 'mysanji-dev-d068c',
-    authDomain: 'mysanji-dev-d068c.firebaseapp.com',
-    storageBucket: 'mysanji-dev-d068c.firebasestorage.app',
-  );
-
 }

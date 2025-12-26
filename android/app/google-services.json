@@ -1,13 +1,51 @@
 {
   "project_info": {
-    "project_number": "337167312213",
-    "project_id": "mysanji-dev-d068c",
-    "storage_bucket": "mysanji-dev-d068c.firebasestorage.app"
+    "project_number": "414875286930",
+    "project_id": "sun-dev-456617",
+    "storage_bucket": "sun-dev-456617.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:337167312213:android:9f6545cdd29e30c835fbdc",
+        "mobilesdk_app_id": "1:414875286930:android:b2144868f44f2fc35cd54b",
+        "android_client_info": {
+          "package_name": "com.mysanji.branchManagerAndroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATDR7dU0wUV_aVDo-4iTJJPmQEVlDD-rs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414875286930:android:4e797655c87b17865cd54b",
+        "android_client_info": {
+          "package_name": "com.mysanji.deliveryAgentAndroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATDR7dU0wUV_aVDo-4iTJJPmQEVlDD-rs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414875286930:android:61e6cc27a9b592235cd54b",
         "android_client_info": {
           "package_name": "com.mysanji.vendorAppAndroid"
         }
@@ -15,7 +53,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC85Z3S27PS2Vtsrx9re7YMfrps8PSd_NY"
+          "current_key": "AIzaSyATDR7dU0wUV_aVDo-4iTJJPmQEVlDD-rs"
         }
       ],
       "services": {

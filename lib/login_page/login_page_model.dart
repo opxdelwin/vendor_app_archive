@@ -7,31 +7,34 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
 
   final unfocusNode = FocusNode();
   final formKey = GlobalKey<FormState>();
-  // State field(s) for email widget.
-  FocusNode? emailFocusNode;
-  TextEditingController? emailController;
-  String? Function(BuildContext, String?)? emailControllerValidator;
-  // State field(s) for password widget.
-  FocusNode? passwordFocusNode;
-  TextEditingController? passwordController;
-  late bool passwordVisibility;
-  String? Function(BuildContext, String?)? passwordControllerValidator;
+  // State field(s) for phone number widget.
+  FocusNode? phoneNumberFocusNode;
+  TextEditingController? phoneNumberController;
+  String? Function(BuildContext, String?)? phoneNumberControllerValidator;
+  // State field(s) for otp widget.
+  FocusNode? otpFocusNode;
+  TextEditingController? otpController;
+  String? Function(BuildContext, String?)? otpControllerValidator;
+  // State to track if OTP has been sent
+  bool otpSent = false;
+  // Store verification code
+  String? verificationCode;
 
   /// Initialization and disposal methods.
 
   @override
   void initState(BuildContext context) {
-    passwordVisibility = false;
+    // Initialize state
   }
 
   @override
   void dispose() {
     unfocusNode.dispose();
-    emailFocusNode?.dispose();
-    emailController?.dispose();
+    phoneNumberFocusNode?.dispose();
+    phoneNumberController?.dispose();
 
-    passwordFocusNode?.dispose();
-    passwordController?.dispose();
+    otpFocusNode?.dispose();
+    otpController?.dispose();
   }
 
   /// Action blocks are added here.

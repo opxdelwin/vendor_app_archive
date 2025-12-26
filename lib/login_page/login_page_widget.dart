@@ -1,5 +1,6 @@
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/api_auth/index.dart';
+import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -19,6 +20,7 @@ class LoginPageWidget extends StatefulWidget {
 
 class _LoginPageWidgetState extends State<LoginPageWidget> {
   late LoginPageModel _model;
+  final FirebaseAuthManager authManager = FirebaseAuthManager();
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -27,11 +29,11 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
     super.initState();
     _model = createModel(context, () => LoginPageModel());
 
-    _model.emailController ??= TextEditingController();
-    _model.emailFocusNode ??= FocusNode();
+    _model.phoneNumberController ??= TextEditingController();
+    _model.phoneNumberFocusNode ??= FocusNode();
 
-    _model.passwordController ??= TextEditingController();
-    _model.passwordFocusNode ??= FocusNode();
+    _model.otpController ??= TextEditingController();
+    _model.otpFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -108,7 +110,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           22.0, 15.0, 0.0, 0.0),
                       child: Text(
-                        'Enter the credentials',
+                        'Enter your phone number to receive OTP',
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Poppins',
                               color: const Color(0x91FFFFFF),
@@ -130,12 +132,13 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                           padding: const EdgeInsetsDirectional.fromSTEB(
                               10.0, 0.0, 0.0, 0.0),
                           child: TextFormField(
-                            controller: _model.emailController,
-                            focusNode: _model.emailFocusNode,
+                            controller: _model.phoneNumberController,
+                            focusNode: _model.phoneNumberFocusNode,
                             autofocus: true,
                             obscureText: false,
                             decoration: InputDecoration(
-                              labelText: 'Email Id',
+                              prefix: const Text('+91 '),
+                              labelText: 'Phone Number',
                               hintStyle: FlutterFlowTheme.of(context).bodySmall,
                               enabledBorder: const UnderlineInputBorder(
                                 borderSide: BorderSide(
@@ -179,98 +182,92 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                               ),
                             ),
                             style: FlutterFlowTheme.of(context).bodyMedium,
-                            keyboardType: TextInputType.emailAddress,
-                            validator: _model.emailControllerValidator
+                            keyboardType: TextInputType.phone,
+                            validator: _model.phoneNumberControllerValidator
                                 .asValidator(context),
                           ),
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                          22.0, 30.0, 22.0, 30.0),
-                      child: Container(
-                        width: double.infinity,
-                        height: 55.0,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                          borderRadius: BorderRadius.circular(6.0),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              10.0, 0.0, 0.0, 0.0),
-                          child: TextFormField(
-                            controller: _model.passwordController,
-                            focusNode: _model.passwordFocusNode,
-                            autofocus: true,
-                            obscureText: !_model.passwordVisibility,
-                            decoration: InputDecoration(
-                              labelText: 'Password',
-                              hintStyle: FlutterFlowTheme.of(context).bodySmall,
-                              enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 1.0,
+                    if (_model.otpSent)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            22.0, 30.0, 22.0, 30.0),
+                        child: Container(
+                          width: double.infinity,
+                          height: 55.0,
+                          decoration: BoxDecoration(
+                            color: FlutterFlowTheme.of(context)
+                                .secondaryBackground,
+                            borderRadius: BorderRadius.circular(6.0),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                10.0, 0.0, 0.0, 0.0),
+                            child: TextFormField(
+                              controller: _model.otpController,
+                              focusNode: _model.otpFocusNode,
+                              autofocus: true,
+                              obscureText: false,
+                              decoration: InputDecoration(
+                                labelText: 'Enter OTP',
+                                hintStyle:
+                                    FlutterFlowTheme.of(context).bodySmall,
+                                enabledBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Color(0x00000000),
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(4.0),
+                                    topRight: Radius.circular(4.0),
+                                  ),
                                 ),
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(4.0),
-                                  topRight: Radius.circular(4.0),
+                                focusedBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Color(0x00000000),
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(4.0),
+                                    topRight: Radius.circular(4.0),
+                                  ),
                                 ),
-                              ),
-                              focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 1.0,
+                                errorBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Color(0x00000000),
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(4.0),
+                                    topRight: Radius.circular(4.0),
+                                  ),
                                 ),
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(4.0),
-                                  topRight: Radius.circular(4.0),
-                                ),
-                              ),
-                              errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 1.0,
-                                ),
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(4.0),
-                                  topRight: Radius.circular(4.0),
-                                ),
-                              ),
-                              focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 1.0,
-                                ),
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(4.0),
-                                  topRight: Radius.circular(4.0),
-                                ),
-                              ),
-                              suffixIcon: InkWell(
-                                onTap: () => setState(
-                                  () => _model.passwordVisibility =
-                                      !_model.passwordVisibility,
-                                ),
-                                focusNode: FocusNode(skipTraversal: true),
-                                child: Icon(
-                                  _model.passwordVisibility
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  size: 22.0,
+                                focusedErrorBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Color(0x00000000),
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(4.0),
+                                    topRight: Radius.circular(4.0),
+                                  ),
                                 ),
                               ),
+                              style: FlutterFlowTheme.of(context).bodyMedium,
+                              keyboardType: TextInputType.number,
+                              validator: _model.otpControllerValidator
+                                  .asValidator(context),
                             ),
-                            style: FlutterFlowTheme.of(context).bodyMedium,
-                            validator: _model.passwordControllerValidator
-                                .asValidator(context),
                           ),
                         ),
                       ),
-                    ),
+                    if (!_model.otpSent)
+                      const Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            0.0, 30.0, 0.0, 30.0),
+                        child: SizedBox(height: 0),
+                      ),
                     Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           22.0, 0.0, 190.0, 0.0),
@@ -280,41 +277,74 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                               !_model.formKey.currentState!.validate()) {
                             return;
                           }
-                          GoRouter.of(context).prepareAuthEvent();
 
-                          final user = await ApiAuthManager().signInWithEmail(
-                            context,
-                            _model.emailController.text,
-                            _model.passwordController.text,
-                          );
-                          if (user == null || !context.mounted) {
-                            return;
-                          }
-
-                          if (!await verifyVendor()) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'You are not associated to a vendor account.',
-                                    style: TextStyle(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
+                          if (!_model.otpSent) {
+                            // Send OTP
+                            final phoneNumber =
+                                '+91${_model.phoneNumberController.text}';
+                            GoRouter.of(context).prepareAuthEvent();
+                            await authManager.beginPhoneAuth(
+                              context: context,
+                              phoneNumber: phoneNumber,
+                              onCodeSent: (ctx, verificationCode) {
+                                setState(() {
+                                  _model.otpSent = true;
+                                  _model.verificationCode = verificationCode;
+                                });
+                                ScaffoldMessenger.of(ctx).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'OTP sent to $phoneNumber',
+                                      style: TextStyle(
+                                        color: FlutterFlowTheme.of(ctx)
+                                            .secondaryBackground,
+                                      ),
                                     ),
+                                    duration:
+                                        const Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(ctx).secondary,
                                   ),
-                                  duration: const Duration(milliseconds: 4000),
-                                  backgroundColor:
-                                      FlutterFlowTheme.of(context).error,
-                                ),
-                              );
+                                );
+                              },
+                            );
+                          } else {
+                            // Verify OTP
+                            final user = await authManager.verifySmsCode(
+                              context: context,
+                              smsCode: _model.otpController.text,
+                              verificationId: _model.verificationCode ?? '',
+                            );
+                            if (user == null || !context.mounted) {
+                              return;
                             }
-                            return;
-                          }
 
-                          if (!context.mounted) return;
-                          context.goNamedAuth('homePage', context.mounted);
+                            if (!await verifyVendor()) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'You are not associated to a vendor account.',
+                                      style: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                      ),
+                                    ),
+                                    duration:
+                                        const Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).error,
+                                  ),
+                                );
+                              }
+                              return;
+                            }
+
+                            if (!context.mounted) return;
+                            context.goNamedAuth('homePage', context.mounted);
+                          }
                         },
-                        text: 'Submit',
+                        text: _model.otpSent ? 'Verify OTP' : 'Send OTP',
                         options: FFButtonOptions(
                           width: double.infinity,
                           height: 60.0,

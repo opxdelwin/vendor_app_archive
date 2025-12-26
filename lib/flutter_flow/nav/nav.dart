@@ -37,9 +37,9 @@ class AppStateNotifier extends ChangeNotifier {
   /// to perform subsequent actions (such as navigation) afterwards.
   void updateNotifyOnAuthChange(bool notify) => notifyOnAuthChange = notify;
 
-  void update(BaseAuthUser newUser) {
+  void update(BaseAuthUser? newUser) {
     final shouldUpdate =
-        user?.uid == null || newUser.uid == null || user?.uid != newUser.uid;
+        user?.uid == null || newUser?.uid == null || user?.uid != newUser?.uid;
     initialUser ??= newUser;
     user = newUser;
     // Refresh the app on auth change unless explicitly marked otherwise.

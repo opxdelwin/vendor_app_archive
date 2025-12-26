@@ -39,7 +39,7 @@ class MyApp extends StatefulWidget {
 class MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.system;
 
-  late Stream<BaseAuthUser> userStream;
+  late Stream<BaseAuthUser?> userStream;
 
   late AppStateNotifier _appStateNotifier;
   late GoRouter _router;
