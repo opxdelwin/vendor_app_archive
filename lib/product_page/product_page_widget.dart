@@ -218,7 +218,7 @@ class _ProductPageWidgetState extends State<ProductPageWidget> {
               showModalBottomSheet(
                 context: context,
                 builder: (_) => ProductFilterPopup(model: _model),
-              );
+              ).then((_) => _model.loadProducts());
             },
             icon: const Icon(
               Icons.filter_list_alt,

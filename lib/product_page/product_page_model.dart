@@ -1,5 +1,5 @@
-import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
+import 'package:mysanji_vendor_app/providers/vendor_provider.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'product_page_widget.dart' show ProductPageWidget;
@@ -81,27 +81,31 @@ class ProductPageModel extends FlutterFlowModel<ProductPageWidget> {
     notifyListeners();
 
     try {
-      // Get current user's UID
-      final userId = currentUser?.uid;
-      if (userId == null) {
-        throw Exception('User not authenticated');
+      final currentVendor = VendorProvider.instance.currentVendor;
+      if (currentVendor == null) {
+        throw Exception('No vendor found for the current user.');
       }
 
       // Build filters
       final filters = <String, String>{};
+      String sqlFilters = "";
 
       // Filter by vendor ID (current user)
-      filters['vendorId'] = userId;
+      sqlFilters += "vendorId==${currentVendor.id}";
 
       // Filter by availability if needed
       if (switchValue != null) {
-        filters['isAvailable'] = switchValue.toString();
+        //TODO: enable this filter when backend supports it
+        //sqlFilters += "isAvailable==${switchValue.toString()}";
       }
 
       // Add search query if present
       if (searchKeyController?.text.isNotEmpty == true) {
         filters['search'] = searchKeyController!.text;
       }
+
+      // merge sql filters
+      filters['filter'] = sqlFilters;
 
       // Fetch products using the repository
       products = await Repositories.products.getAll(filters: filters);
