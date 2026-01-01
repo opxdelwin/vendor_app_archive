@@ -1,3 +1,4 @@
+import 'package:mysanji_shared/repositories/ledger_entry/chart_of_accounts.dart';
 import 'package:mysanji_vendor_app/providers/vendor_provider.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'cash_book_widget.dart' show CashBookWidget;
@@ -38,11 +39,12 @@ class CashBookModel extends FlutterFlowModel<CashBookWidget> {
   Map<String, String> get filters {
     final filterMap = <String, String>{};
     String sqlFilter = "";
+    final currentVendor = VendorProvider.instance.currentVendor;
 
     // restrict to given vendor
-    sqlFilter += "dimensions.dimensionType==VENDOR";
-    sqlFilter +=
-        ";dimensions.entityId==${VendorProvider.instance.currentVendor!.id}";
+    sqlFilter += "account==${ChartOfAccounts.VENDOR_ACCOUNT}";
+    sqlFilter += ";dimensions.dimensionType==VENDOR";
+    sqlFilter += ";dimensions.entityId==${currentVendor!.id}";
 
     // TODO: ask and implement date based filtering on server side
     // if (selectedEntryType != null) {
