@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:mysanji_shared/repositories/journal_entry/class.dart';
 import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_theme.dart';
@@ -80,26 +81,91 @@ class CashbookViewTile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Entry #${journalEntry.displayId.maybeHandleOverflow(maxChars: 8, replacement: '...')}',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Poppins',
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.w600,
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                'Entry #${journalEntry.displayId.maybeHandleOverflow(
+                                  maxChars: 11,
+                                  fromEnd: true,
+                                )}',
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      fontFamily: 'Poppins',
+                                      fontSize: 18.0,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                              ),
+                            ),
+                            const SizedBox(width: 4.0),
+                            InkWell(
+                              onTap: () async {
+                                await Clipboard.setData(
+                                  ClipboardData(text: journalEntry.displayId),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: const Text(
+                                        'Entry ID copied to clipboard'),
+                                    duration: const Duration(seconds: 2),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).success,
                                   ),
-                        ),
-                        const SizedBox(height: 2.0),
-                        Text(
-                          'Journal: ${journalEntry.journalId.maybeHandleOverflow(maxChars: 10, replacement: '...')}',
-                          style: FlutterFlowTheme.of(context)
-                              .bodyMedium
-                              .override(
-                                fontFamily: 'Poppins',
-                                fontSize: 13.0,
+                                );
+                              },
+                              child: Icon(
+                                Icons.copy,
+                                size: 16.0,
                                 color:
                                     FlutterFlowTheme.of(context).secondaryText,
                               ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 2.0),
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                'Journal ID: ${journalEntry.journalId.maybeHandleOverflow(
+                                  maxChars: 6,
+                                  fromEnd: true,
+                                )}',
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      fontFamily: 'Poppins',
+                                      fontSize: 13.0,
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                    ),
+                              ),
+                            ),
+                            const SizedBox(width: 4.0),
+                            InkWell(
+                              onTap: () async {
+                                await Clipboard.setData(
+                                  ClipboardData(text: journalEntry.journalId),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: const Text(
+                                        'Journal ID copied to clipboard'),
+                                    duration: const Duration(seconds: 2),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).success,
+                                  ),
+                                );
+                              },
+                              child: Icon(
+                                Icons.copy,
+                                size: 16.0,
+                                color:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
