@@ -38,24 +38,35 @@ class AppStateNotifier extends ChangeNotifier {
   void updateNotifyOnAuthChange(bool notify) => notifyOnAuthChange = notify;
 
   void update(BaseAuthUser? newUser) {
-    final shouldUpdate =
-        user?.uid == null || newUser?.uid == null || user?.uid != newUser?.uid;
     initialUser ??= newUser;
     user = newUser;
-    // Refresh the app on auth change unless explicitly marked otherwise.
-    // No need to update unless the user has changed.
-    if (notifyOnAuthChange && shouldUpdate) {
-      notifyListeners();
-    }
-    // Once again mark the notifier as needing to update on auth change
-    // (in order to catch sign in / out events).
-    updateNotifyOnAuthChange(true);
+    notifyListeners();
   }
 
   void stopShowingSplashImage() {
     showSplashImage = false;
     notifyListeners();
   }
+}
+
+FutureOr<String?> _redirect(
+  BuildContext context,
+  GoRouterState state,
+) {
+  final openLocations = [
+    "/loginPage",
+  ];
+  final appstate = AppStateNotifier.instance;
+
+  if (!appstate.loggedIn) {
+    return '/loginPage';
+  }
+
+  if (openLocations.contains(state.location) && currentUser != null) {
+    return '/homePage';
+  }
+
+  return null;
 }
 
 GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
@@ -65,6 +76,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       errorBuilder: (context, state) => appStateNotifier.loggedIn
           ? const HomePageWidget()
           : const LoginPageWidget(),
+      redirect: (context, state) => _redirect(context, state),
       routes: [
         GoRoute(
           name: '_initialize',

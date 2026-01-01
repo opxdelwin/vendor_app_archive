@@ -1,5 +1,6 @@
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_shared/auth/api_auth/index.dart';
+import 'package:mysanji_shared/auth/firebase_auth/firebase_auth_manager.dart';
 import '/components/profile_popup_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -82,7 +83,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
               ),
               onPressed: () async {
                 GoRouter.of(context).prepareAuthEvent();
-                await ApiAuthManager().signOut();
+                await FirebaseAuthManager().signOut();
                 if (!context.mounted) {
                   return;
                 }

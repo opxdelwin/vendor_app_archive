@@ -62,6 +62,8 @@ class MyAppState extends State<MyApp> {
 
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
+    _appStateNotifier.update(currentUser);
+
     userStream = mysanjiApiUserStream()
       ..listen((user) {
         _appStateNotifier.update(user);

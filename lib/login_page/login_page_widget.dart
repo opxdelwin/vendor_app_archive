@@ -35,7 +35,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
     _model.otpController ??= TextEditingController();
     _model.otpFocusNode ??= FocusNode();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => mounted ? setState(() {}) : () {});
   }
 
   @override

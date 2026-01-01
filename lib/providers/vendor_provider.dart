@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:mysanji_shared/auth/base_auth_user_provider.dart';
 import 'package:mysanji_shared/repositories/repositories.dart';
+import 'package:mysanji_vendor_app/flutter_flow/flutter_flow_util.dart';
 import 'package:mysanji_vendor_app/flutter_flow/logger.dart';
 
 /// Global provider for managing the currently logged-in vendor's data
@@ -28,10 +29,11 @@ class VendorProvider extends ChangeNotifier {
   /// - When the app launches and a user is already authenticated
   Future<void> loadVendorData() async {
     try {
+      final appstate = AppStateNotifier.instance;
       Logger.i('Loading vendor data...');
 
       // Check if user is authenticated
-      if (currentUser?.uid == null) {
+      if (!appstate.loggedIn) {
         Logger.w('Cannot load vendor data: No authenticated user');
         _currentVendor = null;
         notifyListeners();
