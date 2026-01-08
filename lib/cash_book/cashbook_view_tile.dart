@@ -295,7 +295,7 @@ class CashbookViewTile extends StatelessWidget {
                               borderRadius: BorderRadius.circular(6.0),
                             ),
                             child: Text(
-                              dimension.dimensionType,
+                              dimension.dimensionType.name,
                               style: FlutterFlowTheme.of(context)
                                   .labelSmall
                                   .override(
