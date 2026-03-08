@@ -41,7 +41,7 @@ class _PendingOrdersTabState extends State<PendingOrdersTab> {
       ),
       filters: {
         'filter':
-            'status==NEW,vendorId==${VendorProvider.instance.currentVendor?.id}',
+            'status==NEW;vendorId==${VendorProvider.instance.currentVendor?.id}',
       },
       repository: Repositories.orderItems,
       itemBuilder: (context, item, index) {

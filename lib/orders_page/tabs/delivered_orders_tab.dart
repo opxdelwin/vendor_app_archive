@@ -41,7 +41,7 @@ class _DeliveredOrdersTabState extends State<DeliveredOrdersTab> {
       ),
       filters: {
         'filter':
-            'status==DELIVERED,vendorId==${VendorProvider.instance.currentVendor?.id}',
+            'status==DELIVERED;vendorId==${VendorProvider.instance.currentVendor?.id}',
       },
       repository: Repositories.orderItems,
       itemBuilder: (context, item, index) {

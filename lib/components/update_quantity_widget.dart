@@ -193,6 +193,20 @@ class _UpdateQuantityWidgetState extends State<UpdateQuantityWidget> {
                           throw Exception('Invalid quantity or order item');
                         }
 
+                        // Debug prints
+                        print('=== UPDATE ORDER REQUEST ===');
+                        print('URL: /v1/orders/${widget.orderItem!.orderId}');
+                        print('Method: PATCH');
+                        print('Body: {');
+                        print('  "items": [');
+                        print('    {');
+                        print('      "productId": "${widget.orderItem!.product.id}",');
+                        print('      "quantity": $newQuantity');
+                        print('    }');
+                        print('  ]');
+                        print('}');
+                        print('===========================');
+
                         await Repositories.orders.updateOrder(
                           widget.orderItem!.orderId,
                           items: [

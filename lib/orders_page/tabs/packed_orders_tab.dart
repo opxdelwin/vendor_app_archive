@@ -41,7 +41,7 @@ class _PackedOrdersTabState extends State<PackedOrdersTab> {
       ),
       filters: {
         'filter':
-            'status==PACKED,vendorId==${VendorProvider.instance.currentVendor?.id}',
+            'status==PACKED;vendorId==${VendorProvider.instance.currentVendor?.id}',
       },
       repository: Repositories.orderItems,
       itemBuilder: (context, item, index) {
