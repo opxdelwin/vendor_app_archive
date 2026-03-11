@@ -9,9 +9,11 @@ class PackedOrderItemTile extends StatefulWidget {
   const PackedOrderItemTile({
     super.key,
     required this.orderItem,
+    this.canUpdateStatus = false,
   });
 
   final OrderItem orderItem;
+  final bool canUpdateStatus;
 
   @override
   State<PackedOrderItemTile> createState() => _PackedOrderItemTileState();
@@ -266,7 +268,8 @@ class _PackedOrderItemTileState extends State<PackedOrderItemTile> {
             const SizedBox(height: 8),
             // Action buttons row
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 8.0),
+              padding:
+                  const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 8.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -296,7 +299,9 @@ class _PackedOrderItemTileState extends State<PackedOrderItemTile> {
                       color: Colors.white,
                       size: 20.0,
                     ),
-                    onPressed: _isUpdating ? null : _updateToNextStatus,
+                    onPressed: (_isUpdating || !widget.canUpdateStatus)
+                        ? null
+                        : _updateToNextStatus,
                   ),
                 ],
               ),

@@ -45,7 +45,10 @@ class _PackedOrdersTabState extends State<PackedOrdersTab> {
       },
       repository: Repositories.orderItems,
       itemBuilder: (context, item, index) {
-        return PackedOrderItemTile(orderItem: item);
+        return PackedOrderItemTile(
+          orderItem: item,
+          canUpdateStatus: false,
+        );
       },
     );
   }
