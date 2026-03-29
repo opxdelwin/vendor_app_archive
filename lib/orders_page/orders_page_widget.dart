@@ -1,7 +1,6 @@
 import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/packed_orders_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/pending_order_tab.dart';
-import 'package:mysanji_vendor_app/orders_page/tabs/queued_orders_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/delivered_orders_tab.dart';
 import '/components/run_report_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -34,8 +33,8 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
 
     _model.tabBarController = TabController(
       vsync: this,
-      length: 4,
-      initialIndex: 1,
+      length: 3,
+      initialIndex: 0,
     )..addListener(() => setState(() {}));
 
     _model.addListener(() => setState(() {}));
@@ -139,12 +138,6 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                       indicatorColor: FlutterFlowTheme.of(context).secondary,
                       tabs: const [
                         Tab(
-                          text: 'Queued',
-                          icon: FaIcon(
-                            FontAwesomeIcons.bagShopping,
-                          ),
-                        ),
-                        Tab(
                           text: 'Pending',
                           icon: FaIcon(
                             FontAwesomeIcons.userClock,
@@ -170,7 +163,6 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                     child: TabBarView(
                       controller: _model.tabBarController,
                       children: const [
-                        QueuedOrdersTab(),
                         PendingOrdersTab(),
                         PackedOrdersTab(),
                         DeliveredOrdersTab(),

@@ -7,3 +7,4 @@ build/
 android/.idea/
 android/app/.cxx
 android/app/upload-keystore.jks
+.DS_Store
