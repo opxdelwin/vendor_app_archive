@@ -13,12 +13,8 @@ class AssignedOrdersTab extends StatefulWidget {
   State<AssignedOrdersTab> createState() => _AssignedOrdersTabState();
 }
 
-class _AssignedOrdersTabState extends State<AssignedOrdersTab>
-    with AutomaticKeepAliveClientMixin {
+class _AssignedOrdersTabState extends State<AssignedOrdersTab> {
   late Future<Map<String, List<OrderItem>>> _groupedFuture;
-
-  @override
-  bool get wantKeepAlive => false;
 
   @override
   void initState() {
@@ -48,7 +44,6 @@ class _AssignedOrdersTabState extends State<AssignedOrdersTab>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     return FutureBuilder<Map<String, List<OrderItem>>>(
       future: _groupedFuture,
       builder: (context, snapshot) {
@@ -75,6 +70,7 @@ class _AssignedOrdersTabState extends State<AssignedOrdersTab>
         return RefreshIndicator(
           onRefresh: () async => _refresh(),
           child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(bottom: 16.0),
             children: grouped.entries.map((entry) {
               final agentLabel = entry.key == 'Unassigned'
