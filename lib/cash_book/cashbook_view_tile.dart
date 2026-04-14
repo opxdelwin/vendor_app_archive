@@ -66,7 +66,7 @@ class CashbookViewTile extends StatelessWidget {
                     width: 60.0,
                     height: 60.0,
                     decoration: BoxDecoration(
-                      color: iconColor.withOpacity(0.1),
+                      color: iconColor.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -233,7 +233,7 @@ class CashbookViewTile extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         12.0, 6.0, 12.0, 6.0),
                     decoration: BoxDecoration(
-                      color: iconColor.withOpacity(0.1),
+                      color: iconColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                     child: Text(

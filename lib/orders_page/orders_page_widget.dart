@@ -2,6 +2,7 @@ import 'package:mysanji_shared/app_state.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/packed_orders_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/pending_order_tab.dart';
 import 'package:mysanji_vendor_app/orders_page/tabs/delivered_orders_tab.dart';
+import 'package:mysanji_vendor_app/orders_page/tabs/assigned_orders_tab.dart';
 import '/components/run_report_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -33,7 +34,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
 
     _model.tabBarController = TabController(
       vsync: this,
-      length: 3,
+      length: 4,
       initialIndex: 0,
     )..addListener(() => setState(() {}));
 
@@ -150,6 +151,12 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                           ),
                         ),
                         Tab(
+                          text: 'Assigned',
+                          icon: FaIcon(
+                            FontAwesomeIcons.truckFast,
+                          ),
+                        ),
+                        Tab(
                           text: 'Status',
                           icon: FaIcon(
                             FontAwesomeIcons.solidThumbsUp,
@@ -165,6 +172,7 @@ class _OrdersPageWidgetState extends State<OrdersPageWidget>
                       children: const [
                         PendingOrdersTab(),
                         PackedOrdersTab(),
+                        AssignedOrdersTab(),
                         DeliveredOrdersTab(),
                       ],
                     ),
